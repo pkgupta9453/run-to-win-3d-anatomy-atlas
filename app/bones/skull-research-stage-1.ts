@@ -12,6 +12,18 @@ const src = {
   ethmoid: "statpearls-ethmoid-bone",
   zygomatic: "statpearls-zygomatic-bone",
   corrugator: "statpearls-corrugator-supercilii",
+  temporalRegion: "statpearls-temporal-region",
+  styloid: "statpearls-styloid-process",
+  scm: "statpearls-sternocleidomastoid",
+  digastric: "statpearls-digastric-muscle",
+  nasalCavity: "statpearls-nasal-cavity",
+  procerus: "statpearls-procerus-muscle",
+  zygomaticCutaneousLigament: "duan-2022-zygomatic-cutaneous-ligament",
+  zygomaticLigament: "anatomy-tensile-strength-zygomatic-ligament-2011",
+  lacrimalAvulsion: "gomez-diaz-2019-lacrimal-crest-avulsion",
+  palatineFracture: "calandrelli-2022-isolated-palatine-fracture",
+  conchaBloodSupply: "al-shouk-tatar-2021-inferior-concha-blood-supply",
+  nasalConcha: "statpearls-nasal-concha",
 };
 
 const v = <T,>(value: T, sourceIds: string[], note?: string): ResearchField<T> => ({ status: "verified", value, sourceIds, ...(note ? { note } : {}) });
@@ -92,8 +104,16 @@ const profiles: Record<string, Profile> = {
     processesFossaeForaminaAndCondyles: v(["Zygomatic process","Mastoid process","Styloid process","Mandibular fossa and articular tubercle","External and internal acoustic meatuses","Carotid canal","Jugular foramen contribution","Stylomastoid foramen"],[src.openstax,src.skull]),
     importantLandmarks: v([{name:"Mastoid process",description:"Palpable projection posterior to the auricle; attachment region for several neck muscles.",sourceIds:[src.openstax]},{name:"Zygomatic process",description:"Forms the posterior part of the zygomatic arch.",sourceIds:[src.openstax]},{name:"Mandibular fossa",description:"Articulates with the mandibular condyle at the temporomandibular joint.",sourceIds:[src.openstax]}],[src.openstax,src.skull]),
     attachments: {
-      muscleAttachments: pending("The exact named muscle attachment list for the temporal bone requires a dedicated temporal-bone attachment source. Do not infer a complete attachment list from the presence of the mastoid and styloid processes."),
-      ligamentAttachments: pending("Specific temporal-bone ligament attachment sites require a dedicated temporomandibular and styloid-region ligament source; the current broad skull references do not substantiate the exact insertions."),
+      muscleAttachments: v([
+        "Sternocleidomastoid inserts on the mastoid process and adjacent superior nuchal region.",
+        "The posterior belly of digastric attaches to the mastoid notch.",
+        "Stylohyoid, stylopharyngeus and styloglossus arise from the styloid process.",
+        "Temporalis arises from the temporal fossa, which includes the squamous temporal bone as part of a broader multi-bone origin area."
+      ], [src.scm,src.digastric,src.styloid,src.temporalRegion], "This is a source-supported principal attachment summary, not an exhaustive enthesis atlas. The temporal fossa origin is regional and is not exclusive to the temporal bone."),
+      ligamentAttachments: v([
+        "Stylohyoid ligament arises from the styloid process and attaches to the lesser cornu of the hyoid.",
+        "Stylomandibular ligament arises from the styloid process apex and attaches to the mandibular ramus."
+      ], [src.styloid], "These are the named styloid-process ligament attachments; the list is not an exhaustive catalogue of all TMJ capsular fibers."),
       articulations: v(["Parietal","Occipital","Sphenoid","Zygomatic","Mandible"],[src.openstax,src.skull]),
       jointNames: v(["Squamous, parietomastoid and occipitomastoid sutures","Temporomandibular joint"],[src.openstax,src.skull]),
     },
