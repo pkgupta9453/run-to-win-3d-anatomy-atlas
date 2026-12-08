@@ -50,7 +50,7 @@ function ossicle(k:"malleus"|"incus"|"stapes") {
   landmarks:[lm("Head","Articulates with incus.",s),lm("Manubrium","Anchored to tympanic membrane.",s),lm("Anterior process","Related to anterior malleolar ligament.",s),lm("Lateral process","Projects toward tympanic membrane.",s)],
   muscles:vf(["Tensor tympani tendon inserts on the upper manubrium/neck; contraction tenses the tympanic membrane and stiffens the chain."],[S.ear,S.earCT]),
   ligaments:vf(["Anterior malleolar ligament","Superior malleolar ligament","Lateral malleolar ligament"],[S.earCT,S.earLig]),
-  articulations:vf(["Head articulates with body of incus."],s),joints:vf(["Incudomalleolar ossicular articulation; not a typical appendicular synovial joint."],s),
+  articulations:vf(["Head articulates with body of incus."],s),joints:vf(["Specialized synovial incudomalleolar ossicular joint; distinguish its small middle-ear anatomy from appendicular limb joints."],s),
   biomechanics:["Receives tympanic membrane vibration and transfers it to incus.","Participates in ossicular lever action and middle-ear impedance matching."],
   clinical:["Ossicular discontinuity or malleus displacement may impair conductive hearing.","No direct musculoskeletal physiotherapy target is present in an intact malleus."],
   injuries:["Traumatic ossicular-chain disruption or dislocation."],
@@ -66,7 +66,7 @@ function ossicle(k:"malleus"|"incus"|"stapes") {
   muscles:none("No skeletal muscle has a direct insertion on the incus in the reviewed sources."),
   ligaments:vf(["Posterior incudal ligament supports the short process in the incudal fossa."],[S.earCT]),
   articulations:vf(["Body with malleus; lenticular process with stapes."],s),
-  joints:vf(["Incudomalleolar joint","Incudostapedial joint"],s),
+  joints:vf(["Specialized synovial incudomalleolar joint","Specialized synovial incudostapedial joint"],s),
   biomechanics:["Transfers malleus movement to stapes through the long crus and lenticular process.","Forms the intermediate lever component of the ossicular chain."],
   clinical:["Incus, especially the long process, may erode in chronic middle-ear disease; discontinuity can cause conductive hearing loss."],
   injuries:["Ossicular dislocation or erosion, commonly affecting the long-process/incudostapedial connection."],
@@ -163,9 +163,13 @@ function vertebra(b:BoneRecord) {
   proc=["Costal facets/demifacets on body","Transverse processes; transverse costal facets usually T1–T10 but absent T11–T12","Spinous process"];
   marks=[lm("Costal facets","T2–T9 generally typical; T1, T10, T11 and T12 are atypical.",s),lm("Thoracic spinous process","Usually slopes inferiorly, especially in mid-thoracic region.",s)];
   if(n===1)sur.push("T1 has a complete superior facet for rib 1 and commonly an inferior demifacet for rib 2.");
+  if(n===2)sur.push("T2 commonly has a superior demifacet for rib 2 and an inferior demifacet for rib 3.");
+  if(n>=3&&n<=8)sur.push("The typical body has superior and inferior demifacets for the heads of the same-numbered rib and the next inferior rib, respectively.");
+  if(n===9)sur.push("T9 costal-facet pattern is transitional and variable; an inferior demifacet may be absent.");
   if(n===10)sur.push("T10 commonly has one complete costal facet for rib 10; pattern may vary.");
   if(n===11||n===12)proc.push("No transverse costal facet; rib articulates with complete body facet.");
   if(n===12)proc.push("T12 is transitional, with thoracic superior and lumbar-like inferior facets.");
+  if(n===6)marks.push(lm("Carotid tubercle","Prominent anterior tubercle of the C6 transverse process; a landmark related to the common carotid artery.",s));
   mus=["Thoracic spinous/transverse processes provide attachments for intrinsic and extrinsic back muscles; exact attachment is muscle- and level-specific."];
   lig=["Anterior/posterior longitudinal ligaments","Ligamenta flava","Interspinous, supraspinous and intertransverse ligaments","Costovertebral and costotransverse ligaments"];
   art=["Adjacent vertebral bodies through discs","Adjacent articular processes","Rib heads at costal facets; rib tubercles at transverse facets where present"];
@@ -221,7 +225,7 @@ function vertebra(b:BoneRecord) {
  }
  const direct=vf(mus,s),ligf=vf(lig,s),artf=vf(art,s),jointf=vf(joint,s);
  return pack({position:pos,surfaces:sur,processes:proc,landmarks:marks,muscles:direct,ligaments:ligf,articulations:artf,joints:jointf,biomechanics:bio,clinical:clin,injuries:inj,surgery:vf(surg,s),physio:vf(phys,s),sources:s,
-  blood:c?vf(["Regional vertebral arterial branches contribute to cervical spinal and vertebral structures; this is not a complete individual-bone nutrient-artery map."],[S.cervical,S.vascular]):t?vf(["Regional segmental supply is related to posterior intercostal arteries and spinal branches; individual osseous nutrient vessels are not mapped."],[S.thoracic,S.vascular]):l?vf(["Regional segmental supply is related to lumbar arteries and spinal branches; individual osseous nutrient vessels are not mapped."],[S.lumbar,S.vascular]):p("Specific individual osseous arterial supply was not established for this fused or terminal bone."),
+  blood:p("The reviewed sources establish regional spinal-cord and segmental vascular pathways but do not adequately map nutrient arteries to this individual vertebral bone; retained as pending rather than conflating neural or canal supply with osseous supply."),
   nerves:vf(["Vertebral canal contains spinal cord or cauda equina according to level; intervertebral foramina transmit exiting spinal nerves. Neural passage must not be described as direct bone innervation."],s)
  });
 }
