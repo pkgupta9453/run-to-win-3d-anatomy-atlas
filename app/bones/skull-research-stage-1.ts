@@ -154,7 +154,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Right and left atlas (C1) at the occipital condyles","Sphenoid at the clivus","Parietal and temporal bones at the cranial sutures"],[src.openstax,src.skull,src.occipital]),
       jointNames: v(["Atlanto-occipital joints","Lambdoid and occipitomastoid sutures","Spheno-occipital synchondrosis in development, typically fused in adults"],[src.openstax,src.skull,src.occipital]),
     },
-    bloodSupply: v(["The occipital artery supplies the occipital region; its mastoid branch specifically supplies mastoid air cells, diploe and dura mater."],[src.occipital], "Only the documented mastoid-branch contribution to diploe is stated as a direct osseous-region supply; the broader scalp territory is not treated as intraosseous supply."),
+    bloodSupply: pending("The occipital artery is documented as supplying the overlying occipital scalp/region, but this regional scalp supply does not establish intraosseous or diploic supply to the occipital bone. The cited mastoid-branch diploic supply concerns the mastoid/temporal region, not the occipital bone. A bone-specific vascular source is required."),
     nerveRelationships: v(["Hypoglossal nerve (CN XII) passes through the hypoglossal canal.","Foramen magnum transmits the medulla/spinal cord and spinal roots of accessory nerve; vertebral arteries and associated structures also pass through."],[src.openstax,src.skull,src.occipital]),
     biomechanicalFunctions: v(["Transfers head load to the atlas through the occipital condyles.","Forms the posterior cranial base and protects posterior cranial contents."],[src.openstax,src.occipital]),
     clinical: {
@@ -194,7 +194,7 @@ const profiles: Record<string, Profile> = {
       muscleAttachments: na("No major skeletal-muscle attachment is conventionally described for the ethmoid bone."),
       ligamentAttachments: na("The falx cerebri is a dural fold, not a ligament; its anterior attachment to the crista galli is retained in the landmark description."),
       articulations: v(["Frontal","Sphenoid","Vomer","Nasal bones","Maxillae","Lacrimal bones","Palatine bones","Inferior nasal conchae"],[src.openstax,src.skull,src.ethmoid]),
-      jointNames: v(["Front ethmoidal, sphenoethmoidal, ethmoidomaxillary, ethmoidolacrimal, ethmoidopalatine and ethmovomerine sutures"],[src.openstax,src.skull,src.ethmoid]),
+      jointNames: v(["Frontoethmoidal, sphenoethmoidal, ethmoidomaxillary, ethmoidolacrimal, ethmoidopalatine and ethmovomerine sutures"],[src.openstax,src.skull,src.ethmoid]),
     },
     nerveRelationships: v(["Olfactory nerve filaments (CN I) pass through the cribriform foramina; these are neural passageways, not sensory innervation of the bone."],[src.openstax,src.skull,src.ethmoid]),
     biomechanicalFunctions: v(["Supports the olfactory region and contributes to nasal airflow passages, septum, orbit and anterior cranial base."],[src.openstax,src.ethmoid]),
@@ -261,7 +261,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Frontal","Maxilla","Temporal","Sphenoid"],[src.openstax,src.skull,src.zygomatic]),
       jointNames: v(["Frontozygomatic, zygomaticomaxillary, zygomaticotemporal and sphenozygomatic sutures"],[src.openstax,src.zygomatic]),
     },
-    bloodSupply: v(["The zygomatic arch bones receive primary arterial supply from the maxillary artery and its infraorbital branch, with anastomoses to facial-artery branches supplying the periosteum."],[src.zygomaticVascular], "The cited vascular study directly mapped osseous and periosteal vessels in young pigs and discusses human arterial supply separately; it does not claim identical species-specific vessel patterns."),
+    bloodSupply: pending("The cited vascular study directly mapped osseous and periosteal vessels in young pigs and discusses human arterial supply separately; it does not establish a direct human intraosseous arterial map for the zygomatic bone. Retain the periosteal-versus-osseous distinction and obtain human-specific evidence before marking this field verified."),
     nerveRelationships: v(["Zygomaticofacial and zygomaticotemporal nerves (branches of V2 via the zygomatic nerve) pass through corresponding foramina; they supply overlying skin, not the bone."],[src.openstax,src.zygomatic]),
     biomechanicalFunctions: v(["Contributes to lateral orbital protection, cheek contour and zygomatic arch; provides part of the origin for the masseter."],[src.openstax,src.zygomatic]),
     clinical: {
@@ -305,7 +305,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Frontal process of maxilla","Ethmoid","Frontal","Inferior nasal concha"],[src.openstax]),
       jointNames: v(["Lacrimoethmoidal, lacrimomaxillary, frontolacrimal and lacrimoconchal sutures"],[src.openstax]),
     },
-    nerveRelationships: v(["Nasolacrimal duct passes in the bony canal formed by the lacrimal groove and maxilla; this is a duct pathway, not a nerve relationship."],[src.openstax]),
+    nerveRelationships: na("No named nerve passes through the lacrimal bone. The nasolacrimal duct is a drainage structure, not a nerve relationship; adjacent medial orbital sensory branches are not established here as direct bony passageways."),
     biomechanicalFunctions: v(["Contributes to the medial orbital wall and bony lacrimal drainage pathway."],[src.openstax]),
     clinical: {
       clinicalAnatomy: v(["Lacrimal sac and nasolacrimal duct anatomy is relevant to tear drainage and dacryocystorhinostomy."],[src.openstax]),
