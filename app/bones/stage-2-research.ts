@@ -197,7 +197,7 @@ function vertebra(b:BoneRecord) {
   inj=["Compression/burst fracture","Pars stress defect/spondylolysis","Traumatic or degenerative spondylolisthesis"];
   surg=["Decompression, discectomy and fusion depend on level, neural anatomy, approach-related vessels/viscera and stability."];
   phys=["Rehabilitation may address graded trunk loading, movement control and function in diagnosed lumbar disorders; no universal protocol is inferred."];
-  undefined
+  if(n===5){proc.push("L5 has large transverse processes and a wedge-shaped body at the lumbosacral junction.");lig.push("Iliolumbar ligament attaches to the L5 transverse process.");}
  } else if(id==="ax-sacrum"){
   pos="Single adult midline wedge-shaped bone formed by fusion of five sacral vertebrae, between L5 and coccyx, forming posterior pelvic wall.";
   sur=["Concave pelvic surface with transverse ridges and four pairs of anterior sacral foramina","Convex dorsal surface with median/intermediate/lateral crests","Lateral auricular surfaces","Base superiorly and apex inferiorly"];
