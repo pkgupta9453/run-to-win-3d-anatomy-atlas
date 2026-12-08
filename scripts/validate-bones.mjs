@@ -68,13 +68,18 @@ for (const boneId of STAGE_4B1_SKULL_AUDIT.inspectedBoneIds) {
 }
 for (const finding of STAGE_4B1_SKULL_AUDIT.findings) {
   assert.ok(bones.some((bone) => bone.id === finding.boneId), "Stage 4B.1 finding references missing bone " + finding.boneId);
+  for (const affectedBoneId of finding.affectedBoneIds ?? [finding.boneId]) {
+    assert.ok(bones.some((bone) => bone.id === affectedBoneId), "Stage 4B.1 finding references missing affected bone " + affectedBoneId);
+  }
   for (const sourceId of finding.supportingSourceIds) {
     assert.ok(sourceIds.has(sourceId), "Stage 4B.1 finding references missing source " + sourceId);
   }
 }
 assert.equal(STAGE_4B1_SKULL_AUDIT.summary.fullFieldByFieldSignoff, false, "Partial skull audit must not claim complete field-by-field signoff");
 assert.equal(bones.find((bone) => bone.id === "ax-face-lacrimal-L")?.details.nerveRelationships.status, "not-applicable", "Lacrimal duct must not be recorded as a nerve relationship");
+assert.equal(bones.find((bone) => bone.id === "ax-face-lacrimal-R")?.details.nerveRelationships.status, "not-applicable", "Lacrimal duct must not be recorded as a nerve relationship on the right side");
 assert.equal(bones.find((bone) => bone.id === "ax-face-zygomatic-L")?.details.bloodSupply.status, "not-yet-researched", "Animal zygomatic vascular findings must not be marked as verified human bone supply");
+assert.equal(bones.find((bone) => bone.id === "ax-face-zygomatic-R")?.details.bloodSupply.status, "not-yet-researched", "Animal zygomatic vascular findings must not be marked as verified human bone supply on the right side");
 assert.ok(bones.find((bone) => bone.id === "ax-cran-ethmoid")?.details.attachments.jointNames.value?.some((name) => name.startsWith("Frontoethmoidal")), "Ethmoid suture terminology must use frontoethmoidal");
 for (const sourceFinding of STAGE_4B1_SKULL_AUDIT.sourceMetadataFindings) {
   assert.ok(sourceIds.has(sourceFinding.sourceId), "Stage 4B.1 source metadata correction references missing source " + sourceFinding.sourceId);
