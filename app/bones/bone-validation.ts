@@ -10,7 +10,9 @@ export interface BoneValidationReport {
   bilateralPairGroups: number;
   unpairedRecords: number;
   errors: string[];
-  warnings: string[];\n  skullStageOneResearchedRecords: number;\n  skullStageOnePendingFields: number;
+  warnings: string[];
+  skullStageOneResearchedRecords: number;
+  skullStageOnePendingFields: number;
 }
 
 const EXPECTED = { total: 206, axial: 80, appendicular: 126, pairedRecords: 172, pairGroups: 86, unpaired: 34 };
@@ -61,7 +63,8 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
   if (appendicular !== EXPECTED.appendicular) errors.push("Appendicular records: " + appendicular + "; expected " + EXPECTED.appendicular + ".");
   if (pairedRecords !== EXPECTED.pairedRecords) errors.push("Paired records: " + pairedRecords + "; expected " + EXPECTED.pairedRecords + ".");
   if (pairGroups.size !== EXPECTED.pairGroups) errors.push("Bilateral pair groups: " + pairGroups.size + "; expected " + EXPECTED.pairGroups + ".");
-  if (unpairedRecords !== EXPECTED.unpaired) errors.push("Unpaired records: " + unpairedRecords + "; expected " + EXPECTED.unpaired + ".");\n  if (SKULL_STAGE_1_REPORT.researchedRecords !== 22) errors.push("Stage 1 must cover 22 cranial and facial records; found " + SKULL_STAGE_1_REPORT.researchedRecords + ".");
+  if (unpairedRecords !== EXPECTED.unpaired) errors.push("Unpaired records: " + unpairedRecords + "; expected " + EXPECTED.unpaired + ".");
+  if (SKULL_STAGE_1_REPORT.researchedRecords !== 22) errors.push("Stage 1 must cover 22 cranial and facial records; found " + SKULL_STAGE_1_REPORT.researchedRecords + ".");
 
   const pendingDetailCount = records.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
@@ -78,6 +81,8 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
     pairedRecords,
     bilateralPairGroups: pairGroups.size,
     unpairedRecords,
+    skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
+    skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
     errors,
     warnings,
   };
