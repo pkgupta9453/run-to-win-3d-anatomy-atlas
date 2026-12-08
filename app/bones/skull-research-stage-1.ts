@@ -228,7 +228,7 @@ const LANDMARK_METADATA: Record<string, {
     exactLocation: "Midline vertical projection rising from the superior surface of the cribriform plate into the anterior cranial fossa",
     anatomicalOrientation: "Superiorly projecting midline process",
     relatedStructures: ["Falx cerebri", "Cribriform plate", "Anterior cranial fossa"],
-    duralAttachments: ["Falx cerebri attaches to the crista galli"]
+    duralAttachments: ["Falx cerebri attaches to the crista galli"],
     clinicalSignificance: "Landmark for anterior cranial fossa and endoscopic skull-base surgery; crista galli fractures can accompany anterior skull-base trauma",
     verificationStatus: "verified",
     verificationNote: "Falx cerebri is a dural fold, not a skeletal ligament; it is classified separately as a dural attachment.",
