@@ -1,0 +1,29 @@
+name: Bone database validation
+
+on:
+  push:
+    branches:
+      - feature/complete-206-bone-database
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-bone-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.0"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate 206-bone inventory
+        run: npm run validate:bones
+      - name: Type-check project
+        run: npm run check
+      - name: Build project
+        run: npm run build

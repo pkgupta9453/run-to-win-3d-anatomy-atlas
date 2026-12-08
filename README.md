@@ -1,6 +1,6 @@
-# Human Atlas
+# Run To Win 3D Anatomy Atlas
 
-An interactive 3D anatomy explorer built with React, Three.js, and shadcn/ui. Take the BodyParts3D adult male reference apart into **2,234 individually selectable meshes**, explore **15 anatomical systems**, and search **3,432 named concepts**.
+An interactive educational anatomy application by **Run To Win Healthcare**. Built with React, Three.js, and shadcn/ui, it combines a full-body 3D explorer with a searchable **206-bone anatomical reference library**. Explore **2,234 individually selectable BodyParts3D meshes**, **15 anatomical systems**, and **3,432 named concepts**. The bone library includes morphology, muscle and ligament attachments, articulations, neurovascular relationships, biomechanics, clinical anatomy, surgical anatomy, and physiotherapy relevance. Bone-to-mesh mapping is being developed separately; the library does not claim unverified 3D mesh matches.
 
 **[Explore the live demo](https://human-atlas-seven.vercel.app)**
 
