@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT } from "../app/bones/bone-database.ts";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
 const axial = bones.filter((bone) => bone.division === "axial");
@@ -60,6 +60,19 @@ assert.equal(cranialStageRecords.length, 8, "Stage 1 must contain 8 individual c
 assert.equal(facialStageRecords.length, 14, "Stage 1 must contain 14 individual facial bone records");
 assert.equal(cranialStageRecords.filter((bone) => bone.side !== "unpaired").length, 4, "Cranial laterality must include two bilateral pairs");
 assert.equal(facialStageRecords.filter((bone) => bone.side !== "unpaired").length, 12, "Facial laterality must include six bilateral pairs");
+
+assert.equal(STAGE_4B1_SKULL_AUDIT.inspectedBoneCount, 22, "Stage 4B.1 must inspect 22 skull and facial bone records");
+assert.equal(STAGE_4B1_SKULL_AUDIT.inspectedBoneIds.length, 22, "Stage 4B.1 audit ledger must enumerate all 22 skull and facial records");
+for (const boneId of STAGE_4B1_SKULL_AUDIT.inspectedBoneIds) {
+  assert.ok(bones.some((bone) => bone.id === boneId), "Stage 4B.1 references missing bone " + boneId);
+}
+for (const finding of STAGE_4B1_SKULL_AUDIT.findings) {
+  assert.ok(bones.some((bone) => bone.id === finding.boneId), "Stage 4B.1 finding references missing bone " + finding.boneId);
+  for (const sourceId of finding.supportingSourceIds) {
+    assert.ok(sourceIds.has(sourceId), "Stage 4B.1 finding references missing source " + sourceId);
+  }
+}
+assert.equal(STAGE_4B1_SKULL_AUDIT.summary.fullFieldByFieldSignoff, false, "Partial skull audit must not claim complete field-by-field signoff");
 
 const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
 for (const source of BONE_DATABASE.sources) {
@@ -142,6 +155,10 @@ const report = {
   invalidSourceReferences,
   skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
   skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
+  stage4B1SkullRecordsInspected: STAGE_4B1_SKULL_AUDIT.summary.recordsInspected,
+  stage4B1FieldsWithSpecificFindings: STAGE_4B1_SKULL_AUDIT.summary.fieldsWithSpecificFindings,
+  stage4B1StatementsCorrected: STAGE_4B1_SKULL_AUDIT.summary.statementsCorrected,
+  stage4B1ClaimsDowngradedToPending: STAGE_4B1_SKULL_AUDIT.summary.claimsDowngradedToPending,
   stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
   stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
   stageTwoVerifiedFields: STAGE_2_REPORT.verifiedFields,
