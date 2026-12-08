@@ -1,4 +1,5 @@
-import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";\nimport { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-research-stage-1";
+import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";
+import { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-research-stage-1";
 
 const SOURCES = {
   seer: "seer-skeleton-divisions",
@@ -168,6 +169,9 @@ for (let digit = 1; digit <= 5; digit++) {
   for (const [segment, label, hindi] of phalanges) pair("ap-foot-digit-" + digit + "-" + segment, label + " of toe " + digit, hindi + " (पैर की अंगुली " + digit + ")", "appendicular", "Foot phalanges", "Foot", "long", "Phalanx proximalis/media/distalis digiti pedis");
 }
 
+// Stage 1 research is applied only to the eight cranial and fourteen facial bone records.
+export const SKULL_STAGE_1_REPORT = applySkullStageOneResearch(records);
+
 export const BONE_DATABASE: BoneDatabase = {
   title: "Run To Win — Adult Human Bone Master Database",
   convention: "Conventional adult human skeleton: 206 counted bones. Fused adult units (sacrum, coccyx and each hip bone) are counted as one bone each. Anatomical variants and accessory bones are outside the 206 baseline.",
@@ -203,6 +207,7 @@ export const BONE_DATABASE: BoneDatabase = {
       url: "https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/",
       scope: "International anatomical nomenclature reference; detailed term-level curation remains pending.",
     },
+    ...SKULL_STAGE_1_SOURCES,
   ],
 };
 
