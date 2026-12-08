@@ -73,7 +73,8 @@ const report = {
   pairedRecords: paired.length,
   bilateralPairGroups: groups.size,
   unpairedRecords: unpaired.length,
-  skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,\n  skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
+  skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
+  skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
   detailedAnatomyPending: bones.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
     bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||
