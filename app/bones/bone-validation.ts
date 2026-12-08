@@ -1,4 +1,4 @@
-import { BONE_DATABASE } from "./bone-database";\nimport { SKULL_STAGE_1_REPORT } from "./bone-database";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT } from "./bone-database";
 import type { BoneRecord } from "./types";
 
 export interface BoneValidationReport {
