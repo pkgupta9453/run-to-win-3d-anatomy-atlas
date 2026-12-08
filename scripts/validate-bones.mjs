@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT } from "../app/bones/bone-database.ts";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
 const axial = bones.filter((bone) => bone.division === "axial");
@@ -47,6 +47,12 @@ assert.equal(stage3b.length, 64, "Stage 3B must cover 64 pectoral girdle, upper 
 assert.equal(STAGE_3B_REPORT.researchedRecords, 64, "Stage 3B must research all 64 upper limb and hand records");
 assert.equal(STAGE_3B_REPORT.fieldCount, 960, "Stage 3B must audit 15 fields for each of 64 records");
 assert.equal(STAGE_3B_REPORT.verifiedFields + STAGE_3B_REPORT.notApplicableFields + STAGE_3B_REPORT.variableFields + STAGE_3B_REPORT.pendingFields + STAGE_3B_REPORT.sourceConflictFields, 960, "Every Stage 3B field must have exactly one research status");
+
+const stage3cd = bones.filter((bone) => bone.id.startsWith("ap-hip-bone-") || bone.id.startsWith("ap-femur-") || bone.id.startsWith("ap-patella-") || bone.id.startsWith("ap-tibia-") || bone.id.startsWith("ap-fibula-") || bone.id.startsWith("ap-tarsal-") || bone.id.startsWith("ap-metatarsal-") || bone.id.startsWith("ap-foot-digit-"));
+assert.equal(stage3cd.length, 62, "Stages 3C/3D must cover two hip bones and 60 lower-limb records");
+assert.equal(STAGE_3CD_REPORT.researchedRecords, 62, "Stages 3C/3D must research all 62 pelvic and lower-limb records");
+assert.equal(STAGE_3CD_REPORT.fieldCount, 930, "Stages 3C/3D must audit 15 fields for each of 62 records");
+assert.equal(STAGE_3CD_REPORT.verifiedFields + STAGE_3CD_REPORT.notApplicableFields + STAGE_3CD_REPORT.variableFields + STAGE_3CD_REPORT.pendingFields + STAGE_3CD_REPORT.sourceConflictFields, 930, "Every Stage 3C/3D field must have exactly one research status");
 
 const cranialStageRecords = bones.filter((bone) => /^ax-cran-/.test(bone.id));
 const facialStageRecords = bones.filter((bone) => /^ax-face-/.test(bone.id));
@@ -116,6 +122,8 @@ const report = {
   stageThreeAFieldsAudited: STAGE_3A_REPORT.fieldCount,
   stageThreeBResearchedRecords: STAGE_3B_REPORT.researchedRecords,
   stageThreeBFieldsAudited: STAGE_3B_REPORT.fieldCount,
+  stageThreeCDResearchedRecords: STAGE_3CD_REPORT.researchedRecords,
+  stageThreeCDFieldsAudited: STAGE_3CD_REPORT.fieldCount,
   allBonesFieldsAudited: allFields.length,
   allBonesVerifiedFields: allFields.filter(f=>f.status==="verified").length,
   allBonesVariableFields: allFields.filter(f=>f.status==="variable").length,
