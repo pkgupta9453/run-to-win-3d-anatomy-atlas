@@ -47,7 +47,10 @@ function Field({ label, field }: { label: string; field: ResearchField<unknown> 
           {landmark.verificationStatus && <p><b>Verification:</b> <span className={"bone-status status-" + landmark.verificationStatus}>{landmark.verificationStatus.replaceAll("-", " ")}</span></p>}
           {landmark.verificationNote && <p><b>Verification note:</b> {landmark.verificationNote}</p>}
           <p><b>3D mapping:</b> {landmark.mappingStatus ?? "unmapped"}</p>
-          <small>Sources: {landmark.sourceIds.join(', ')}</small>
+          <small>Sources: {landmark.sourceIds.map(id => {
+            const source = BONE_DATABASE.sources.find(item => item.id === id);
+            return source ? <a key={id} href={source.url} target="_blank" rel="noreferrer" title={source.scope}>{source.title}</a> : <span key={id}>{id}</span>;
+          })}</small>
         </article>)}</div>
       : pretty(field.value).length > 0 ? <ul>{pretty(field.value).map((item, i) => <li key={i}>{item}</li>)}</ul> : <p className="bone-pending">{field.note || 'No curated entry yet.'}</p>}
     {field.note && field.value != null && <p className="bone-note">{field.note}</p>}
