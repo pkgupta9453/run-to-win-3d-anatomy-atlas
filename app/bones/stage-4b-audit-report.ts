@@ -7,6 +7,8 @@ import { STAGE_4B3_UPPER_LIMB_AUDIT } from "./stage-4b3-upper-limb-audit.ts";
 // @ts-ignore Node.js native TypeScript stripping requires explicit .ts extensions at runtime.
 import { STAGE_4B4_LOWER_LIMB_AUDIT } from "./stage-4b4-lower-limb-audit.ts";
 
+type FindingReference = { boneId: string; affectedBoneIds?: readonly string[] };
+
 const batches = [
   STAGE_4B1_SKULL_AUDIT,
   STAGE_4B2_AXIAL_AUDIT,
@@ -14,10 +16,16 @@ const batches = [
   STAGE_4B4_LOWER_LIMB_AUDIT,
 ] as const;
 
-const findings = batches.flatMap((batch) => batch.findings);
-const affectedBoneIds = new Set(
-  findings.flatMap((finding) => finding.affectedBoneIds ?? [finding.boneId]),
-);
+const findings: FindingReference[] = [
+  ...STAGE_4B1_SKULL_AUDIT.findings,
+  ...STAGE_4B2_AXIAL_AUDIT.findings,
+  ...STAGE_4B3_UPPER_LIMB_AUDIT.findings,
+  ...STAGE_4B4_LOWER_LIMB_AUDIT.findings,
+];
+const affectedBoneIds = new Set<string>();
+for (const finding of findings) {
+  for (const boneId of finding.affectedBoneIds ?? [finding.boneId]) affectedBoneIds.add(boneId);
+}
 
 export const STAGE_4B_AUDIT_REPORT = {
   scope: "Profile-level inspection of the complete 206-bone adult inventory with targeted evidence-based field corrections",
