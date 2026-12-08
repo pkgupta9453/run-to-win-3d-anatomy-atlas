@@ -1,7 +1,7 @@
 import type { BoneRecord, BoneSource, ResearchField, BoneLandmark } from "./types";
 
 const S = {
-  ear: "s2-middle-ear", earCT: "s2-ossicular-ct", earLig: "s2-ossicular-ligaments",
+  ear: "s2-middle-ear", earCT: "s2-ossicular-ct", earLig: "s2-ossicular-ligaments", ossiculoplasty: "s2-ossiculoplasty", dislocation: "s2-ossicular-dislocation", stapesSurgery: "s2-stapes-surgery",
   hyoid: "s2-hyoid", swallow: "s2-swallowing", asha: "s2-asha-dysphagia",
   cervical: "s2-cervical", thoracic: "s2-thoracic", lumbar: "s2-lumbar",
   sacral: "s2-sacral", coccyx: "s2-coccyx", vascular: "s2-vertebral-vascular",
@@ -12,6 +12,9 @@ export const STAGE_2_SOURCES: BoneSource[] = [
  {id:S.ear,title:"Middle Ear Anatomy and Physiology",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK482338/",scope:"Ossicular chain, sound transmission, impedance matching and middle-ear muscle attachments."},
  {id:S.earCT,title:"Comprehensive Review of External and Middle Ear Anatomy on Photon-Counting CT",publisher:"PubMed Central",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11630884/",scope:"Ossicular morphology, suspensory ligaments, muscle tendons and stapes annular ligament."},
  {id:S.earLig,title:"The functional significance of the suspending ligaments of the ear ossicle chain",publisher:"Laryngo-Rhino-Otologie / PubMed",url:"https://pubmed.ncbi.nlm.nih.gov/2712975/",scope:"Functional role of malleolar suspensory ligaments."},
+ {id:S.ossiculoplasty,title:"Ossiculoplasty",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK563162/",scope:"Ossicular-chain discontinuity, conductive hearing loss and reconstructive surgery."},
+ {id:S.dislocation,title:"Ossicular-Chain Dislocation",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK560621/",scope:"Traumatic ossicular dislocation, diagnostic assessment and conductive hearing loss."},
+ {id:S.stapesSurgery,title:"Stapes Surgery for Otosclerosis",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK562205/",scope:"Stapes fixation, otosclerosis, stapedotomy/stapedectomy and operative anatomical considerations."},
  {id:S.hyoid,title:"Anatomy, Head and Neck: Hyoid Bone",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK539726/",scope:"Hyoid morphology, attachments, regional blood supply and muscle nerve relationships."},
  {id:S.swallow,title:"Anatomy, Head and Neck: Swallowing",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK554405/",scope:"Coordinated hyoid-laryngeal excursion during swallowing."},
  {id:S.asha,title:"Adult Dysphagia",publisher:"American Speech-Language-Hearing Association",url:"https://www.asha.org/practice-portal/clinical-topics/adult-dysphagia/",scope:"Assessment-led dysphagia management and exercise categories."},
@@ -26,6 +29,7 @@ export const STAGE_2_SOURCES: BoneSource[] = [
 
 const v=<T,>(value:T,sourceIds:string[],note?:string):ResearchField<T>=>({status:"verified",value,sourceIds,...(note?{note}:{})});
 const na=<T,>(note:string):ResearchField<T>=>({status:"not-applicable",note});
+const variable=<T,>(value:T,sourceIds:string[],note:string):ResearchField<T>=>({status:"variable",value,sourceIds,note});
 const p=<T,>(note:string):ResearchField<T>=>({status:"not-yet-researched",note});
 const lm=(name:string,description:string,sourceIds:string[]):BoneLandmark=>({name,description,sourceIds});
 function pack(x:{position:string;surfaces:string[];processes:string[];landmarks:BoneLandmark[];muscles:ResearchField<string[]>;ligaments:ResearchField<string[]>;articulations:ResearchField<string[]>;joints:ResearchField<string[]>;biomechanics:string[];clinical:string[];injuries:string[];surgery:ResearchField<string[]>;physio:ResearchField<string[]>;sources:string[];blood?:ResearchField<string[]>;nerves?:ResearchField<string[]>}) {
@@ -50,11 +54,11 @@ function ossicle(k:"malleus"|"incus"|"stapes") {
   landmarks:[lm("Head","Articulates with incus.",s),lm("Manubrium","Anchored to tympanic membrane.",s),lm("Anterior process","Related to anterior malleolar ligament.",s),lm("Lateral process","Projects toward tympanic membrane.",s)],
   muscles:vf(["Tensor tympani tendon inserts on the upper manubrium/neck; contraction tenses the tympanic membrane and stiffens the chain."],[S.ear,S.earCT]),
   ligaments:vf(["Anterior malleolar ligament","Superior malleolar ligament","Lateral malleolar ligament"],[S.earCT,S.earLig]),
-  articulations:vf(["Head articulates with body of incus."],s),joints:vf(["Specialized synovial incudomalleolar ossicular joint; distinguish its small middle-ear anatomy from appendicular limb joints."],s),
+  articulations:vf(["Head articulates with body of incus."],s),joints:vf(["Specialized synovial incudomalleolar joint; distinguish its small middle-ear anatomy from appendicular limb joints."],s),
   biomechanics:["Receives tympanic membrane vibration and transfers it to incus.","Participates in ossicular lever action and middle-ear impedance matching."],
   clinical:["Ossicular discontinuity or malleus displacement may impair conductive hearing.","No direct musculoskeletal physiotherapy target is present in an intact malleus."],
   injuries:["Traumatic ossicular-chain disruption or dislocation."],
-  surgery:vf(["Selected conductive-chain disorders may require specialist tympanoplasty or ossiculoplasty."],[S.ear,S.earCT]),
+  surgery:vf(["Selected conductive-chain disorders may require specialist tympanoplasty or ossiculoplasty."],[S.ear,S.earCT,S.ossiculoplasty,S.dislocation]),
   physio:none("No direct physiotherapy intervention is established for the malleus; audiological rehabilitation is distinct from musculoskeletal physiotherapy."),
   sources:s,blood:p("Specific arterial supply to the malleus as an individual bone was not established."),nerves:p("Direct malleus periosteal sensory innervation was not established.")
  });
@@ -70,7 +74,7 @@ function ossicle(k:"malleus"|"incus"|"stapes") {
   biomechanics:["Transfers malleus movement to stapes through the long crus and lenticular process.","Forms the intermediate lever component of the ossicular chain."],
   clinical:["Incus, especially the long process, may erode in chronic middle-ear disease; discontinuity can cause conductive hearing loss."],
   injuries:["Ossicular dislocation or erosion, commonly affecting the long-process/incudostapedial connection."],
-  surgery:vf(["May be repositioned, reshaped or bypassed by prosthesis in specialist ossiculoplasty."],[S.ear,S.earCT]),
+  surgery:vf(["May be repositioned, reshaped or bypassed by prosthesis in specialist ossiculoplasty."],[S.ear,S.earCT,S.ossiculoplasty,S.dislocation]),
   physio:none("No direct physiotherapy intervention is established for the incus; hearing rehabilitation is distinct."),
   sources:s,blood:p("Specific arterial supply to the incus as an individual bone was not established."),nerves:p("Direct incus periosteal sensory innervation was not established.")
  });
@@ -82,11 +86,11 @@ function ossicle(k:"malleus"|"incus"|"stapes") {
   muscles:vf(["Stapedius tendon inserts on the neck of stapes and modulates stapes movement."],[S.ear,S.earCT]),
   ligaments:vf(["Annular ligament secures footplate to oval-window margin; distinct from malleal and incudal suspensory ligaments."],[S.earCT]),
   articulations:vf(["Head with lenticular process of incus; footplate is ligament-coupled to oval window."],s),
-  joints:vf(["Incudostapedial ossicular articulation; oval-window interface is ligamentous, not a synovial joint."],s),
+  joints:vf(["Specialized synovial incudostapedial joint; oval-window interface is ligamentous, not a synovial joint."],s),
   biomechanics:["Footplate motion transfers mechanical energy into inner-ear fluids.","Ossicular lever action and tympanic-membrane/oval-window area ratio support impedance matching."],
   clinical:["Stapes fixation, including otosclerosis, can produce conductive hearing impairment.","Stapes mobility is an otologic/audiological issue, not a musculoskeletal physiotherapy target."],
   injuries:["Ossicular-chain trauma may disrupt incudostapedial coupling; footplate injury is clinically important due to proximity to inner ear."],
-  surgery:vf(["Stapedotomy/stapedectomy and prosthetic reconstruction are specialist otologic procedures in selected fixation disorders."],[S.ear,S.earCT]),
+  surgery:vf(["Stapedotomy/stapedectomy and prosthetic reconstruction are specialist otologic procedures in selected fixation disorders."],[S.ear,S.earCT,S.stapesSurgery]),
   physio:none("No direct physiotherapy treatment is established for the stapes; audiological/otologic rehabilitation is distinct."),
   sources:s,blood:p("Specific arterial supply to the stapes as an individual bone was not established."),nerves:p("Direct stapes periosteal sensory innervation was not established.")
  });
@@ -100,8 +104,8 @@ function hyoid() {
   landmarks:[lm("Body","Central quadrilateral part.",s),lm("Greater cornu","Long lateral horn; muscular and membrane attachment region.",s),lm("Lesser cornu","Small superior projection associated with stylohyoid ligament.",s)],
   muscles:vf(["Suprahyoid: mylohyoid and geniohyoid attach to body; stylohyoid attaches near body/greater-cornu junction; digastric intermediate tendon is tethered by a fibrous sling.","Infrahyoid: sternohyoid and omohyoid insert on body; thyrohyoid inserts on inferior body and greater cornu.","Hyoglossus and middle pharyngeal constrictor originate from hyoid; do not mislabel origins as insertions."],[S.hyoid,S.swallow]),
   ligaments:vf(["Stylohyoid ligament extends from styloid process to lesser cornu.","Thyrohyoid membrane connects hyoid with thyroid cartilage; it is not a synovial joint."],[S.hyoid]),
-  articulations:vf(["No direct bony articulation; suspended by muscles, fascia and ligaments."],[S.hyoid]),
-  joints:none("The hyoid has no conventional synovial joint with an adjacent bone."),
+  articulations:variable(["The hyoid has no articulation with another bone; its greater and lesser cornua meet the body at junctions that may be fibrous or synovial."],[S.hyoid],"The body–cornu junction morphology varies; this does not create an articulation with another bone."),
+  joints:variable(["Variable fibrous or synovial junctions between hyoid body and cornua; no conventional joint with an adjacent bone."],[S.hyoid],"The body–cornu junction may be fibrous or synovial and may fuse with age."),
   biomechanics:["Anchors tongue, floor-of-mouth, pharyngeal and laryngeal muscles.","During pharyngeal swallowing, suprahyoid activity elevates and anteriorly displaces the hyoid-laryngeal complex; infrahyoids subsequently help depress and stabilize it.","Excursion contributes to airway protection and upper oesophageal sphincter opening as part of coordinated swallowing."],
   clinical:["Hyoid position/excursion are relevant to swallowing, airway protection and phonation.","Hyoid fracture is uncommon but may accompany significant anterior-neck trauma and associated airway injury."],
   injuries:["Rare hyoid fracture, typically in significant direct neck trauma; associated soft-tissue and airway injury require evaluation."],
@@ -223,7 +227,7 @@ function vertebra(b:BoneRecord) {
   surg=["Coccygectomy is reserved for selected refractory cases after evaluation; variation affects operative planning."];
   phys=["Pelvic-floor/functional rehabilitation may be considered after assessment in selected coccydynia; no universal protocol is implied."];
  }
- const direct=vf(mus,s),ligf=vf(lig,s),artf=vf(art,s),jointf=vf(joint,s);
+ const direct=vf(mus,s),ligf=vf(lig,s),artf=vf(art,s),jointf=id==="ax-coccyx"?variable(joint,s,"Coccygeal segment number and sacrococcygeal/intercoccygeal fusion patterns vary with age and individual anatomy."):vf(joint,s);
  return pack({position:pos,surfaces:sur,processes:proc,landmarks:marks,muscles:direct,ligaments:ligf,articulations:artf,joints:jointf,biomechanics:bio,clinical:clin,injuries:inj,surgery:vf(surg,s),physio:vf(phys,s),sources:s,
   blood:p("The reviewed sources establish regional spinal-cord and segmental vascular pathways but do not adequately map nutrient arteries to this individual vertebral bone; retained as pending rather than conflating neural or canal supply with osseous supply."),
   nerves:vf(["Vertebral canal contains spinal cord or cauda equina according to level; intervertebral foramina transmit exiting spinal nerves. Neural passage must not be described as direct bone innervation."],s)
