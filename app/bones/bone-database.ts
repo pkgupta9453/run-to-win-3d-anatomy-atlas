@@ -4,6 +4,8 @@ export { STAGE_4B1_SKULL_AUDIT } from "./stage-4b1-skull-audit.ts";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 export { STAGE_4B2_AXIAL_AUDIT } from "./stage-4b2-axial-audit.ts";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
+export { STAGE_4B3_UPPER_LIMB_AUDIT } from "./stage-4b3-upper-limb-audit.ts";
+// @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 import { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-research-stage-1.ts";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 import { applyStageTwoResearch, STAGE_2_SOURCES } from "./stage-2-research.ts";
