@@ -289,7 +289,7 @@ const profiles: Record<string, Profile> = {
     biomechanicalFunctions: v(["Contributes to the medial orbital wall and bony lacrimal drainage pathway."],[src.openstax]),
     clinical: {
       clinicalAnatomy: v(["Lacrimal sac and nasolacrimal duct anatomy is relevant to tear drainage and dacryocystorhinostomy."],[src.openstax]),
-      commonFracturesAndInjuries: pending("Isolated lacrimal-bone fracture patterns are not sufficiently characterized in the sources reviewed."),
+      commonFracturesAndInjuries: variable(["A rare isolated posterior lacrimal crest fracture/avulsion has been reported after high-energy trauma in a child; the case literature does not establish a common isolated lacrimal-bone fracture pattern."], [src.lacrimalAvulsion], "Retained as variable rather than common because the cited publication is a single case report and notes the scarcity of isolated lacrimal-system fracture literature."),
       surgicalAnatomy: v(["Lacrimal fossa and nasolacrimal drainage pathway are key landmarks in lacrimal surgery."],[src.openstax]),
       physiotherapyRelevance: na("No direct physiotherapy intervention is specific to the lacrimal bone."),
     },
@@ -300,8 +300,8 @@ const profiles: Record<string, Profile> = {
     processesFossaeForaminaAndCondyles: v(["Horizontal plate","Perpendicular plate","Pyramidal process","Orbital process","Sphenoidal process","Greater and lesser palatine foramina/canals","Sphenopalatine notch"],[src.openstax]),
     importantLandmarks: v([{name:"Horizontal plate",description:"Forms posterior quarter of hard palate.",sourceIds:[src.openstax]},{name:"Greater palatine foramen",description:"Exit for greater palatine neurovascular bundle.",sourceIds:[src.openstax]}],[src.openstax]),
     attachments: {
-      muscleAttachments: pending("Detailed soft-palate and pharyngeal muscle attachment mapping requires a dedicated palatine bone source; avoid assigning nearby muscle origins without verification."),
-      ligamentAttachments: pending("Specific palatine ligament attachment inventory requires additional source review."),
+      muscleAttachments: v(["Palatopharyngeus arises from the hard palate and palatine aponeurosis; the palatine bone contributes the posterior part of the hard palate."], [src.nasalCavity,src.palate], "The source describes a shared hard-palate origin and does not define a discrete enthesis exclusively on the palatine bone. Tensor veli palatini originates from the sphenoid, not the palatine bone."),
+      ligamentAttachments: na("No named ligament attachment specific to the palatine bone is established in the reviewed palate references. The palatine aponeurosis is an aponeurosis, not a ligament, and the pterygoid hamulus belongs to the sphenoid bone."),
       articulations: v(["Maxilla","Sphenoid","Ethmoid","Vomer","Inferior nasal concha","Opposite palatine bone"],[src.openstax,src.skull]),
       jointNames: v(["Interpalatine and palatomaxillary sutures; sphenopalatine, ethmoidopalatine, vomeropalatine and conchopalatine sutures"],[src.openstax]),
     },
@@ -309,7 +309,7 @@ const profiles: Record<string, Profile> = {
     biomechanicalFunctions: v(["Forms the posterior hard palate, separates oral and nasal cavities, and contributes to the lateral nasal wall and orbit."],[src.openstax]),
     clinical: {
       clinicalAnatomy: v(["Palatine foramina are important landmarks for palatal anesthesia and neurovascular protection."],[src.openstax]),
-      commonFracturesAndInjuries: pending("Bone-specific palatine fracture patterns require additional maxillofacial trauma sources."),
+      commonFracturesAndInjuries: variable(["An isolated palatine bone fracture has been reported in a child after a penetrating impalement injury to the hard palate; this is an atypical case report, not evidence of a common fracture pattern."], [src.palatineFracture], "Retained as variable because the source documents a single unusual penetrating injury rather than population-level fracture patterns."),
       surgicalAnatomy: v(["Palatal procedures must protect greater palatine neurovascular bundle and account for the hard-palate bony framework."],[src.openstax]),
       physiotherapyRelevance: pending("A bone-specific physiotherapy recommendation is not established by the anatomical sources currently registered; require rehabilitation or clinical outcome evidence before marking verified."),
     },
@@ -321,10 +321,11 @@ const profiles: Record<string, Profile> = {
     importantLandmarks: v([{name:"Vomer",description:"Posteroinferior bony nasal septum, distinguishable from the superior perpendicular plate of ethmoid.",sourceIds:[src.openstax]}],[src.openstax]),
     attachments: {
       muscleAttachments: na("No major skeletal-muscle attachment is conventionally described for the vomer."),
-      ligamentAttachments: pending("Specific fibrous/cartilaginous septal attachment details require additional nasal septum references."),
+      ligamentAttachments: na("No named ligament attachment to the vomer is established in the reviewed nasal-septum reference. The septal cartilage and vomer are joined within the osteocartilaginous septum; this fibrous/cartilaginous continuity is not classified as a named ligament."),
       articulations: v(["Sphenoid","Ethmoid","Right and left maxillae","Right and left palatine bones"],[src.openstax,src.skull]),
       jointNames: v(["Sphenoidovomerine, ethmoidovomerine, vomeromaxillary and vomeropalatine sutures"],[src.openstax]),
     },
+    nerveRelationships: v(["The nasopalatine nerve (V2) traverses the nasal septum from posterior to anterior and supplies posterior-inferior septal mucosa before passing toward the incisive canal."], [src.nasalCavity], "This is a relationship to septal mucosa and a nearby passageway, not direct innervation of the vomer."),
     biomechanicalFunctions: v(["Provides the posteroinferior bony support of the nasal septum and helps separate the nasal cavities."],[src.openstax]),
     clinical: {
       clinicalAnatomy: v(["Septal deviation may involve the vomer, perpendicular plate of ethmoid and septal cartilage; the deviation is not necessarily isolated to one component."],[src.openstax]),
@@ -340,11 +341,12 @@ const profiles: Record<string, Profile> = {
     importantLandmarks: v([{name:"Inferior nasal meatus",description:"Air passage beneath the inferior nasal concha; nasolacrimal duct opens into this region.",sourceIds:[src.openstax]}],[src.openstax]),
     attachments: {
       muscleAttachments: na("No major skeletal-muscle attachment is conventionally described for the inferior nasal concha."),
-      ligamentAttachments: pending("Specific mucosal and periosteal attachments require additional nasal cavity anatomy sources."),
+      ligamentAttachments: na("No named ligament attachment to the inferior nasal concha is established in the reviewed nasal-cavity references. Mucoperiosteal attachment is not classified as a ligament."),
       articulations: v(["Maxilla","Lacrimal","Ethmoid","Palatine"],[src.openstax]),
       jointNames: v(["Conchomaxillary, concholacrimal, conchoethmoidal and conchopalatine sutures"],[src.openstax]),
     },
-    nerveRelationships: v(["Nasal mucosa over the concha receives sensory and autonomic innervation from branches of V1/V2 and pterygopalatine pathways; this is mucosal innervation, not direct innervation of the bone."],[src.openstax]),
+    bloodSupply: variable(["The posterior lateral nasal branch of the sphenopalatine artery gives inferior conchal branches; anastomoses with anterior ethmoidal and lateral nasal arterial branches have been demonstrated in cadaveric study."], [src.conchaBloodSupply,src.nasalConcha], "Arterial branching and anastomoses vary. The evidence describes the inferior turbinate/lateral nasal wall vascular bed and should not be read as a complete bone-only intraosseous map."),
+    nerveRelationships: v(["Nasal mucosa over the concha receives sensory and autonomic innervation from branches of V1/V2 and pterygopalatine pathways; this is mucosal innervation, not direct innervation of the bone."],[src.openstax,src.nasalCavity]),
     biomechanicalFunctions: v(["Increases nasal cavity surface area and contributes to conditioning of inspired air through the mucosal turbinate system."],[src.openstax]),
     clinical: {
       clinicalAnatomy: v(["Inferior turbinate hypertrophy can contribute to nasal airway obstruction; mucosal and bony components should be distinguished."],[src.openstax]),
