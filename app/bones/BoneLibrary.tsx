@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { BONE_DATABASE } from './bone-database';
 import type { BoneRecord, ResearchField } from './types';
 
-type Props = { onClose: () => void };
+type Props = { onClose: () => void; onExplore: (boneName: string) => void };
 const FIELD_LABELS: Array<[string, (b: BoneRecord) => ResearchField<unknown>]> = [
   ['Position & orientation', b => b.details.positionAndOrientation],
   ['Surfaces & borders', b => b.details.surfacesAndBorders],
@@ -34,7 +34,7 @@ function Field({ label, field }: { label: string; field: ResearchField<unknown> 
     {field.sourceIds?.length ? <p className="bone-source-ids">Sources: {field.sourceIds.join(', ')}</p> : null}
   </section>;
 }
-export default function BoneLibrary({ onClose }: Props) {
+export default function BoneLibrary({ onClose, onExplore }: Props) {
   const [query, setQuery] = useState('');
   const [division, setDivision] = useState('all');
   const [category, setCategory] = useState('all');
@@ -53,7 +53,7 @@ export default function BoneLibrary({ onClose }: Props) {
       <div className="bone-library-summary"><strong>{BONE_DATABASE.records.length} records</strong><span>Axial: {BONE_DATABASE.records.filter(b=>b.division==='axial').length}</span><span>Appendicular: {BONE_DATABASE.records.filter(b=>b.division==='appendicular').length}</span><span>{BONE_DATABASE.sources.length} reference sources</span></div>
       <div className="bone-library-layout">
         <aside className="bone-library-list"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search English, Hindi, Latin…" aria-label="Search bones"/><div className="bone-filters"><select value={division} onChange={e=>setDivision(e.target.value)}><option value="all">All divisions</option><option value="axial">Axial</option><option value="appendicular">Appendicular</option></select><select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All groups</option>{categories.map(c=><option key={c}>{c}</option>)}</select></div><p className="bone-result-count">{filtered.length} matching bones</p><div className="bone-results">{filtered.map(b=><button key={b.id} className={selected?.id===b.id?'selected':''} onClick={()=>setSelectedId(b.id)}><span>{b.englishName}</span><small>{b.region} · {b.side}</small></button>)}{!filtered.length&&<p className="bone-empty">No bones match this search.</p>}</div></aside>
-        {selected ? <article className="bone-detail"><div className="bone-detail-title"><div><span className="bone-kicker">{selected.division} skeleton · {selected.category}</span><h3>{selected.englishName}</h3><p>{selected.hindiName} · <i>{selected.latinName}</i></p></div><span className="bone-side">{selected.side}</span></div><div className="bone-meta"><span>ID <b>{selected.id}</b></span><span>Type <b>{selected.boneType}</b></span><span>Region <b>{selected.region}</b></span></div><div className="bone-status-summary">{Object.entries(statusCounts).map(([s,n])=><span key={s} className={'bone-status status-'+s}>{n} {s.replaceAll('-', ' ')}</span>)}</div><div className="bone-fields">{FIELD_LABELS.map(([label,get])=><Field key={label} label={label} field={get(selected)}/>)}</div><h4 className="bone-sources-title">Database references</h4><div className="bone-sources">{selected.sourceIds.map(id=>{const source=BONE_DATABASE.sources.find(s=>s.id===id);return source?<a key={id} href={source.url} target="_blank" rel="noreferrer"><b>{source.title}</b><small>{source.publisher} · {source.scope}</small></a>:null;})}</div><p className="bone-mapping-note">3D mesh mapping: {selected.modelMapping.note}</p></article> : <div className="bone-empty">Select a bone to inspect its anatomy.</div>}
+        {selected ? <article className="bone-detail"><div className="bone-detail-title"><div><span className="bone-kicker">{selected.division} skeleton · {selected.category}</span><h3>{selected.englishName}</h3><p>{selected.hindiName} · <i>{selected.latinName}</i></p></div><span className="bone-side">{selected.side}</span></div><div className="bone-meta"><span>ID <b>{selected.id}</b></span><span>Type <b>{selected.boneType}</b></span><span>Region <b>{selected.region}</b></span></div><button className="bone-explore-button" onClick={()=>onExplore(selected.englishName)}>Find this bone in the 3D atlas ↗</button><div className="bone-status-summary">{Object.entries(statusCounts).map(([s,n])=><span key={s} className={'bone-status status-'+s}>{n} {s.replaceAll('-', ' ')}</span>)}</div><div className="bone-fields">{FIELD_LABELS.map(([label,get])=><Field key={label} label={label} field={get(selected)}/>)}</div><h4 className="bone-sources-title">Database references</h4><div className="bone-sources">{selected.sourceIds.map(id=>{const source=BONE_DATABASE.sources.find(s=>s.id===id);return source?<a key={id} href={source.url} target="_blank" rel="noreferrer"><b>{source.title}</b><small>{source.publisher} · {source.scope}</small></a>:null;})}</div><p className="bone-mapping-note">3D mesh mapping: {selected.modelMapping.note}</p></article> : <div className="bone-empty">Select a bone to inspect its anatomy.</div>}
       </div>
     </div>
   </div>;
