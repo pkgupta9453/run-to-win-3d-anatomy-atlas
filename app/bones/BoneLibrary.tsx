@@ -35,6 +35,8 @@ function Field({ label, field }: { label: string; field: ResearchField<unknown> 
       ? <div className="bone-landmark-list">{(field.value as BoneLandmark[]).map((landmark, i) => <article className="bone-landmark-item" key={landmark.id ?? landmark.name + i}>
           <h5>{landmark.name}{landmark.latinName ? <i> · {landmark.latinName}</i> : null}</h5>
           {landmark.description && <p>{landmark.description}</p>}
+          {landmark.category && <p><b>Category:</b> {landmark.category.replaceAll("-", " ")}</p>}
+          {landmark.boneSurfaceOrRegion && <p><b>Bone surface/region:</b> {landmark.boneSurfaceOrRegion}</p>}
           {landmark.exactLocation && <p><b>Exact location:</b> {landmark.exactLocation}</p>}
           {landmark.anatomicalOrientation && <p><b>Orientation:</b> {landmark.anatomicalOrientation}</p>}
           {landmark.relatedStructures?.length ? <p><b>Related structures:</b> {landmark.relatedStructures.join('; ')}</p> : null}
@@ -42,6 +44,9 @@ function Field({ label, field }: { label: string; field: ResearchField<unknown> 
           {landmark.ligamentAttachments?.length ? <p><b>Ligament attachments:</b> {landmark.ligamentAttachments.join('; ')}</p> : null}
           {landmark.articulations?.length ? <p><b>Articulations:</b> {landmark.articulations.join('; ')}</p> : null}
           {landmark.clinicalSignificance && <p><b>Clinical significance:</b> {landmark.clinicalSignificance}</p>}
+          {landmark.verificationStatus && <p><b>Verification:</b> <span className={"bone-status status-" + landmark.verificationStatus}>{landmark.verificationStatus.replaceAll("-", " ")}</span></p>}
+          {landmark.verificationNote && <p><b>Verification note:</b> {landmark.verificationNote}</p>}
+          <p><b>3D mapping:</b> {landmark.mappingStatus ?? "unmapped"}</p>
           <small>Sources: {landmark.sourceIds.join(', ')}</small>
         </article>)}</div>
       : pretty(field.value).length > 0 ? <ul>{pretty(field.value).map((item, i) => <li key={i}>{item}</li>)}</ul> : <p className="bone-pending">{field.note || 'No curated entry yet.'}</p>}
@@ -53,11 +58,26 @@ export default function BoneLibrary({ onClose, onExplore }: Props) {
   const [query, setQuery] = useState('');
   const [division, setDivision] = useState('all');
   const [category, setCategory] = useState('all');
+  const [landmarkCategory, setLandmarkCategory] = useState('all');
+  const [muscleFilter, setMuscleFilter] = useState('all');
+  const [ligamentFilter, setLigamentFilter] = useState('all');
+  const [articularFilter, setArticularFilter] = useState('all');
+  const [verificationFilter, setVerificationFilter] = useState('all');
   const [selectedId, setSelectedId] = useState(BONE_DATABASE.records[0]?.id ?? '');
   const categories = useMemo(() => [...new Set(BONE_DATABASE.records.map(b => b.category))].sort(), []);
+  const allLandmarks = useMemo(() => BONE_DATABASE.records.flatMap(b => b.details.importantLandmarks.value ?? []), []);
+  const landmarkCategories = useMemo(() => [...new Set(allLandmarks.map(l => l.category).filter(Boolean))].sort(), [allLandmarks]);
+  const muscleNames = useMemo(() => [...new Set(allLandmarks.flatMap(l => l.muscleAttachments ?? []))].sort(), [allLandmarks]);
+  const ligamentNames = useMemo(() => [...new Set(allLandmarks.flatMap(l => l.ligamentAttachments ?? []))].sort(), [allLandmarks]);
+  const verificationStatuses = ['verified', 'variable', 'not-applicable', 'not-yet-researched', 'source-conflict'];
   const filtered = useMemo(() => BONE_DATABASE.records.filter(b =>
     (division === 'all' || b.division === division) &&
     (category === 'all' || b.category === category) &&
+    (landmarkCategory === 'all' || (b.details.importantLandmarks.value ?? []).some(l => l.category === landmarkCategory)) &&
+    (muscleFilter === 'all' || (b.details.importantLandmarks.value ?? []).some(l => (l.muscleAttachments ?? []).some(a => a === muscleFilter))) &&
+    (ligamentFilter === 'all' || (b.details.importantLandmarks.value ?? []).some(l => (l.ligamentAttachments ?? []).some(a => a === ligamentFilter))) &&
+    (articularFilter === 'all' || (b.details.importantLandmarks.value ?? []).some(l => (l.articulations ?? []).some(a => a.toLowerCase().includes(articularFilter.toLowerCase())))) &&
+    (verificationFilter === 'all' || (b.details.importantLandmarks.value ?? []).some(l => l.verificationStatus === verificationFilter)) &&
     [b.englishName, b.hindiName, b.latinName, b.region,
       ...(b.details.importantLandmarks.value ?? []).flatMap(item => [item.name, item.latinName ?? '', item.description ?? '', item.exactLocation ?? '']),
       ...(b.details.attachments.muscleAttachments.value ?? []),
@@ -65,7 +85,7 @@ export default function BoneLibrary({ onClose, onExplore }: Props) {
       ...(b.details.attachments.jointNames.value ?? []),
       ...(b.details.attachments.articulations.value ?? []),
     ].some(v => v.toLowerCase().includes(query.toLowerCase().trim()))
-  ), [query, division, category]);
+  ), [query, division, category, landmarkCategory, muscleFilter, ligamentFilter, articularFilter, verificationFilter]);
   const selected = filtered.find(b => b.id === selectedId) ?? filtered[0];
   const statusCounts = selected ? FIELD_LABELS.reduce((acc, [, get]) => { const status = get(selected).status; acc[status] = (acc[status] ?? 0) + 1; return acc; }, {} as Record<string, number>) : {};
   return <div className="bone-library-backdrop" role="dialog" aria-modal="true" aria-label="206 bone anatomy library">
@@ -91,7 +111,12 @@ export default function BoneLibrary({ onClose, onExplore }: Props) {
         <p>Inventory coverage is not proof of exhaustive landmark enumeration or independent expert verification. 3D landmark coordinates remain unmapped.</p>
       </section>
       <div className="bone-library-layout">
-        <aside className="bone-library-list"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search bone, landmark, muscle, ligament, joint…" aria-label="Search bones"/><div className="bone-filters"><select value={division} onChange={e=>setDivision(e.target.value)}><option value="all">All divisions</option><option value="axial">Axial</option><option value="appendicular">Appendicular</option></select><select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All groups</option>{categories.map(c=><option key={c}>{c}</option>)}</select></div><p className="bone-result-count">{filtered.length} matching bones</p><div className="bone-results">{filtered.map(b=><button key={b.id} className={selected?.id===b.id?'selected':''} onClick={()=>setSelectedId(b.id)}><span>{b.englishName}</span><small>{b.region} · {b.side}</small></button>)}{!filtered.length&&<p className="bone-empty">No bones match this search.</p>}</div></aside>
+        <aside className="bone-library-list"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search bone, landmark, muscle, ligament, joint…" aria-label="Search bones"/><div className="bone-filters"><select value={division} onChange={e=>setDivision(e.target.value)}><option value="all">All divisions</option><option value="axial">Axial</option><option value="appendicular">Appendicular</option></select><select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All groups</option>{categories.map(c=><option key={c}>{c}</option>)}</select>
+      <select value={landmarkCategory} onChange={e=>setLandmarkCategory(e.target.value)}><option value="all">All landmark types</option>{landmarkCategories.map(c=><option key={c} value={c}>{c?.replaceAll('-', ' ')}</option>)}</select>
+      <select value={muscleFilter} onChange={e=>setMuscleFilter(e.target.value)}><option value="all">All muscle attachments</option>{muscleNames.map(c=><option key={c} value={c}>{c}</option>)}</select>
+      <select value={ligamentFilter} onChange={e=>setLigamentFilter(e.target.value)}><option value="all">All ligament attachments</option>{ligamentNames.map(c=><option key={c} value={c}>{c}</option>)}</select>
+      <select value={articularFilter} onChange={e=>setArticularFilter(e.target.value)}><option value="all">All articulations</option><option value="temporomandibular">Temporomandibular</option><option value="atlanto-occipital">Atlanto-occipital</option><option value="palatine">Palatine / nasal septum</option></select>
+      <select value={verificationFilter} onChange={e=>setVerificationFilter(e.target.value)}><option value="all">All verification statuses</option>{verificationStatuses.map(s=><option key={s} value={s}>{s.replaceAll('-', ' ')}</option>)}</select></div><p className="bone-result-count">{filtered.length} matching bones</p><div className="bone-results">{filtered.map(b=><button key={b.id} className={selected?.id===b.id?'selected':''} onClick={()=>setSelectedId(b.id)}><span>{b.englishName}</span><small>{b.region} · {b.side}</small></button>)}{!filtered.length&&<p className="bone-empty">No bones match this search.</p>}</div></aside>
         {selected ? <article className="bone-detail"><div className="bone-detail-title"><div><span className="bone-kicker">{selected.division} skeleton · {selected.category}</span><h3>{selected.englishName}</h3><p>{selected.hindiName} · <i>{selected.latinName}</i></p></div><span className="bone-side">{selected.side}</span></div><div className="bone-meta"><span>ID <b>{selected.id}</b></span><span>Type <b>{selected.boneType}</b></span><span>Region <b>{selected.region}</b></span></div><button className="bone-explore-button" onClick={()=>onExplore(selected.englishName)}>Find this bone in the 3D atlas ↗</button><div className="bone-status-summary">{Object.entries(statusCounts).map(([s,n])=><span key={s} className={'bone-status status-'+s}>{n} {s.replaceAll('-', ' ')}</span>)}</div><div className="bone-fields">{FIELD_LABELS.map(([label,get])=><Field key={label} label={label} field={get(selected)}/>)}</div><h4 className="bone-sources-title">Database references</h4><div className="bone-sources">{selected.sourceIds.map(id=>{const source=BONE_DATABASE.sources.find(s=>s.id===id);return source?<a key={id} href={source.url} target="_blank" rel="noreferrer"><b>{source.title}</b><small>{source.publisher} · {source.scope}</small></a>:null;})}</div><p className="bone-mapping-note">3D mesh mapping: {selected.modelMapping.note}</p></article> : <div className="bone-empty">Select a bone to inspect its anatomy.</div>}
       </div>
     </div>
