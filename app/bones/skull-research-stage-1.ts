@@ -609,7 +609,7 @@ function enrichLandmark(landmark: import("./types").BoneLandmark, bone: BoneReco
     muscleAttachments: metadata.muscleAttachments,
     tendonAttachments: metadata.tendonAttachments,
     fascialAttachments: metadata.fascialAttachments,
-    retinacularAttachments: metadata.retininacularAttachments,
+    retinacularAttachments: metadata.retinacularAttachments,
     duralAttachments: metadata.duralAttachments,
     ligamentAttachments: metadata.ligamentAttachments,
     articulations: metadata.articulations,
