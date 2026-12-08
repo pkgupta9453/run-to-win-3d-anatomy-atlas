@@ -1,0 +1,82 @@
+export type BoneDivision = "axial" | "appendicular";
+export type BoneSide = "left" | "right" | "unpaired";
+export type BoneType = "long" | "short" | "flat" | "irregular" | "sesamoid" | "pneumatic" | "sutural" | "specialized";
+export type ResearchStatus = "verified" | "not-yet-researched" | "not-applicable" | "variable" | "source-conflict";
+
+export interface ResearchField<T> {
+  status: ResearchStatus;
+  value?: T;
+  note?: string;
+  sourceIds?: string[];
+}
+
+export interface BoneLandmark {
+  name: string;
+  latinName?: string;
+  description?: string;
+  sourceIds: string[];
+}
+
+export interface BoneAttachments {
+  muscleAttachments: ResearchField<string[]>;
+  ligamentAttachments: ResearchField<string[]>;
+  articulations: ResearchField<string[]>;
+  jointNames: ResearchField<string[]>;
+}
+
+export interface BoneClinicalProfile {
+  clinicalAnatomy: ResearchField<string[]>;
+  commonFracturesAndInjuries: ResearchField<string[]>;
+  surgicalAnatomy: ResearchField<string[]>;
+  physiotherapyRelevance: ResearchField<string[]>;
+}
+
+export interface BoneDetails {
+  positionAndOrientation: ResearchField<string>;
+  surfacesAndBorders: ResearchField<string[]>;
+  processesFossaeForaminaAndCondyles: ResearchField<string[]>;
+  importantLandmarks: ResearchField<BoneLandmark[]>;
+  attachments: BoneAttachments;
+  bloodSupply: ResearchField<string[]>;
+  nerveRelationships: ResearchField<string[]>;
+  biomechanicalFunctions: ResearchField<string[]>;
+  clinical: BoneClinicalProfile;
+}
+
+export interface BoneSource {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  scope: string;
+}
+
+export interface BoneRecord {
+  id: string;
+  pairGroup: string | null;
+  englishName: string;
+  hindiName: string;
+  latinName: string;
+  division: BoneDivision;
+  category: string;
+  region: string;
+  side: BoneSide;
+  boneType: BoneType;
+  details: BoneDetails;
+  sourceIds: string[];
+  modelMapping: {
+    status: "not-mapped-in-this-phase";
+    fmaConceptIds: string[];
+    meshIds: string[];
+    note: string;
+  };
+}
+
+export interface BoneDatabase {
+  title: string;
+  convention: string;
+  totalExpected: 206;
+  divisionTotals: { axial: 80; appendicular: 126 };
+  records: BoneRecord[];
+  sources: BoneSource[];
+}
