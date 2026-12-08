@@ -23,7 +23,7 @@ for (const bone of bones.filter(b => skullIds.has(b.id))) {
     assert.ok(landmark.id?.startsWith(bone.id + ".landmark."), bone.id + " landmark ID must retain its exact bone/laterality identity");
     assert.ok(landmark.name.trim(), bone.id + " landmark must have a name");
     assert.ok(landmark.description?.trim(), bone.id + " landmark must have an anatomical description");
-    assert.ok(landmark.sourceIds.length > 0 && landmark.sourceIds.every(id => sourceIds.has(id)), bone.id + " landmark must cite registered sources");
+    assert.ok(landmark.sourceIds.length > 0 && landmark.sourceIds.every(id => BONE_DATABASE.sources.some(source => source.id === id)), bone.id + " landmark must cite registered sources");
     assert.ok(["verified", "variable", "not-applicable", "not-yet-researched", "source-conflict"].includes(landmark.verificationStatus), bone.id + " landmark has invalid verification status");
     assert.ok(["mapped-and-verified", "candidate-unverified", "unmapped"].includes(landmark.mappingStatus), bone.id + " landmark has invalid 3D mapping status");
     if (landmark.mappingStatus === "mapped-and-verified") assert.ok(bone.modelMapping.meshIds.length > 0, bone.id + " cannot claim mapped landmark without confirmed bone mesh identity");
