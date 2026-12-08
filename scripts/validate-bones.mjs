@@ -101,6 +101,32 @@ for (const [id, pair] of groups) {
   assert.deepEqual(new Set(pair.map((bone) => bone.side)), new Set(["left", "right"]), id + " must have one left and one right record");
 }
 
+const allFields = bones.flatMap((bone) => [
+  bone.details.positionAndOrientation, bone.details.surfacesAndBorders,
+  bone.details.processesFossaeForaminaAndCondyles, bone.details.importantLandmarks,
+  bone.details.attachments.muscleAttachments, bone.details.attachments.ligamentAttachments,
+  bone.details.attachments.articulations, bone.details.attachments.jointNames,
+  bone.details.bloodSupply, bone.details.nerveRelationships, bone.details.biomechanicalFunctions,
+  bone.details.clinical.clinicalAnatomy, bone.details.clinical.commonFracturesAndInjuries,
+  bone.details.clinical.surgicalAnatomy, bone.details.clinical.physiotherapyRelevance,
+]);
+const fieldsFor = (bone) => [
+  bone.details.positionAndOrientation, bone.details.surfacesAndBorders,
+  bone.details.processesFossaeForaminaAndCondyles, bone.details.importantLandmarks,
+  bone.details.attachments.muscleAttachments, bone.details.attachments.ligamentAttachments,
+  bone.details.attachments.articulations, bone.details.attachments.jointNames,
+  bone.details.bloodSupply, bone.details.nerveRelationships, bone.details.biomechanicalFunctions,
+  bone.details.clinical.clinicalAnatomy, bone.details.clinical.commonFracturesAndInjuries,
+  bone.details.clinical.surgicalAnatomy, bone.details.clinical.physiotherapyRelevance,
+];
+const fullyVerifiedBones = bones.filter((bone) => fieldsFor(bone).every((field) => field.status === "verified"));
+const bonesWithPendingFields = bones.filter((bone) => fieldsFor(bone).some((field) => field.status === "not-yet-researched"));
+const bonesRequiringManualReview = bones.filter((bone) => fieldsFor(bone).some((field) => field.status !== "verified"));
+const fieldStatusTotals = Object.fromEntries(["verified", "variable", "not-applicable", "not-yet-researched", "source-conflict"].map((status) => [status, allFields.filter((field) => field.status === status).length]));
+assert.equal(Object.values(fieldStatusTotals).reduce((sum, count) => sum + count, 0), bones.length * 15, "All 15 fields on every bone must have exactly one status");
+assert.equal(new Set(BONE_DATABASE.sources.map((source) => source.id)).size, BONE_DATABASE.sources.length, "Source IDs must be unique");
+const invalidSourceReferences = bones.reduce((count, bone) => count + bone.sourceIds.filter((id) => !sourceIds.has(id)).length, 0);
+assert.equal(invalidSourceReferences, 0, "All bone-level source references must resolve");
 const report = {
   valid: true,
   total: bones.length,
@@ -109,6 +135,11 @@ const report = {
   pairedRecords: paired.length,
   bilateralPairGroups: groups.size,
   unpairedRecords: unpaired.length,
+  fullyResearchedBones: fullyVerifiedBones.length,
+  bonesWithAtLeastOnePendingField: bonesWithPendingFields.length,
+  bonesRequiringManualReview: bonesRequiringManualReview.length,
+  fieldStatusTotals,
+  invalidSourceReferences,
   skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
   skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
   stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
