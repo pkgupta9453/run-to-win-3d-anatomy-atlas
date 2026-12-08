@@ -4,7 +4,7 @@ import { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-resea
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 import { applyStageTwoResearch, STAGE_2_SOURCES } from "./stage-2-research.ts";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
-import { applyStageThreeAResearch, STAGE_3A_SOURCES } from "./stage-3a-thoracic-cage.ts";
+import { applyStageThreeAResearch, STAGE_3A_SOURCES } from "./stage-3a-thoracic-cage.ts";\n// @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.\nimport { applyStageThreeBResearch, STAGE_3B_SOURCES } from "./stage-3b-upper-limb.ts";
 
 const SOURCES = {
   seer: "seer-skeleton-divisions",
