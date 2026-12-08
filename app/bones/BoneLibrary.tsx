@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { BONE_DATABASE } from './bone-database';
 import { STAGE_5_COMPLETION_REPORT } from './stage-5-completion-report';
+import { STAGE_5_3_LANDMARK_RESEARCH_REPORT } from './stage-5-3-landmark-research-report';
 import type { BoneLandmark, BoneRecord, ResearchField } from './types';
 
 type Props = { onClose: () => void; onExplore: (boneName: string) => void };
@@ -80,6 +81,14 @@ export default function BoneLibrary({ onClose, onExplore }: Props) {
         <span>{STAGE_5_COMPLETION_REPORT.mappedBones} bones mapped to verified 3D meshes</span>
         <span>{STAGE_5_COMPLETION_REPORT.independentFieldSignoffCount} independent field sign-offs</span>
         <p>Landmark entries are text records; they are not yet mapped to 3D coordinates. Name-based 3D search is not an exact mesh match.</p>
+      </section>
+      <section className="bone-library-summary" aria-label="Stage 5.3 skull landmark inventory">
+        <strong>Stage 5.3 · Skull landmark inventory</strong>
+        <span>{STAGE_5_3_LANDMARK_RESEARCH_REPORT.inspectedBoneRecords} / {STAGE_5_3_LANDMARK_RESEARCH_REPORT.expectedBoneRecords} skull records present</span>
+        <span>{STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries} current landmark entries</span>
+        <span>{STAGE_5_3_LANDMARK_RESEARCH_REPORT.structuredLandmarkEntries} with structured metadata ({STAGE_5_3_LANDMARK_RESEARCH_REPORT.structuredMetadataCoveragePercent}%)</span>
+        <span>{STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithValidRegisteredSources} with valid registered source IDs</span>
+        <p>Inventory coverage is not proof of exhaustive landmark enumeration or independent expert verification. 3D landmark coordinates remain unmapped.</p>
       </section>
       <div className="bone-library-layout">
         <aside className="bone-library-list"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search bone, landmark, muscle, ligament, joint…" aria-label="Search bones"/><div className="bone-filters"><select value={division} onChange={e=>setDivision(e.target.value)}><option value="all">All divisions</option><option value="axial">Axial</option><option value="appendicular">Appendicular</option></select><select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All groups</option>{categories.map(c=><option key={c}>{c}</option>)}</select></div><p className="bone-result-count">{filtered.length} matching bones</p><div className="bone-results">{filtered.map(b=><button key={b.id} className={selected?.id===b.id?'selected':''} onClick={()=>setSelectedId(b.id)}><span>{b.englishName}</span><small>{b.region} · {b.side}</small></button>)}{!filtered.length&&<p className="bone-empty">No bones match this search.</p>}</div></aside>
