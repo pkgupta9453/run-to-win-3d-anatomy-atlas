@@ -1,4 +1,4 @@
-import type { BoneDatabase, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";
+import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";
 
 const SOURCES = {
   seer: "seer-skeleton-divisions",
@@ -17,7 +17,7 @@ function emptyDetails() {
     positionAndOrientation: pending<string>(),
     surfacesAndBorders: pending<string[]>(),
     processesFossaeForaminaAndCondyles: pending<string[]>(),
-    importantLandmarks: pending<[]>(),
+    importantLandmarks: pending<BoneLandmark[]>(),
     attachments: {
       muscleAttachments: pending<string[]>(),
       ligamentAttachments: pending<string[]>(),
@@ -69,8 +69,8 @@ function one(id: string, name: string, hindi: string, division: Seed["division"]
   add({ id, name, hindi, division, category, region, type, latin });
 }
 function pair(id: string, name: string, hindi: string, division: Seed["division"], category: string, region: string, type: BoneType, latin?: string) {
-  add({ id: id + "-L", name: "Left " + name, hindi: "बायाँ " + hindi, latin: latin ? "Os " + latin + " sinistrum" : "Left " + name, division, category, region, side: "left", type, pairGroup: id });
-  add({ id: id + "-R", name: "Right " + name, hindi: "दायाँ " + hindi, latin: latin ? "Os " + latin + " dextrum" : "Right " + name, division, category, region, side: "right", type, pairGroup: id });
+  add({ id: id + "-L", name: "Left " + name, hindi: "बायाँ " + hindi, latin: latin ?? "Left " + name, division, category, region, side: "left", type, pairGroup: id });
+  add({ id: id + "-R", name: "Right " + name, hindi: "दायाँ " + hindi, latin: latin ?? "Right " + name, division, category, region, side: "right", type, pairGroup: id });
 }
 
 // AXIAL SKELETON — 80
