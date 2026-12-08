@@ -27,6 +27,16 @@ const src = {
   nasalConcha: "statpearls-nasal-concha",
   medialPalpebralLigament: "hwang-2013-medial-palpebral-ligament",
   orbitalAnatomy: "salgado-lopez-2020-orbital-anatomy",
+  calvarialVascularization: "lammers-2023-calvarial-vascularization",
+  frontalVascular: "elsevier-complete-anatomy-frontal-bone",
+  parietalVascular: "elsevier-complete-anatomy-parietal-bone",
+  temporalVascular: "elsevier-complete-anatomy-temporal-bone",
+  sphenoidVascular: "elsevier-complete-anatomy-sphenoid-bone",
+  zygomaticVascular: "herring-ochareon-2016-zygomatic-vascularization",
+  mandibleRehab: "meara-2023-mandibular-fracture-physiotherapy",
+  maxillaRehab: "statpearls-maxillary-fracture-rehabilitation",
+  zygomaticRehab: "statpearls-zygomatic-arch-fracture-rehabilitation",
+  temporalRehab: "entuk-temporal-bone-fracture-guideline",
 };
 
 const v = <T,>(value: T, sourceIds: string[], note?: string): ResearchField<T> => ({ status: "verified", value, sourceIds, ...(note ? { note } : {}) });
@@ -73,6 +83,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Parietal bones","Sphenoid","Ethmoid","Nasal bones","Maxillae","Lacrimal bones","Zygomatic bones"], [src.openstax,src.frontal]),
       jointNames: v(["Coronal suture","Frontonasal sutures","Frontozygomatic sutures","Frontomaxillary sutures","Frontolacrimal sutures","Sphenofrontal and frontoethmoidal sutures"], [src.openstax,src.frontal]),
     },
+    bloodSupply: v(["The middle meningeal artery is listed as an arterial source for the frontal bone. A five-cadaver vascular injection study also demonstrated maxillary-artery-derived periosteal supply to the frontal calvarium; this does not establish a complete intraosseous arterial map."],[src.frontalVascular,src.calvarialVascularization], "The periosteal territory is identified separately from the intraosseous circulation; scalp vessels are not assumed to supply the frontal bone directly."),
     nerveRelationships: v(["Supraorbital nerve and vessels pass through the supraorbital notch/foramen; this is a relationship to an opening, not a nerve supply to the bone."], [src.openstax,src.frontal]),
     biomechanicalFunctions: v(["Contributes to protection of the frontal lobes.","Forms the forehead and superior orbital margins/roofs."], [src.openstax,src.frontal]),
     clinical: {
@@ -93,6 +104,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Opposite parietal","Frontal","Occipital","Temporal","Sphenoid"],[src.openstax,src.skull]),
       jointNames: v(["Sagittal suture","Coronal suture","Lambdoid suture","Squamous suture","Sphenoparietal suture"],[src.openstax,src.skull]),
     },
+    bloodSupply: v(["The middle meningeal artery is identified as the arterial supply of the parietal bone."],[src.parietalVascular], "This is a reference-level arterial supply statement; it does not claim a complete map of intraosseous territories or individual vascular variation."),
     nerveRelationships: na("No named nerve traverses or is transmitted through the parietal bone. Meningeal grooves and adjacent periosteal/dural sensory relationships are not classified as a nerve supply to the bone."),
     biomechanicalFunctions: v(["Forms the cranial vault and contributes to protection of the cerebral hemispheres."],[src.openstax,src.skull]),
     clinical: {
@@ -121,13 +133,14 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Parietal","Occipital","Sphenoid","Zygomatic","Mandible"],[src.openstax,src.skull]),
       jointNames: v(["Squamous, parietomastoid and occipitomastoid sutures","Temporomandibular joint"],[src.openstax,src.skull]),
     },
+    bloodSupply: v(["The temporal bone is supplied by middle meningeal, posterior auricular and stylomastoid arterial branches. A cadaveric vascular injection study additionally identified maxillary-artery-derived periosteal supply, with anterior and posterior deep temporal arteries codominant in the temporal region."],[src.temporalVascular,src.calvarialVascularization], "The periosteal territory is distinguished from the intraosseous circulation; the study does not provide a complete adult human nutrient-artery map."),
     nerveRelationships: v(["Facial nerve exits through the stylomastoid foramen; the vestibulocochlear nerve enters the internal acoustic meatus with the facial nerve.","Carotid canal transmits the internal carotid artery and sympathetic plexus; these are passage relationships, not innervation of the bone."],[src.openstax,src.skull]),
     biomechanicalFunctions: v(["Contributes to the cranial base and lateral wall.","Provides the mandibular articular surface for jaw movement.","Encloses structures of hearing and balance."],[src.openstax]),
     clinical: {
       clinicalAnatomy: v(["Temporal bone trauma may affect the middle/inner ear, facial nerve, carotid canal or adjacent intracranial structures.","The mastoid process is an important surgical and palpation landmark."],[src.openstax,src.skull]),
       commonFracturesAndInjuries: v(["Temporal bone fractures may be associated with hearing loss, vestibular symptoms, facial nerve injury and cerebrospinal fluid leak; fracture pattern and otic-capsule involvement matter."],[src.skull]),
       surgicalAnatomy: v(["Mastoidectomy and skull-base approaches require precise localization of the facial nerve, sigmoid sinus, tegmen and otic capsule."],[src.skull]),
-      physiotherapyRelevance: pending("A bone-specific physiotherapy recommendation is not established by the anatomical sources currently registered; require rehabilitation or clinical outcome evidence before marking verified."),
+      physiotherapyRelevance: v(["When temporal bone fracture is associated with post-traumatic vertigo or vestibular dysfunction, vestibular rehabilitation is recommended as symptom-directed rehabilitation."],[src.temporalRehab], "The intervention targets the associated vestibular impairment, not the bone itself or fracture union; use depends on clinical assessment."),
     },
   }),
   "ax-cran-occipital": profile({
@@ -141,6 +154,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Right and left atlas (C1) at the occipital condyles","Sphenoid at the clivus","Parietal and temporal bones at the cranial sutures"],[src.openstax,src.skull,src.occipital]),
       jointNames: v(["Atlanto-occipital joints","Lambdoid and occipitomastoid sutures","Spheno-occipital synchondrosis in development, typically fused in adults"],[src.openstax,src.skull,src.occipital]),
     },
+    bloodSupply: v(["The occipital artery supplies the occipital region; its mastoid branch specifically supplies mastoid air cells, diploe and dura mater."],[src.occipital], "Only the documented mastoid-branch contribution to diploe is stated as a direct osseous-region supply; the broader scalp territory is not treated as intraosseous supply."),
     nerveRelationships: v(["Hypoglossal nerve (CN XII) passes through the hypoglossal canal.","Foramen magnum transmits the medulla/spinal cord and spinal roots of accessory nerve; vertebral arteries and associated structures also pass through."],[src.openstax,src.skull,src.occipital]),
     biomechanicalFunctions: v(["Transfers head load to the atlas through the occipital condyles.","Forms the posterior cranial base and protects posterior cranial contents."],[src.openstax,src.occipital]),
     clinical: {
@@ -161,6 +175,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Frontal","Ethmoid","Occipital","Right and left temporal","Right and left parietal","Right and left zygomatic","Right and left palatine","Right and left vomer"],[src.openstax,src.skull,src.sphenoid]),
       jointNames: v(["Sphenofrontal, sphenoparietal, sphenosquamous and sphenopetrosal sutures","Spheno-occipital synchondrosis (developmental; normally fused in adults)","Sphenoethmoidal and sphenopalatine sutures"],[src.openstax,src.skull,src.sphenoid]),
     },
+    bloodSupply: v(["The middle meningeal artery is listed as an arterial source for the sphenoid bone. A cadaveric injection study also demonstrated maxillary-artery-derived periosteal supply to the sphenoid calvarium."],[src.sphenoidVascular,src.calvarialVascularization], "The internal carotid artery traversing the carotid canal is not interpreted here as proof of nutrient supply to the sphenoid bone; periosteal and intraosseous territories are not conflated."),
     nerveRelationships: v(["Optic nerve (CN II) passes through optic canal.","CN III, IV, V1, VI and ophthalmic veins pass through the superior orbital fissure.","Maxillary nerve (V2) passes through foramen rotundum; mandibular nerve (V3) through foramen ovale; middle meningeal artery enters via foramen spinosum."],[src.openstax,src.skull,src.sphenoid]),
     biomechanicalFunctions: v(["Acts as a central keystone of the cranial base and contributes to the orbit, nasal cavity and middle cranial fossa.","Pterygoid processes provide attachment sites for muscles involved in mastication and soft-palate function."],[src.openstax,src.sphenoid]),
     clinical: {
@@ -208,7 +223,7 @@ const profiles: Record<string, Profile> = {
       clinicalAnatomy: v(["Mandibular canal and mental foramen are important landmarks for regional anesthesia, implant planning and fracture assessment.","TMJ dysfunction can affect jaw movement, chewing and associated cervical/orofacial function."],[src.mandible]),
       commonFracturesAndInjuries: v(["Common fracture regions include condylar process, angle, body, symphysis/parasymphysis and ramus; pattern depends on force direction and dentition."],[src.mandible]),
       surgicalAnatomy: v(["Inferior alveolar and lingual nerves, mandibular canal, tooth roots and facial vessels are important in mandibular osteotomy, fixation and dental surgery."],[src.mandible]),
-      physiotherapyRelevance: pending("A bone-specific physiotherapy recommendation is not established by the anatomical sources currently registered; require rehabilitation or clinical outcome evidence before marking verified."),
+      physiotherapyRelevance: v(["After mandibular fracture treatment, postoperative jaw range-of-motion physiotherapy is used to restore jaw movement and function once fixation and healing status permit."],[src.mandibleRehab], "This is injury- and postoperative-care relevance, not a routine intervention for an intact mandible and not a treatment that accelerates bone union."),
     },
   }),
   "ax-face-maxilla": profile({
@@ -229,7 +244,7 @@ const profiles: Record<string, Profile> = {
       clinicalAnatomy: v(["Maxillary sinus floor is close to posterior tooth roots; sinus anatomy and infraorbital neurovascular bundle are important in dental and sinus procedures.","Midface trauma may disrupt mastication, speech and respiration."],[src.maxilla]),
       commonFracturesAndInjuries: v(["Le Fort I, II and III fracture patterns involve the maxilla and adjacent midface structures."],[src.maxilla]),
       surgicalAnatomy: v(["Orthognathic and sinus procedures must protect the infraorbital neurovascular bundle and account for maxillary artery branches and sinus anatomy."],[src.maxilla]),
-      physiotherapyRelevance: pending("A bone-specific physiotherapy recommendation is not established by the anatomical sources currently registered; require rehabilitation or clinical outcome evidence before marking verified."),
+      physiotherapyRelevance: v(["After maxillary fracture care, patients with restricted mouth opening, particularly following maxillomandibular fixation, may benefit from progressive jaw-mobilization exercises or physiotherapy."],[src.maxillaRehab], "This is fracture-related functional rehabilitation, not a bone-specific exercise for an intact maxilla or a method to accelerate bone healing."),
     },
   }),
   "ax-face-zygomatic": profile({
@@ -246,13 +261,14 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Frontal","Maxilla","Temporal","Sphenoid"],[src.openstax,src.skull,src.zygomatic]),
       jointNames: v(["Frontozygomatic, zygomaticomaxillary, zygomaticotemporal and sphenozygomatic sutures"],[src.openstax,src.zygomatic]),
     },
+    bloodSupply: v(["The zygomatic arch bones receive primary arterial supply from the maxillary artery and its infraorbital branch, with anastomoses to facial-artery branches supplying the periosteum."],[src.zygomaticVascular], "The cited vascular study directly mapped osseous and periosteal vessels in young pigs and discusses human arterial supply separately; it does not claim identical species-specific vessel patterns."),
     nerveRelationships: v(["Zygomaticofacial and zygomaticotemporal nerves (branches of V2 via the zygomatic nerve) pass through corresponding foramina; they supply overlying skin, not the bone."],[src.openstax,src.zygomatic]),
     biomechanicalFunctions: v(["Contributes to lateral orbital protection, cheek contour and zygomatic arch; provides part of the origin for the masseter."],[src.openstax,src.zygomatic]),
     clinical: {
       clinicalAnatomy: v(["Zygomaticomaxillary complex injuries may alter orbital volume, facial width and cheek projection."],[src.skull,src.zygomatic]),
       commonFracturesAndInjuries: v(["Zygomatic arch and zygomaticomaxillary complex fractures are clinically important midface injuries."],[src.skull,src.zygomatic]),
       surgicalAnatomy: v(["Reduction and fixation require attention to orbital walls, infraorbital region and arch alignment."],[src.skull,src.zygomatic]),
-      physiotherapyRelevance: pending("A bone-specific physiotherapy recommendation is not established by the anatomical sources currently registered; require rehabilitation or clinical outcome evidence before marking verified."),
+      physiotherapyRelevance: v(["After zygomaticomaxillary-complex fracture fixation, physiotherapy may be used to address postoperative trismus and restricted mouth opening."],[src.zygomaticRehab], "This is rehabilitation after a specific fracture and repair; it does not constitute routine physiotherapy for the intact zygomatic bone or direct treatment of bone healing."),
     },
   }),
   "ax-face-nasal": profile({
@@ -379,6 +395,16 @@ export const SKULL_STAGE_1_SOURCES: BoneSource[] = [
   { id: src.nasalConcha, title: "Anatomy, Head and Neck: Nasal Concha", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK546636/", scope: "Inferior nasal turbinate arterial supply and anatomy." },
   { id: src.medialPalpebralLigament, title: "Location and tension of the medial palpebral ligament", publisher: "Journal of Craniofacial Surgery (Lippincott Williams & Wilkins), 2013; PubMed PMID 24220420", url: "https://pubmed.ncbi.nlm.nih.gov/24220420/", scope: "Cadaveric evidence describing superficial and deep layers of the medial palpebral ligament, with the deep layer extending from anterior to posterior lacrimal crest." },
   { id: src.orbitalAnatomy, title: "Orbital Anatomy: Anatomical Relationships of Surrounding Structures", publisher: "Journal of Neurological Surgery Part B: Skull Base, 2020; PubMed PMID 33072475; PMCID PMC7561451", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7561451/", scope: "Orbital anatomy review describing the lacrimal part of orbicularis oculi attachment to the posterior lacrimal crest and adjacent lacrimal bone surface." },
+  { id: src.calvarialVascularization, title: "SP30. Vascularization of Calvarial Bones by Maxillary Artery", publisher: "Plastic and Reconstructive Surgery Global Open, 2023; PSRC 2023 meeting abstract; PMCID PMC10194608", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10194608/", scope: "Five-cadaver injection study identifying maxillary-artery-derived periosteal supply to frontal, temporal and sphenoid calvarial bones; distinguishes periosteal from diploic territories." },
+  { id: src.frontalVascular, title: "Frontal Bone", publisher: "Elsevier Complete Anatomy; anatomical summary referencing Gray’s Anatomy", url: "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/frontal-bone/20545", scope: "Reference-level arterial supply of the frontal bone, listed as middle meningeal artery." },
+  { id: src.parietalVascular, title: "Parietal Bone", publisher: "Elsevier Complete Anatomy; anatomical summary referencing Gray’s Anatomy", url: "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/parietal-bone/20161", scope: "Reference-level arterial supply of the parietal bone, listed as middle meningeal artery." },
+  { id: src.temporalVascular, title: "Temporal Bone", publisher: "Elsevier Complete Anatomy; anatomical summary referencing Gray’s Anatomy", url: "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/temporal-bone/21461", scope: "Reference-level arterial supply of the temporal bone, listed as middle meningeal, posterior auricular and stylomastoid arteries." },
+  { id: src.sphenoidVascular, title: "Sphenoid Bone", publisher: "Elsevier Complete Anatomy; anatomical summary referencing Gray’s Anatomy", url: "https://www.elsevier.com/resources/anatomy/skeletal-system/axial-skeleton/sphenoid-bone/16931", scope: "Reference-level arterial supply of the sphenoid bone, listing middle meningeal and internal carotid arteries; used here only for the middle meningeal contribution." },
+  { id: src.zygomaticVascular, title: "The Periosteum of the Zygomatic Arch: Vascularization and Growth", publisher: "The Anatomical Record, 2016; 299(12):1661–1670; PubMed PMID 27870350", url: "https://pubmed.ncbi.nlm.nih.gov/27870350/", scope: "Vascular study distinguishing osseous from periosteal vessels in juvenile pigs; discussion identifies maxillary artery and infraorbital branch as primary human zygomatic-arch bone supply." },
+  { id: src.mandibleRehab, title: "Applications of Maxillomandibular Fixation, Occlusal Guidance, and Jaw Physiotherapy in the Management of Fractures of the Mandible", publisher: "Otolaryngologic Clinics of North America, 2023; 56(6):1113–1123; PubMed PMID 37659861", url: "https://pubmed.ncbi.nlm.nih.gov/37659861/", scope: "Review describing postoperative jaw range-of-motion physiotherapy as part of functional recovery after mandibular fracture treatment." },
+  { id: src.maxillaRehab, title: "Maxillary Fracture", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK562162/", scope: "Rehabilitation and follow-up after maxillary fracture; progressive jaw mobilization for restricted mouth opening, particularly after maxillomandibular fixation." },
+  { id: src.zygomaticRehab, title: "Zygomatic Arch Fracture", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK549898/", scope: "Postoperative care after zygomatic arch fracture; rehabilitation measures for trismus and restricted mouth opening." },
+  { id: src.temporalRehab, title: "Acute Management of Temporal Bone Fractures", publisher: "ENT UK Clinical Guideline", url: "https://www.entuk.org/_userfiles/pages/files/guidelines/Acute%20management%20of%20temporal%20bone%20fractures.pdf", scope: "Guideline recommending early vestibular rehabilitation when temporal bone fracture is associated with vertigo." },
   { id: src.openstax, title: "7.2 The Skull", publisher: "OpenStax, Anatomy and Physiology 2e", url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull", scope: "Skull divisions, 22-bone inventory, gross anatomy, sutures, cranial fossae, major foramina, facial bones, nasal septum and conchae." },
   { id: src.skull, title: "Anatomy, Head and Neck: Skull", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK499834/", scope: "Cranial vault and base, sutures, pterion, cranial fossae, skull-base foramina and broad skull vascular relationships." },
   { id: src.frontal, title: "Anatomy, Head and Neck: Frontal Bone", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK535424/", scope: "Frontal bone structure, landmarks, frontal sinus and clinical/surgical relationships." },
