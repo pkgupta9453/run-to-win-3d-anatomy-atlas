@@ -45,7 +45,7 @@ export default function BoneLibrary({ onClose }: Props) {
     (category === 'all' || b.category === category) &&
     [b.englishName, b.hindiName, b.latinName, b.region].some(v => v.toLowerCase().includes(query.toLowerCase().trim()))
   ), [query, division, category]);
-  const selected = BONE_DATABASE.records.find(b => b.id === selectedId) ?? filtered[0];
+  const selected = filtered.find(b => b.id === selectedId) ?? filtered[0];
   const statusCounts = selected ? FIELD_LABELS.reduce((acc, [, get]) => { const status = get(selected).status; acc[status] = (acc[status] ?? 0) + 1; return acc; }, {} as Record<string, number>) : {};
   return <div className="bone-library-backdrop" role="dialog" aria-modal="true" aria-label="206 bone anatomy library">
     <div className="bone-library">
