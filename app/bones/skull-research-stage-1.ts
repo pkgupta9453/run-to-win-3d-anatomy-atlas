@@ -11,6 +11,7 @@ const src = {
   sphenoid: "statpearls-sphenoid-bone",
   ethmoid: "statpearls-ethmoid-bone",
   zygomatic: "statpearls-zygomatic-bone",
+  corrugator: "statpearls-corrugator-supercilii",
 };
 
 const v = <T,>(value: T, sourceIds: string[], note?: string): ResearchField<T> => ({ status: "verified", value, sourceIds, ...(note ? { note } : {}) });
@@ -52,7 +53,7 @@ const profiles: Record<string, Profile> = {
       {name:"Frontal sinus",description:"Variable air space within the frontal bone.",sourceIds:[src.openstax,src.frontal]},
     ], [src.openstax,src.frontal]),
     attachments: {
-      muscleAttachments: v(["Corrugator supercilii has an origin near the medial superciliary region; exact attachment descriptions vary by anatomical source.","Orbicularis oculi has attachment relationships at the medial orbital margin; detailed fiber-level attachment mapping is deferred."], [src.frontal], "Only the broad attachment relationships are recorded here; detailed fascial and periosteal descriptions need further verification."),
+      muscleAttachments: v(["Corrugator supercilii originates from the medial supraorbital ridge of the frontal bone and inserts into the dermis of the medial eyebrow."], [src.corrugator], "The orbicularis oculi attachment complex is not assigned to the frontal bone here because its medial orbital attachments span adjacent structures and require a dedicated orbital source."),
       ligamentAttachments: pending("Specific periosteal and medial orbital ligament attachment details require a dedicated orbital anatomy source."),
       articulations: v(["Parietal bones","Sphenoid","Ethmoid","Nasal bones","Maxillae","Lacrimal bones","Zygomatic bones"], [src.openstax,src.frontal]),
       jointNames: v(["Coronal suture","Frontonasal sutures","Frontozygomatic sutures","Frontomaxillary sutures","Frontolacrimal sutures","Sphenofrontal and frontoethmoidal sutures"], [src.openstax,src.frontal]),
@@ -112,7 +113,7 @@ const profiles: Record<string, Profile> = {
     importantLandmarks: v([{name:"External occipital protuberance",description:"Midline posterior palpable prominence and attachment landmark.",sourceIds:[src.openstax,src.occipital]},{name:"Occipital condyles",description:"Articulate with the superior articular facets of the atlas.",sourceIds:[src.openstax,src.occipital]},{name:"Foramen magnum",description:"Passage for the medulla/spinal cord and associated neurovascular structures.",sourceIds:[src.openstax,src.occipital]}],[src.openstax,src.occipital]),
     attachments: {
       muscleAttachments: v(["Trapezius, sternocleidomastoid, splenius capitis and semispinalis capitis attach along the nuchal region.","Rectus capitis posterior major/minor and obliquus capitis superior attach near the nuchal lines and occipital region."],[src.openstax,src.occipital], "Individual attachment sites overlap and vary by muscle; this is a regional summary, not a complete enthesis atlas."),
-      ligamentAttachments: v(["Nuchal ligament attaches to the external occipital protuberance and medial superior nuchal region.","Alar and apical ligaments attach to the occipital region near the foramen magnum."],[src.openstax,src.skull,src.occipital]),
+      ligamentAttachments: v(["Nuchal ligament attaches at the external occipital protuberance and medial nuchal region.","Alar ligament attaches to the occipital region on the medial side of the occipital condyle."],[src.occipital]),
       articulations: v(["Right and left atlas (C1) at the occipital condyles","Sphenoid at the clivus","Parietal and temporal bones at the cranial sutures"],[src.openstax,src.skull,src.occipital]),
       jointNames: v(["Atlanto-occipital joints","Lambdoid and occipitomastoid sutures","Spheno-occipital synchondrosis in development, typically fused in adults"],[src.openstax,src.skull,src.occipital]),
     },
@@ -131,8 +132,8 @@ const profiles: Record<string, Profile> = {
     processesFossaeForaminaAndCondyles: v(["Sella turcica and hypophyseal fossa","Optic canals","Superior orbital fissures","Foramina rotundum, ovale and spinosum","Pterygoid plates and pterygoid hamuli","Sphenoid sinus"],[src.openstax,src.skull,src.sphenoid]),
     importantLandmarks: v([{name:"Sella turcica",description:"Saddle-shaped depression housing the hypophyseal fossa.",sourceIds:[src.openstax,src.sphenoid]},{name:"Pterygoid plates",description:"Vertical plates projecting inferiorly; the lateral plate provides attachment for pterygoid muscles.",sourceIds:[src.openstax,src.sphenoid]},{name:"Optic canal and superior orbital fissure",description:"Major neurovascular passageways at the orbit and middle cranial fossa.",sourceIds:[src.openstax,src.sphenoid]}],[src.openstax,src.sphenoid]),
     attachments: {
-      muscleAttachments: v(["Medial and lateral pterygoid muscles attach to the pterygoid process/plates and adjacent fossae.","Tensor veli palatini tendon hooks around the pterygoid hamulus."],[src.openstax,src.sphenoid], "The pterygoid region is complex; exact muscle origin subdivisions should be checked against a detailed skull-base atlas."),
-      ligamentAttachments: pending("Specific sphenoid ligament attachment inventory requires a dedicated skull-base ligament source."),
+      muscleAttachments: v(["Temporalis attaches to the temporal surface of the greater wing.","The superior head of lateral pterygoid attaches to the infratemporal surface and infratemporal crest of the greater wing; the muscle also attaches to the lateral surface of the lateral pterygoid plate.","Medial pterygoid attaches to the medial surface of the lateral pterygoid plate and the pterygoid fossa.","Superior pharyngeal constrictor attaches to the medial pterygoid plate."],[src.sphenoid]),
+      ligamentAttachments: v(["Pterygospinous, interclinoid and caroticoclinoid ligaments are described as intrinsic sphenoid-region ligaments; they may occasionally ossify."],[src.sphenoid]),
       articulations: v(["Frontal","Ethmoid","Occipital","Right and left temporal","Right and left parietal","Right and left zygomatic","Right and left palatine","Right and left vomer"],[src.openstax,src.skull,src.sphenoid]),
       jointNames: v(["Sphenofrontal, sphenoparietal, sphenosquamous and sphenopetrosal sutures","Spheno-occipital synchondrosis (developmental; normally fused in adults)","Sphenoethmoidal and sphenopalatine sutures"],[src.openstax,src.skull,src.sphenoid]),
     },
@@ -340,6 +341,7 @@ export const SKULL_STAGE_1_SOURCES: BoneSource[] = [
   { id: src.sphenoid, title: "Anatomy, Sphenoid Bone", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK544308/", scope: "Sphenoid structure, articulations, intrinsic ligaments, muscle attachments, foramina, neurovascular passageways and transsphenoidal surgical anatomy." },
   { id: src.ethmoid, title: "Anatomy, Head and Neck: Ethmoid Bone", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK544328/", scope: "Ethmoid structure, orbital and nasal relationships, arterial and nerve pathways, sinus anatomy and endoscopic surgical risk." },
   { id: src.zygomatic, title: "Anatomy, Head and Neck: Zygomatic", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK544257/", scope: "Zygomatic structure, muscle relationships, facial bone vascular and nerve relationships, fractures and surgical considerations." },
+  { id: src.corrugator, title: "Anatomy, Head and Neck, Eye Corrugator Muscle", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK542280/", scope: "Corrugator supercilii origin from the medial supraorbital ridge of the frontal bone and insertion into eyebrow dermis." },
 ];
 
 export function applySkullStageOneResearch(records: BoneRecord[]): { researchedRecords: number; pendingFields: number } {
