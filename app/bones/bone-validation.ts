@@ -9,6 +9,9 @@ export interface BoneValidationReport {
   pairedRecords: number;
   bilateralPairGroups: number;
   unpairedRecords: number;
+  fullyResearchedBones: number;
+  bonesWithAtLeastOnePendingField: number;
+  bonesRequiringManualReview: number;
   errors: string[];
   warnings: string[];
   skullStageOneResearchedRecords: number;
@@ -99,6 +102,10 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
   if (STAGE_3CD_REPORT.researchedRecords !== 62 || stage3cd.length !== 62) errors.push("Stages 3C/3D must cover 62 pelvic and lower-limb records; found " + stage3cd.length + ".");
   const allFields = records.flatMap((bone) => [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance]);
   const statusCount = (status: string) => allFields.filter(field => field.status === status).length;
+  const fieldsFor = (bone: BoneRecord) => [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance];
+  const fullyResearchedBones = records.filter(bone => fieldsFor(bone).every(field => field.status === "verified")).length;
+  const bonesWithAtLeastOnePendingField = records.filter(bone => fieldsFor(bone).some(field => field.status === "not-yet-researched")).length;
+  const bonesRequiringManualReview = records.filter(bone => fieldsFor(bone).some(field => field.status !== "verified")).length;
 
   const pendingDetailCount = records.filter((bone) => {
     const fields = [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance];
@@ -114,6 +121,9 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
     pairedRecords,
     bilateralPairGroups: pairGroups.size,
     unpairedRecords,
+    fullyResearchedBones,
+    bonesWithAtLeastOnePendingField,
+    bonesRequiringManualReview,
     skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
     skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
     stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
@@ -142,9 +152,7 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
 
 export function assertValidBoneDatabase(): BoneValidationReport {
   const report = validateBoneRecords();
-  if (!report.valid) throw new Error("Bone database validation failed:
-" + report.errors.join("
-"));
+  if (!report.valid) throw new Error("Bone database validation failed:\n" + report.errors.join("\n"));
   return report;
 }
 
