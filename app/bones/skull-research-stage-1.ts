@@ -1010,7 +1010,7 @@ export function applySkullStageOneResearch(records: BoneRecord[]): { researchedR
       .filter(item => !existingNames.has(item.name))
       .map(item => createSupplementalLandmark(bone, item));
     bone.details.importantLandmarks.value = [...curatedLandmarks, ...additional];
-    bone.sourceIds = [...new Set([...bone.sourceIds, ...SKULL_STAGE_1_SOURCE_IDS.filter((id) => {
+    bone.sourceIds = [...new Set([...bone.sourceIds, ...(bone.details.importantLandmarks.value ?? []).flatMap(landmark => landmark.sourceIds), ...SKULL_STAGE_1_SOURCE_IDS.filter((id) => {
       const fieldSources = Object.values(details).flatMap((entry) => {
         if (!entry || typeof entry !== "object" || !("status" in entry)) return [];
         return (entry as ResearchField<unknown>).sourceIds ?? [];
