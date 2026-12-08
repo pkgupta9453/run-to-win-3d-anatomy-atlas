@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { BONE_DATABASE } from "../app/bones/bone-database.ts";
+
+const bones = BONE_DATABASE.records;
+const axial = bones.filter((bone) => bone.division === "axial");
+const appendicular = bones.filter((bone) => bone.division === "appendicular");
+const unpaired = bones.filter((bone) => bone.side === "unpaired");
+const paired = bones.filter((bone) => bone.side !== "unpaired");
+const groups = new Map();
+
+for (const bone of bones) {
+  assert.ok(bone.id.trim(), "Every bone must have a stable ID");
+  assert.ok(bone.englishName && bone.hindiName && bone.latinName, bone.id + " must have English, Hindi and Latin names");
+  assert.ok(bone.sourceIds.length, bone.id + " must cite at least one source");
+  assert.ok(!/tooth|teeth|gingiva|cartilage|ligament/i.test(bone.englishName), bone.englishName + " is not a bone record");
+  assert.equal(bone.modelMapping.status, "not-mapped-in-this-phase");
+  if (bone.pairGroup) groups.set(bone.pairGroup, [...(groups.get(bone.pairGroup) ?? []), bone]);
+}
+assert.equal(new Set(bones.map((bone) => bone.id)).size, bones.length, "Bone IDs must be unique");
+assert.equal(bones.length, 206, "Adult bone inventory must contain 206 records");
+assert.equal(axial.length, 80, "Axial skeleton must contain 80 bones");
+assert.equal(appendicular.length, 126, "Appendicular skeleton must contain 126 bones");
+assert.equal(paired.length, 196, "Paired bones must contribute 196 individual records");
+assert.equal(groups.size, 98, "There must be 98 bilateral pair groups");
+assert.equal(unpaired.length, 10, "There must be 10 unpaired records");
+
+for (const [id, pair] of groups) {
+  assert.equal(pair.length, 2, id + " must have exactly two records");
+  assert.deepEqual(new Set(pair.map((bone) => bone.side)), new Set(["left", "right"]), id + " must have one left and one right record");
+}
+
+const report = {
+  valid: true,
+  total: bones.length,
+  axial: axial.length,
+  appendicular: appendicular.length,
+  pairedRecords: paired.length,
+  bilateralPairGroups: groups.size,
+  unpairedRecords: unpaired.length,
+  detailedAnatomyPending: bones.filter((bone) =>
+    bone.details.positionAndOrientation.status === "not-yet-researched" ||
+    bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||
+    bone.details.clinical.physiotherapyRelevance.status === "not-yet-researched"
+  ).length,
+};
+console.log("Bone inventory validation passed:");
+console.log(JSON.stringify(report, null, 2));
