@@ -104,7 +104,8 @@ export const STAGE_4B1_SKULL_AUDIT = {
   ] satisfies Stage4BAuditFinding[],
   summary: {
     recordsInspected: 22,
-    fieldsWithSpecificFindings: 4,
+    fieldsWithSpecificFindings: 6,
+    affectedFieldInstances: 9,
     statementsCorrected: 4,
     claimsDowngradedToPending: 2,
     unsupportedStatementsRemoved: 0,
