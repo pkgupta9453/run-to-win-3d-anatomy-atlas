@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BONE_DATABASE } from "../app/bones/bone-database.ts";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
 const axial = bones.filter((bone) => bone.division === "axial");
@@ -22,7 +22,7 @@ assert.equal(axial.length, 80, "Axial skeleton must contain 80 bones");
 assert.equal(appendicular.length, 126, "Appendicular skeleton must contain 126 bones");
 assert.equal(paired.length, 172, "Paired bones must contribute 172 individual records");
 assert.equal(groups.size, 86, "There must be 86 bilateral pair groups");
-assert.equal(unpaired.length, 34, "There must be 34 unpaired records");
+assert.equal(unpaired.length, 34, "There must be 34 unpaired records");\nassert.equal(SKULL_STAGE_1_REPORT.researchedRecords, 22, "Stage 1 must research all 22 cranial and facial bone records");
 
 for (const [id, pair] of groups) {
   assert.equal(pair.length, 2, id + " must have exactly two records");
@@ -36,7 +36,7 @@ const report = {
   appendicular: appendicular.length,
   pairedRecords: paired.length,
   bilateralPairGroups: groups.size,
-  unpairedRecords: unpaired.length,
+  unpairedRecords: unpaired.length,\n  skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,\n  skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
   detailedAnatomyPending: bones.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
     bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||
