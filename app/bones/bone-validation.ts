@@ -13,7 +13,7 @@ export interface BoneValidationReport {
   warnings: string[];
 }
 
-const EXPECTED = { total: 206, axial: 80, appendicular: 126, pairedRecords: 196, pairGroups: 98, unpaired: 10 };
+const EXPECTED = { total: 206, axial: 80, appendicular: 126, pairedRecords: 172, pairGroups: 86, unpaired: 34 };
 
 export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABASE.records): BoneValidationReport {
   const errors: string[] = [];
