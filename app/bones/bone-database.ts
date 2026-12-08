@@ -1,5 +1,6 @@
 import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";
-export { STAGE_4B1_SKULL_AUDIT } from "./stage-4b1-skull-audit";
+// @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
+export { STAGE_4B1_SKULL_AUDIT } from "./stage-4b1-skull-audit.ts";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 import { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-research-stage-1.ts";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
