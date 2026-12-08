@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT, STAGE_4B2_AXIAL_AUDIT, STAGE_4B3_UPPER_LIMB_AUDIT, STAGE_4B4_LOWER_LIMB_AUDIT } from "../app/bones/bone-database.ts";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT, STAGE_4B2_AXIAL_AUDIT, STAGE_4B3_UPPER_LIMB_AUDIT, STAGE_4B4_LOWER_LIMB_AUDIT, STAGE_4B_AUDIT_REPORT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
 const axial = bones.filter((bone) => bone.division === "axial");
@@ -137,6 +137,14 @@ for (const finding of STAGE_4B4_LOWER_LIMB_AUDIT.findings) {
 }
 assert.equal(STAGE_4B4_LOWER_LIMB_AUDIT.summary.affectedFieldInstances, 40, "Stage 4B.4 affected field-instance total must match its audit ledger");
 assert.equal(STAGE_4B4_LOWER_LIMB_AUDIT.summary.fullFieldByFieldSignoff, false, "Targeted lower-limb audit must not claim complete field-by-field signoff");
+
+assert.equal(STAGE_4B_AUDIT_REPORT.recordsInspected, 206, "Stage 4B aggregate must account for all 206 inspected bone records");
+assert.equal(STAGE_4B_AUDIT_REPORT.expectedFieldCount, 3090, "Stage 4B aggregate must use 15 fields for each of 206 bones");
+assert.equal(STAGE_4B_AUDIT_REPORT.findingCount, 23, "Stage 4B aggregate finding count must match all four audit ledgers");
+assert.equal(STAGE_4B_AUDIT_REPORT.affectedBoneRecordCount, 58, "Stage 4B aggregate must count unique records with targeted findings");
+assert.equal(STAGE_4B_AUDIT_REPORT.affectedFieldInstances, 93, "Stage 4B aggregate must count targeted affected field instances");
+assert.equal(STAGE_4B_AUDIT_REPORT.fullFieldByFieldSignoff, false, "Stage 4B must not claim all 3,090 fields independently signed off");
+assert.equal(STAGE_4B_AUDIT_REPORT.independentFieldSignoffCount, 0, "No field may be counted as independently signed off without an explicit complete audit record");
 for (const key of ["calcaneus", "navicular", "cuboid", "medial-cuneiform", "intermediate-cuneiform", "lateral-cuneiform"]) {
   for (const side of ["L", "R"]) {
     const bone = bones.find((item) => item.id === "ap-tarsal-" + key + "-" + side);
@@ -270,6 +278,10 @@ const report = {
   stage4B4LowerLimbRecordsInspected: STAGE_4B4_LOWER_LIMB_AUDIT.summary.recordsInspected,
   stage4B4FieldInstancesChanged: STAGE_4B4_LOWER_LIMB_AUDIT.summary.affectedFieldInstances,
   stage4B4ClaimsDowngradedPending: STAGE_4B4_LOWER_LIMB_AUDIT.summary.claimsDowngradedPending,
+  stage4BAggregateRecordsInspected: STAGE_4B_AUDIT_REPORT.recordsInspected,
+  stage4BAggregateFindings: STAGE_4B_AUDIT_REPORT.findingCount,
+  stage4BAggregateAffectedRecords: STAGE_4B_AUDIT_REPORT.affectedBoneRecordCount,
+  stage4BAggregateAffectedFieldInstances: STAGE_4B_AUDIT_REPORT.affectedFieldInstances,
   stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
   stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
   stageTwoVerifiedFields: STAGE_2_REPORT.verifiedFields,
