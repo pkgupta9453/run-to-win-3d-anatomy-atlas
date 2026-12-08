@@ -53,6 +53,10 @@ const LANDMARK_METADATA: Record<string, {
   anatomicalOrientation: string;
   relatedStructures: string[];
   muscleAttachments?: string[];
+  tendonAttachments?: string[];
+  fascialAttachments?: string[];
+  retinacularAttachments?: string[];
+  duralAttachments?: string[];
   ligamentAttachments?: string[];
   articulations?: string[];
   clinicalSignificance: string;
@@ -76,7 +80,7 @@ const LANDMARK_METADATA: Record<string, {
     exactLocation: "Sharp superior boundary of the orbit; the supraorbital notch or foramen is usually near the junction of the medial and middle thirds, with position and form varying",
     anatomicalOrientation: "Anterior orbital rim; the notch/foramen opens from the orbital surface toward the forehead",
     relatedStructures: ["Supraorbital nerve", "Supraorbital artery and vein", "Frontal nerve"],
-    muscleAttachments: ["Corrugator supercilii arises from the medial end of the superciliary arch/medial supraorbital ridge; this is distinct from the supraorbital notch or foramen"],
+    
     clinicalSignificance: "Landmark for supraorbital nerve block and sensory examination; notch-versus-foramen morphology varies",
     verificationStatus: "variable",
     verificationNote: "The margin is constant, but the neurovascular passage may be a notch or a complete foramen and its position varies.",
@@ -110,7 +114,7 @@ const LANDMARK_METADATA: Record<string, {
     anatomicalOrientation: "Arcuate lines on the superolateral external surface, above the zygomatic arch",
     relatedStructures: ["Temporal fascia", "Temporalis muscle", "Temporal fossa"],
     muscleAttachments: ["Temporalis originates from the floor of the temporal fossa inferior to the inferior temporal line; the origin is regional and spans multiple bones"],
-    ligamentAttachments: ["Temporal fascia attaches along the superior temporal line; fascia is not a ligament"],
+    fascialAttachments: ["Temporal fascia attaches along the superior temporal line"],
     clinicalSignificance: "Surface boundary for temporal fascia and temporalis origin; do not interpret either line as an isolated muscle enthesis",
     verificationStatus: "verified",
     verificationNote: "The temporalis origin is a broad multi-bone temporal-fossa origin, not an attachment exclusive to the parietal bone.",
@@ -122,7 +126,7 @@ const LANDMARK_METADATA: Record<string, {
     exactLocation: "Conical projection from the inferior aspect of the mastoid part, posterior to the external acoustic meatus and posteroinferior to the auricle",
     anatomicalOrientation: "Inferior and posterolateral projection",
     relatedStructures: ["Mastoid air cells", "Mastoid notch (digastric groove)", "Occipital bone"],
-    muscleAttachments: ["Sternocleidomastoid inserts on the lateral surface of the mastoid process; splenius capitis and longissimus capitis also attach in the mastoid region where described in standard regional anatomy"],
+    muscleAttachments: ["Sternocleidomastoid inserts on the lateral surface of the mastoid process"],
     clinicalSignificance: "Palpable attachment landmark; mastoid air cells and nearby sigmoid sinus are relevant to mastoid surgery and temporal bone trauma",
     verificationStatus: "verified",
   },
@@ -133,7 +137,7 @@ const LANDMARK_METADATA: Record<string, {
     exactLocation: "Anteriorly projecting process from the squamous temporal bone; its anterior end joins the temporal process of the zygomatic bone",
     anatomicalOrientation: "Projects anteriorly from the lateral skull to form the posterior segment of the zygomatic arch",
     relatedStructures: ["Temporal process of zygomatic bone", "Zygomatic arch", "Masseter muscle"],
-    muscleAttachments: ["Masseter takes origin from the inferior border and medial surface of the zygomatic arch; the arch is composite and this origin is not exclusive to the temporal process"],
+    
     articulations: ["Joins the temporal process of the zygomatic bone at the zygomaticotemporal junction"],
     clinicalSignificance: "Part of the zygomatic arch; relevant to arch fractures and the origin region of masseter",
     verificationStatus: "verified",
@@ -224,10 +228,10 @@ const LANDMARK_METADATA: Record<string, {
     exactLocation: "Midline vertical projection rising from the superior surface of the cribriform plate into the anterior cranial fossa",
     anatomicalOrientation: "Superiorly projecting midline process",
     relatedStructures: ["Falx cerebri", "Cribriform plate", "Anterior cranial fossa"],
-    ligamentAttachments: ["Falx cerebri attaches to the crista galli; this is a dural fold attachment, not a skeletal ligament"],
+    duralAttachments: ["Falx cerebri attaches to the crista galli"]
     clinicalSignificance: "Landmark for anterior cranial fossa and endoscopic skull-base surgery; crista galli fractures can accompany anterior skull-base trauma",
     verificationStatus: "verified",
-    verificationNote: "Falx cerebri is dura mater, not a ligament; it is recorded under related attachment structures rather than ligament attachments.",
+    verificationNote: "Falx cerebri is a dural fold, not a skeletal ligament; it is classified separately as a dural attachment.",
   },
   "Cribriform plate": {
     latinName: "Lamina cribrosa ossis ethmoidalis",
@@ -253,7 +257,7 @@ const LANDMARK_METADATA: Record<string, {
   },
   "Mental protuberance": {
     latinName: "Protuberantia mentalis",
-    category: "process",
+    category: "surface",
     boneSurfaceOrRegion: "External surface of anterior mandibular body",
     exactLocation: "Midline triangular bony prominence on the anterior external surface of the mandibular symphysis, forming the chin",
     anatomicalOrientation: "Anterior midline, inferior mandibular body",
@@ -279,7 +283,7 @@ const LANDMARK_METADATA: Record<string, {
     exactLocation: "Opening on the medial aspect of the ramus, leading into the mandibular canal; the lingula lies anterosuperior to its margin",
     anatomicalOrientation: "Medial ramal surface; canal courses anteroinferiorly within the mandibular body",
     relatedStructures: ["Inferior alveolar nerve, artery and vein", "Lingula", "Sphenomandibular ligament", "Mandibular canal"],
-    ligamentAttachments: ["Sphenomandibular ligament attaches to the lingula adjacent to the mandibular foramen, not to the foramen opening itself"],
+    
     clinicalSignificance: "Target landmark for inferior alveolar nerve block; location varies and affects anesthetic success",
     verificationStatus: "verified",
   },
@@ -603,6 +607,10 @@ function enrichLandmark(landmark: import("./types").BoneLandmark, bone: BoneReco
     anatomicalOrientation: metadata.anatomicalOrientation,
     relatedStructures: metadata.relatedStructures,
     muscleAttachments: metadata.muscleAttachments,
+    tendonAttachments: metadata.tendonAttachments,
+    fascialAttachments: metadata.fascialAttachments,
+    retinacularAttachments: metadata.retininacularAttachments,
+    duralAttachments: metadata.duralAttachments,
     ligamentAttachments: metadata.ligamentAttachments,
     articulations: metadata.articulations,
     clinicalSignificance: metadata.clinicalSignificance,
