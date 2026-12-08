@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT } from "../app/bones/bone-database.ts";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT, STAGE_4B2_AXIAL_AUDIT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
 const axial = bones.filter((bone) => bone.division === "axial");
@@ -77,6 +77,31 @@ for (const finding of STAGE_4B1_SKULL_AUDIT.findings) {
   }
 }
 assert.equal(STAGE_4B1_SKULL_AUDIT.summary.fullFieldByFieldSignoff, false, "Partial skull audit must not claim complete field-by-field signoff");
+
+assert.equal(STAGE_4B2_AXIAL_AUDIT.inspectedBoneCount, 58, "Stage 4B.2 must enumerate the 58 axial records inspected");
+assert.equal(STAGE_4B2_AXIAL_AUDIT.inspectedBoneIds.length, 58, "Stage 4B.2 audit ledger must enumerate all inspected axial records");
+for (const boneId of STAGE_4B2_AXIAL_AUDIT.inspectedBoneIds) {
+  assert.ok(bones.some((bone) => bone.id === boneId), "Stage 4B.2 references missing bone " + boneId);
+}
+for (const finding of STAGE_4B2_AXIAL_AUDIT.findings) {
+  assert.ok(bones.some((bone) => bone.id === finding.boneId), "Stage 4B.2 finding references missing bone " + finding.boneId);
+  for (const affectedBoneId of finding.affectedBoneIds ?? [finding.boneId]) {
+    assert.ok(bones.some((bone) => bone.id === affectedBoneId), "Stage 4B.2 finding references missing affected bone " + affectedBoneId);
+  }
+  for (const sourceId of finding.supportingSourceIds) {
+    assert.ok(sourceIds.has(sourceId), "Stage 4B.2 finding references missing source " + sourceId);
+  }
+}
+assert.equal(STAGE_4B2_AXIAL_AUDIT.summary.fullFieldByFieldSignoff, false, "Partial axial audit must not claim complete field-by-field signoff");
+assert.equal(bones.find((bone) => bone.id === "ax-vertebra-c1")?.details.attachments.ligamentAttachments.status, "verified", "C1 ligament attachments must be retained only where they attach to atlas");
+assert.equal(bones.find((bone) => bone.id === "ax-vertebra-c2")?.details.attachments.ligamentAttachments.value?.some((item) => item.toLowerCase().includes("transverse ligament")), false, "Transverse ligament of atlas must not be assigned to C2");
+assert.equal(bones.find((bone) => bone.id === "ax-vertebra-t6")?.details.importantLandmarks.value?.some((item) => item.name === "Carotid tubercle"), false, "Carotid tubercle must not be assigned to T6");
+assert.ok(bones.find((bone) => bone.id === "ax-vertebra-c6")?.details.importantLandmarks.value?.some((item) => item.name === "Carotid tubercle"), "Carotid tubercle must be assigned to C6");
+for (const id of ["ax-vertebra-l1", "ax-vertebra-l2", "ax-vertebra-l3"]) {
+  assert.equal(bones.find((bone) => bone.id === id)?.details.attachments.ligamentAttachments.value?.some((item) => item.toLowerCase().includes("iliolumbar")), false, id + " must not receive a routine iliolumbar ligament attachment");
+}
+assert.equal(bones.find((bone) => bone.id === "ax-vertebra-l4")?.details.attachments.ligamentAttachments.status, "variable", "L4 iliolumbar attachment must retain variable status");
+assert.equal(bones.find((bone) => bone.id === "ax-hyoid")?.details.attachments.ligamentAttachments.value?.some((item) => item.toLowerCase().includes("thyrohyoid membrane")), false, "Thyrohyoid membrane must not be classified as a named ligament");
 assert.equal(bones.find((bone) => bone.id === "ax-face-lacrimal-L")?.details.nerveRelationships.status, "not-applicable", "Lacrimal duct must not be recorded as a nerve relationship");
 assert.equal(bones.find((bone) => bone.id === "ax-face-lacrimal-R")?.details.nerveRelationships.status, "not-applicable", "Lacrimal duct must not be recorded as a nerve relationship on the right side");
 assert.equal(bones.find((bone) => bone.id === "ax-face-zygomatic-L")?.details.bloodSupply.status, "not-yet-researched", "Animal zygomatic vascular findings must not be marked as verified human bone supply");
@@ -174,6 +199,11 @@ const report = {
   stage4B1StatementsCorrected: STAGE_4B1_SKULL_AUDIT.summary.statementsCorrected,
   stage4B1ClaimsDowngradedToPending: STAGE_4B1_SKULL_AUDIT.summary.claimsDowngradedToPending,
   stage4B1SourceMetadataCorrections: STAGE_4B1_SKULL_AUDIT.summary.sourceMetadataCorrections,
+  stage4B2AxialRecordsInspected: STAGE_4B2_AXIAL_AUDIT.summary.recordsInspected,
+  stage4B2FieldsWithSpecificFindings: STAGE_4B2_AXIAL_AUDIT.summary.fieldsWithSpecificFindings,
+  stage4B2StatementsCorrected: STAGE_4B2_AXIAL_AUDIT.summary.statementsCorrected,
+  stage4B2ClaimsReclassifiedVariable: STAGE_4B2_AXIAL_AUDIT.summary.claimsReclassifiedVariable,
+  stage4B2MisassignedAttachmentsRemoved: STAGE_4B2_AXIAL_AUDIT.summary.misassignedAttachmentsRemoved,
   stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
   stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
   stageTwoVerifiedFields: STAGE_2_REPORT.verifiedFields,
