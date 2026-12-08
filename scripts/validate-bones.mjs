@@ -386,6 +386,8 @@ const report = {
   skullLandmarksWithDuralAttachments: STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithDuralAttachments,
   skullLandmarksWithLatinNames: STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithLatinNames,
   skullLandmarksWithArticulations: STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithArticulations,
+  skullModelAssetAudit: STAGE_5_3_LANDMARK_RESEARCH_REPORT.modelAssetAudit,
+  skullMappingReadiness: STAGE_5_3_LANDMARK_RESEARCH_REPORT.mappingReadiness,
   skullBoneLandmarkMatrix: STAGE_5_3_LANDMARK_RESEARCH_REPORT.boneRows.map(row => ({
     boneId: row.boneId,
     name: row.name,
