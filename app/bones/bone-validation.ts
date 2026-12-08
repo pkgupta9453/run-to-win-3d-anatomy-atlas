@@ -1,4 +1,4 @@
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT } from "./bone-database";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT } from "./bone-database";
 import type { BoneRecord } from "./types";
 
 export interface BoneValidationReport {
@@ -24,6 +24,8 @@ export interface BoneValidationReport {
   stageThreeAFieldsAudited: number;
   stageThreeBResearchedRecords: number;
   stageThreeBFieldsAudited: number;
+  stageThreeCDResearchedRecords: number;
+  stageThreeCDFieldsAudited: number;
   allBonesFieldsAudited: number;
   allBonesVerifiedFields: number;
   allBonesVariableFields: number;
@@ -93,6 +95,8 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
   if (STAGE_3A_REPORT.researchedRecords !== 25 || stage3a.length !== 25) errors.push("Stage 3A must cover sternum and 24 individual ribs; found " + stage3a.length + ".");
   const stage3b = records.filter((bone) => /^ap-(?:clavicle|scapula|humerus|radius|ulna)(?:-|$)/.test(bone.id) || /^ap-carpal-/.test(bone.id) || /^ap-metacarpal-/.test(bone.id) || /^ap-hand-digit-/.test(bone.id));
   if (STAGE_3B_REPORT.researchedRecords !== 64 || stage3b.length !== 64) errors.push("Stage 3B must cover 64 pectoral girdle, upper limb and hand records; found " + stage3b.length + ".");
+  const stage3cd = records.filter((bone) => bone.id.startsWith("ap-hip-bone-") || bone.id.startsWith("ap-femur-") || bone.id.startsWith("ap-patella-") || bone.id.startsWith("ap-tibia-") || bone.id.startsWith("ap-fibula-") || bone.id.startsWith("ap-tarsal-") || bone.id.startsWith("ap-metatarsal-") || bone.id.startsWith("ap-foot-digit-"));
+  if (STAGE_3CD_REPORT.researchedRecords !== 62 || stage3cd.length !== 62) errors.push("Stages 3C/3D must cover 62 pelvic and lower-limb records; found " + stage3cd.length + ".");
   const allFields = records.flatMap((bone) => [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance]);
   const statusCount = (status: string) => allFields.filter(field => field.status === status).length;
 
@@ -124,6 +128,8 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
     stageThreeAFieldsAudited: STAGE_3A_REPORT.fieldCount,
     stageThreeBResearchedRecords: STAGE_3B_REPORT.researchedRecords,
     stageThreeBFieldsAudited: STAGE_3B_REPORT.fieldCount,
+    stageThreeCDResearchedRecords: STAGE_3CD_REPORT.researchedRecords,
+    stageThreeCDFieldsAudited: STAGE_3CD_REPORT.fieldCount,
     allBonesFieldsAudited: allFields.length,
     allBonesVerifiedFields: statusCount("verified"),
     allBonesVariableFields: statusCount("variable"),
