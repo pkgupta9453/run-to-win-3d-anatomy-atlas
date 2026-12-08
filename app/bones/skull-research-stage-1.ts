@@ -17,6 +17,7 @@ const src = {
   scm: "statpearls-sternocleidomastoid",
   digastric: "statpearls-digastric-muscle",
   nasalCavity: "statpearls-nasal-cavity",
+  palate: "statpearls-palate",
   procerus: "statpearls-procerus-muscle",
   zygomaticCutaneousLigament: "duan-2022-zygomatic-cutaneous-ligament",
   zygomaticLigament: "anatomy-tensile-strength-zygomatic-ligament-2011",
@@ -90,6 +91,7 @@ const profiles: Record<string, Profile> = {
       articulations: v(["Opposite parietal","Frontal","Occipital","Temporal","Sphenoid"],[src.openstax,src.skull]),
       jointNames: v(["Sagittal suture","Coronal suture","Lambdoid suture","Squamous suture","Sphenoparietal suture"],[src.openstax,src.skull]),
     },
+    nerveRelationships: na("No named nerve traverses or is transmitted through the parietal bone. Meningeal grooves and adjacent periosteal/dural sensory relationships are not classified as a nerve supply to the bone."),
     biomechanicalFunctions: v(["Forms the cranial vault and contributes to protection of the cerebral hemispheres."],[src.openstax,src.skull]),
     clinical: {
       clinicalAnatomy: v(["Pterion is a clinically important junction involving frontal, parietal, temporal and sphenoid bones; the middle meningeal artery lies deep to this region."],[src.skull,src.openstax]),
@@ -360,6 +362,19 @@ const profiles: Record<string, Profile> = {
 export const SKULL_STAGE_1_SOURCE_IDS = Object.values(src);
 
 export const SKULL_STAGE_1_SOURCES: BoneSource[] = [
+  { id: src.temporalRegion, title: "Anatomy, Head and Neck: Temporal Region", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK482497/", scope: "Temporal fossa and temporal bone regional anatomy; used only for broad regional muscle-attachment context." },
+  { id: src.styloid, title: "Anatomy, Head and Neck: Styloid Process", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK540975/", scope: "Temporal styloid process muscle origins, stylohyoid and stylomandibular ligament attachments, adjacent neurovascular structures." },
+  { id: src.scm, title: "Anatomy, Head and Neck: Sternocleidomastoid Muscle", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK532881/", scope: "Sternocleidomastoid insertion on the mastoid process and superior nuchal line." },
+  { id: src.digastric, title: "Anatomy, Head and Neck: Digastric Muscle", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK544352/", scope: "Posterior belly of digastric attachment at the mastoid notch of the temporal bone." },
+  { id: src.nasalCavity, title: "Anatomy, Head and Neck: Nasal Cavity", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK544232/", scope: "Nasal septum osteocartilaginous attachments, vomer and concha relationships, nasal arterial and nerve pathways, and nasal muscle origins." },
+  { id: src.procerus, title: "Anatomy, Head and Neck: Procerus Muscle", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK534763/", scope: "Procerus origin near the nasal bone and upper lateral cartilage and insertion into glabellar skin." },
+  { id: src.palate, title: "Anatomy, Head and Neck: Palate", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK557817/", scope: "Soft-palate muscle origins and insertions and relationship of palatopharyngeus to the hard palate." },
+  { id: src.zygomaticCutaneousLigament, title: "Clarifying the Anatomy of the Zygomatic Cutaneous Ligament: Its Application in Midface Rejuvenation", publisher: "Plastic and Reconstructive Surgery, 2022; PubMed PMID 35077411", url: "https://pubmed.ncbi.nlm.nih.gov/35077411/", scope: "Cadaveric evidence for zygomatic cutaneous ligament origin from maxillary and zygomatic periosteum." },
+  { id: src.zygomaticLigament, title: "Anatomy and tensile strength of the zygomatic ligament", publisher: "PubMed PMID 21959445", url: "https://pubmed.ncbi.nlm.nih.gov/21959445/", scope: "Cadaveric evidence of the zygomatic ligament bony attachment on the zygoma and periosteum-to-dermis course." },
+  { id: src.lacrimalAvulsion, title: "Traumatic Telecanthus and Posterior Lacrimal Crest Avulsion in a Six-Year-Old Child", publisher: "Journal of Craniofacial Surgery, 2019; PubMed PMID 31490433", url: "https://pubmed.ncbi.nlm.nih.gov/31490433/", scope: "Rare isolated posterior lacrimal crest fracture/avulsion case and literature review; not a common fracture pattern." },
+  { id: src.palatineFracture, title: "Surgical Treatment of Exclusive Palatine Bone Fracture in Child after Impalement: A Case Report", publisher: "Open Access Library Journal, 2022; DOI 10.4236/oalib.1109153", url: "https://doi.org/10.4236/oalib.1109153", scope: "Single atypical pediatric penetrating injury with isolated palatine bone fracture." },
+  { id: src.conchaBloodSupply, title: "The blood supply of the inferior nasal concha (turbinate): a cadaveric anatomical study", publisher: "Anatomical Science International, 2021; PMID 32514849", url: "https://pubmed.ncbi.nlm.nih.gov/32514849/", scope: "Cadaveric inferior turbinate arterial branches and anastomoses." },
+  { id: src.nasalConcha, title: "Anatomy, Head and Neck: Nasal Concha", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK546636/", scope: "Inferior nasal turbinate arterial supply and anatomy." },
   { id: src.openstax, title: "7.2 The Skull", publisher: "OpenStax, Anatomy and Physiology 2e", url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull", scope: "Skull divisions, 22-bone inventory, gross anatomy, sutures, cranial fossae, major foramina, facial bones, nasal septum and conchae." },
   { id: src.skull, title: "Anatomy, Head and Neck: Skull", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK499834/", scope: "Cranial vault and base, sutures, pterion, cranial fossae, skull-base foramina and broad skull vascular relationships." },
   { id: src.frontal, title: "Anatomy, Head and Neck: Frontal Bone", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK535424/", scope: "Frontal bone structure, landmarks, frontal sinus and clinical/surgical relationships." },
