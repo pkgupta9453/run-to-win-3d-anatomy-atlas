@@ -29,7 +29,7 @@ const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
 for (const source of BONE_DATABASE.sources) {
   assert.ok(source.title.trim(), source.id + " must have a title");
   assert.ok(source.publisher.trim(), source.id + " must have a publisher");
-  assert.ok(/^https:\\/\\//.test(source.url), source.id + " must have an HTTPS URL");
+  assert.ok(source.url.startsWith("https://"), source.id + " must have an HTTPS URL");
 }
 for (const bone of bones) {
   for (const sourceId of bone.sourceIds) {
