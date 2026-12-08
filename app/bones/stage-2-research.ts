@@ -102,8 +102,8 @@ function hyoid() {
   surfaces:["Body with anterior and posterior surfaces","Paired greater cornua extending posterolaterally","Paired lesser cornua at body/greater-cornu junction"],
   processes:["Body","Right and left greater cornua","Right and left lesser cornua"],
   landmarks:[lm("Body","Central quadrilateral part.",s),lm("Greater cornu","Long lateral horn; muscular and membrane attachment region.",s),lm("Lesser cornu","Small superior projection associated with stylohyoid ligament.",s)],
-  muscles:vf(["Suprahyoid: mylohyoid and geniohyoid attach to body; stylohyoid attaches near body/greater-cornu junction; digastric intermediate tendon is tethered by a fibrous sling.","Infrahyoid: sternohyoid and omohyoid insert on body; thyrohyoid inserts on inferior body and greater cornu.","Hyoglossus and middle pharyngeal constrictor originate from hyoid; do not mislabel origins as insertions."],[S.hyoid,S.swallow]),
-  ligaments:vf(["Stylohyoid ligament extends from styloid process to lesser cornu.","Thyrohyoid membrane connects hyoid with thyroid cartilage; it is not a synovial joint."],[S.hyoid]),
+  muscles:vf(["Suprahyoid: mylohyoid and geniohyoid attach to body; stylohyoid attaches near body/greater-cornu junction.","Infrahyoid: sternohyoid and omohyoid insert on body; thyrohyoid inserts on inferior body and greater cornu.","Hyoglossus and middle pharyngeal constrictor originate from hyoid; do not mislabel origins as insertions."],[S.hyoid,S.swallow]),
+  ligaments:vf(["Stylohyoid ligament extends from styloid process to lesser cornu."],[S.hyoid]),
   articulations:variable(["The hyoid has no articulation with another bone; its greater and lesser cornua meet the body at junctions that may be fibrous or synovial."],[S.hyoid],"The body–cornu junction morphology varies; this does not create an articulation with another bone."),
   joints:variable(["Variable fibrous or synovial junctions between hyoid body and cornua; no conventional joint with an adjacent bone."],[S.hyoid],"The body–cornu junction may be fibrous or synovial and may fuse with age."),
   biomechanics:["Anchors tongue, floor-of-mouth, pharyngeal and laryngeal muscles.","During pharyngeal swallowing, suprahyoid activity elevates and anteriorly displaces the hyoid-laryngeal complex; infrahyoids subsequently help depress and stabilize it.","Excursion contributes to airway protection and upper oesophageal sphincter opening as part of coordinated swallowing."],
@@ -125,7 +125,7 @@ function vertebra(b:BoneRecord) {
   proc=["Anterior and posterior arches","Lateral masses","Transverse processes with transverse foramina"];
   marks=[lm("Superior articular facets","Concave facets articulate with occipital condyles.",s),lm("Dens facet","On posterior surface of anterior arch.",s),lm("Vertebral-artery groove","On superior posterior arch.",s)];
   mus=["Rectus capitis anterior/lateralis and obliquus capitis superior/inferior attach in the atlas region; exact footprints are muscle-specific."];
-  lig=["Transverse ligament of atlas","Alar and apical ligaments of craniovertebral complex","Anterior and posterior atlanto-occipital membranes"];
+  lig=["Transverse ligament of atlas (attaching to the medial tubercles of the C1 lateral masses)","Anterior and posterior atlanto-occipital membranes","Anterior and posterior atlanto-axial membranes"];
   art=["Occipital condyles","Dens of C2","Inferior articular facets of C2"];
   joint=["Paired atlanto-occipital synovial joints","Median atlanto-axial pivot joint","Paired lateral atlanto-axial plane joints"];
   bio=["Transfers head load through lateral masses; nodding occurs predominantly at atlanto-occipital joints and rotation around dens at C1–C2."];
@@ -139,7 +139,7 @@ function vertebra(b:BoneRecord) {
   proc=["Dens (odontoid process)","Superior and inferior articular processes","Transverse processes with transverse foramina"];
   marks=[lm("Dens","Pivot for atlas rotation, restrained posteriorly by transverse ligament.",s),lm("Dens apex","Apical ligament attachment region.",s),lm("Alar ligament attachments","Attach to dens.",s)];
   mus=["Rectus capitis posterior major and obliquus capitis inferior attach to C2 spinous process; other deep cervical attachments are muscle-specific."];
-  lig=["Transverse ligament of atlas","Alar ligaments","Apical ligament"];
+  lig=["Alar ligaments attach to the dens and medial occipital condyles","Apical ligament attaches the dens apex to the anterior margin of the foramen magnum"];
   art=["Dens with anterior arch of C1","Dens related posteriorly to transverse ligament","Superior facets with C1; inferior facets with C3"];
   joint=["Median atlanto-axial pivot joint","Lateral atlanto-axial plane joints","C2–C3 facet joints"];
   bio=["Dens is pivot for atlanto-axial rotation; C1–C2 provides a major share of cervical axial rotation."];
@@ -152,6 +152,7 @@ function vertebra(b:BoneRecord) {
   sur=["Small vertebral body (uncinate processes at typical subaxial levels)","Large triangular vertebral foramen","Superior and inferior articular facets","Transverse processes with transverse foramina"];
   proc=["Transverse processes with anterior/posterior tubercles","Transverse foramen","Bifid spinous process common C3–C6; C7 usually long and non-bifid"];
   marks=[lm("Transverse foramen","Vertebral vessels and sympathetic plexus pass through; vertebral artery usually enters at C6, with variants.",s),lm(n===7?"Prominent spinous process":"Uncinate processes","Regional landmarks; exact morphology varies by level.",s)];
+  if(n===6)marks.push(lm("Carotid tubercle","Prominent anterior tubercle of the C6 transverse process; a landmark related to the common carotid artery.",s));
   mus=["Cervical muscles attach to spinous and transverse processes; examples include scaleni, levator scapulae, longus colli and deep posterior cervical muscles."];
   lig=["Anterior/posterior longitudinal ligaments","Ligamenta flava","Interspinous and supraspinous ligaments","Intertransverse ligaments","Facet capsules"];
   art=["Adjacent vertebral bodies via discs","Adjacent articular processes at facet joints","C7 transitions to T1"];
@@ -173,7 +174,6 @@ function vertebra(b:BoneRecord) {
   if(n===10)sur.push("T10 commonly has one complete costal facet for rib 10; pattern may vary.");
   if(n===11||n===12)proc.push("No transverse costal facet; rib articulates with complete body facet.");
   if(n===12)proc.push("T12 is transitional, with thoracic superior and lumbar-like inferior facets.");
-  if(n===6)marks.push(lm("Carotid tubercle","Prominent anterior tubercle of the C6 transverse process; a landmark related to the common carotid artery.",s));
   mus=["Thoracic spinous/transverse processes provide attachments for intrinsic and extrinsic back muscles; exact attachment is muscle- and level-specific."];
   lig=["Anterior/posterior longitudinal ligaments","Ligamenta flava","Interspinous, supraspinous and intertransverse ligaments","Costovertebral and costotransverse ligaments"];
   art=["Adjacent vertebral bodies through discs","Adjacent articular processes","Rib heads at costal facets; rib tubercles at transverse facets where present"];
@@ -189,7 +189,7 @@ function vertebra(b:BoneRecord) {
   proc=["Short broad spinous process","Costiform transverse processes","Mammillary processes on superior articular processes","Accessory processes near transverse-process bases"];
   marks=[lm("Mammillary process","Attachment landmark for multifidus and intertransversarii-related structures.",s),lm("Accessory process","Small projection near transverse-process base.",s),lm("Vertebral endplate","Disc interface for load transfer and diffusion.",s)];
   mus=["Multifidus/rotatores attach to posterior elements; erector spinae to posterior processes; psoas major and quadratus lumborum relate to bodies/transverse processes; exact footprints vary by level."];
-  lig=["Anterior/posterior longitudinal ligaments","Ligamenta flava","Interspinous, supraspinous and intertransverse ligaments","Facet capsules","Iliolumbar ligament particularly related to L5 transverse process"];
+  lig=["Anterior/posterior longitudinal ligaments","Ligamenta flava","Interspinous, supraspinous and intertransverse ligaments","Facet capsules"];
   art=["Adjacent bodies through discs","Adjacent articular processes at facet joints","L5 articulates with sacral base"];
   joint=["Intervertebral symphyses","Lumbar zygapophyseal joints"];
   bio=["Disc and paired facet joints form a coupled three-joint motion segment.","Facet orientation favours flexion/extension and lateral flexion while limiting axial rotation; lumbar bodies transmit high compressive loads."];
@@ -197,7 +197,7 @@ function vertebra(b:BoneRecord) {
   inj=["Compression/burst fracture","Pars stress defect/spondylolysis","Traumatic or degenerative spondylolisthesis"];
   surg=["Decompression, discectomy and fusion depend on level, neural anatomy, approach-related vessels/viscera and stability."];
   phys=["Rehabilitation may address graded trunk loading, movement control and function in diagnosed lumbar disorders; no universal protocol is inferred."];
-  if(n===5){proc.push("L5 has large transverse processes and a wedge-shaped body at the lumbosacral junction.");lig.push("Iliolumbar ligament attaches to L5 transverse process.");}
+  undefined
  } else if(id==="ax-sacrum"){
   pos="Single adult midline wedge-shaped bone formed by fusion of five sacral vertebrae, between L5 and coccyx, forming posterior pelvic wall.";
   sur=["Concave pelvic surface with transverse ridges and four pairs of anterior sacral foramina","Convex dorsal surface with median/intermediate/lateral crests","Lateral auricular surfaces","Base superiorly and apex inferiorly"];
