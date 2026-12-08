@@ -12,6 +12,9 @@ export interface BoneValidationReport {
   fullyResearchedBones: number;
   bonesWithAtLeastOnePendingField: number;
   bonesRequiringManualReview: number;
+  mappedBones: number;
+  candidateMappedBones: number;
+  unmappedBones: number;
   errors: string[];
   warnings: string[];
   skullStageOneResearchedRecords: number;
@@ -65,7 +68,9 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
       errors.push("Non-bone structure incorrectly included: " + bone.englishName);
     }
     if (!bone.sourceIds.length) errors.push(bone.id + " has no source references.");
-    if (bone.modelMapping.status !== "not-mapped-in-this-phase") errors.push(bone.id + " has an unexpected model-mapping state.");
+    if (!["mapped-and-verified", "candidate-unverified", "unmapped"].includes(bone.modelMapping.status)) errors.push(bone.id + " has an invalid model-mapping state.");
+    if (bone.modelMapping.status === "candidate-unverified" && (!bone.modelMapping.meshIds.length || !bone.modelMapping.fmaConceptIds.length)) errors.push(bone.id + " has an incomplete candidate mesh mapping.");
+    if (bone.modelMapping.status === "unmapped" && (bone.modelMapping.meshIds.length || bone.modelMapping.fmaConceptIds.length)) errors.push(bone.id + " is marked unmapped but contains mesh or FMA identifiers.");
   }
 
   for (const [groupId, group] of pairGroups) {
@@ -124,6 +129,9 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
     fullyResearchedBones,
     bonesWithAtLeastOnePendingField,
     bonesRequiringManualReview,
+    mappedBones: records.filter(bone => bone.modelMapping.status === "mapped-and-verified").length,
+    candidateMappedBones: records.filter(bone => bone.modelMapping.status === "candidate-unverified").length,
+    unmappedBones: records.filter(bone => bone.modelMapping.status === "unmapped").length,
     skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
     skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
     stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
