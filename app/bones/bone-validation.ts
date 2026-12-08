@@ -100,11 +100,10 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
   const allFields = records.flatMap((bone) => [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance]);
   const statusCount = (status: string) => allFields.filter(field => field.status === status).length;
 
-  const pendingDetailCount = records.filter((bone) =>
-    bone.details.positionAndOrientation.status === "not-yet-researched" ||
-    bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||
-    bone.details.clinical.physiotherapyRelevance.status === "not-yet-researched"
-  ).length;
+  const pendingDetailCount = records.filter((bone) => {
+    const fields = [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance];
+    return fields.some((field) => field.status === "not-yet-researched");
+  }).length;
   if (pendingDetailCount) warnings.push("Detailed anatomy is not yet curated for " + pendingDetailCount + " records. Inventory validation does not imply full anatomical-content completion.");
 
   return {
