@@ -1003,9 +1003,13 @@ export function applySkullStageOneResearch(records: BoneRecord[]): { researchedR
     const details = profiles[baseId];
     if (!details) continue;
     bone.details = structuredClone(details);
-    if (bone.details.importantLandmarks.value) {
-      bone.details.importantLandmarks.value = bone.details.importantLandmarks.value.map(landmark => enrichLandmark(landmark, bone));
-    }
+    const curatedLandmarks = (bone.details.importantLandmarks.value ?? []).map(landmark => enrichLandmark(landmark, bone));
+    const supplementalLandmarks = SUPPLEMENTAL_LANDMARKS[baseId] ?? [];
+    const existingNames = new Set(curatedLandmarks.map(landmark => landmark.name));
+    const additional = supplementalLandmarks
+      .filter(item => !existingNames.has(item.name))
+      .map(item => createSupplementalLandmark(bone, item));
+    bone.details.importantLandmarks.value = [...curatedLandmarks, ...additional];
     bone.sourceIds = [...new Set([...bone.sourceIds, ...SKULL_STAGE_1_SOURCE_IDS.filter((id) => {
       const fieldSources = Object.values(details).flatMap((entry) => {
         if (!entry || typeof entry !== "object" || !("status" in entry)) return [];
