@@ -10,6 +10,29 @@ assert.deepEqual(STAGE_5_3_LANDMARK_RESEARCH_REPORT.missingBoneIds, [], "Stage 5
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithValidRegisteredSources, STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "Every inventoried skull landmark must reference registered source IDs");
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.mappedBoneRecords, 0, "Stage 5.3 must not claim unverified skull mesh mappings");
 
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksMissingRequiredMetadata, 0, "Every curated skull landmark must have stable ID, name, description, category, surface/region, exact location, orientation, verification and mapping status");
+assert.deepEqual(STAGE_5_3_LANDMARK_RESEARCH_REPORT.duplicateLandmarkIds, [], "Skull landmark IDs must be unique within each bone");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithValidRegisteredSources, STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "Every skull landmark must cite registered source IDs");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.mappedLandmarkRecords, 0, "No skull landmark may claim a verified 3D mapping in this phase");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.candidateLandmarkMappings, 0, "No unsupported candidate mesh match may be asserted");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.unmappedLandmarkRecords, STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "All unverified skull landmark mappings must remain explicitly unmapped");
+const skullIds = new Set(STAGE_5_3_LANDMARK_RESEARCH_REPORT.boneRows.map(row => row.boneId));
+const skullLandmarkIds = [];
+for (const bone of bones.filter(b => skullIds.has(b.id))) {
+  for (const landmark of bone.details.importantLandmarks.value ?? []) {
+    assert.ok(landmark.id?.startsWith(bone.id + ".landmark."), bone.id + " landmark ID must retain its exact bone/laterality identity");
+    assert.ok(landmark.name.trim(), bone.id + " landmark must have a name");
+    assert.ok(landmark.description?.trim(), bone.id + " landmark must have an anatomical description");
+    assert.ok(landmark.sourceIds.length > 0 && landmark.sourceIds.every(id => sourceIds.has(id)), bone.id + " landmark must cite registered sources");
+    assert.ok(["verified", "variable", "not-applicable", "not-yet-researched", "source-conflict"].includes(landmark.verificationStatus), bone.id + " landmark has invalid verification status");
+    assert.ok(["mapped-and-verified", "candidate-unverified", "unmapped"].includes(landmark.mappingStatus), bone.id + " landmark has invalid 3D mapping status");
+    if (landmark.mappingStatus === "mapped-and-verified") assert.ok(bone.modelMapping.meshIds.length > 0, bone.id + " cannot claim mapped landmark without confirmed bone mesh identity");
+    skullLandmarkIds.push(landmark.id);
+  }
+}
+assert.equal(new Set(skullLandmarkIds).size, skullLandmarkIds.length, "Landmark IDs must be globally unique across the 22 skull records");
+
+
 assert.equal(STAGE_5_COMPLETION_REPORT.totalBones, 206, "Stage 5 report must include all 206 bones");
 assert.equal(STAGE_5_COMPLETION_REPORT.axialBones, 80, "Stage 5 report must include 80 axial bones");
 assert.equal(STAGE_5_COMPLETION_REPORT.appendicularBones, 126, "Stage 5 report must include 126 appendicular bones");
