@@ -34,6 +34,7 @@ export const STAGE_4B1_SKULL_AUDIT = {
   // The 22 profiles were inspected. This count deliberately records only fields
   // with a specific evidence-backed finding, not all 330 possible field slots.
   fieldsWithSpecificFindings: 6,
+  affectedFieldInstances: 9,
   sourceMetadataFindings: [
     {
       sourceId: "herring-ochareon-2016-zygomatic-vascularization",
