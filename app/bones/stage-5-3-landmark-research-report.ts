@@ -27,7 +27,7 @@ const boneRows = skullBones.map(bone => {
   const structured = landmarks.filter(landmark =>
     Boolean(landmark.exactLocation || landmark.anatomicalOrientation ||
       landmark.relatedStructures?.length || landmark.muscleAttachments?.length || landmark.tendonAttachments?.length ||
-      landmark.fascialAttachments?.length || landmark.retininacularAttachments?.length || landmark.duralAttachments?.length || landmark.ligamentAttachments?.length || landmark.articulations?.length ||
+      landmark.fascialAttachments?.length || landmark.retinacularAttachments?.length || landmark.duralAttachments?.length || landmark.ligamentAttachments?.length || landmark.articulations?.length ||
       landmark.clinicalSignificance)
   ).length;
   return {
