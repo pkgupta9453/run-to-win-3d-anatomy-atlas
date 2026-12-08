@@ -19,7 +19,17 @@ export interface BoneValidationReport {
   stageTwoNotApplicableFields: number;
   stageTwoVariableFields: number;
   stageTwoPendingFields: number;
-  stageTwoSourceConflictFields: number;\n  stageThreeAResearchedRecords: number;\n  stageThreeAFieldsAudited: number;\n  stageThreeBResearchedRecords: number;\n  stageThreeBFieldsAudited: number;\n  allBonesFieldsAudited: number;\n  allBonesVerifiedFields: number;\n  allBonesVariableFields: number;\n  allBonesNotApplicableFields: number;\n  allBonesPendingFields: number;\n  allBonesSourceConflictFields: number;
+  stageTwoSourceConflictFields: number;
+  stageThreeAResearchedRecords: number;
+  stageThreeAFieldsAudited: number;
+  stageThreeBResearchedRecords: number;
+  stageThreeBFieldsAudited: number;
+  allBonesFieldsAudited: number;
+  allBonesVerifiedFields: number;
+  allBonesVariableFields: number;
+  allBonesNotApplicableFields: number;
+  allBonesPendingFields: number;
+  allBonesSourceConflictFields: number;
 }
 
 const EXPECTED = { total: 206, axial: 80, appendicular: 126, pairedRecords: 172, pairGroups: 86, unpaired: 34 };
@@ -79,7 +89,14 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
   if (stage2.filter((bone) => bone.id === "ax-sacrum" || bone.id === "ax-coccyx").length !== 2) errors.push("Sacrum and coccyx must be two adult counted bones.");
   if (stage2.filter((bone) => bone.id === "ax-hyoid").length !== 1) errors.push("Stage 2 must contain one hyoid.");
 
-  const stage3a = records.filter((bone) => bone.id === "ax-sternum" || /^ax-rib-(?:[1-9]|1[0-2])-(?:L|R)$/.test(bone.id));\n  if (STAGE_3A_REPORT.researchedRecords !== 25 || stage3a.length !== 25) errors.push("Stage 3A must cover sternum and 24 individual ribs; found " + stage3a.length + ".");\n  const stage3b = records.filter((bone) => /^ap-(?:clavicle|scapula|humerus|radius|ulna)(?:-|$)/.test(bone.id) || /^ap-carpal-/.test(bone.id) || /^ap-metacarpal-/.test(bone.id) || /^ap-hand-digit-/.test(bone.id));\n  if (STAGE_3B_REPORT.researchedRecords !== 64 || stage3b.length !== 64) errors.push("Stage 3B must cover 64 pectoral girdle, upper limb and hand records; found " + stage3b.length + ".");\n  const allFields = records.flatMap((bone) => [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance]);\n  const statusCount = (status: string) => allFields.filter(field => field.status === status).length;\n\n  const pendingDetailCount = records.filter((bone) =>
+  const stage3a = records.filter((bone) => bone.id === "ax-sternum" || /^ax-rib-(?:[1-9]|1[0-2])-(?:L|R)$/.test(bone.id));
+  if (STAGE_3A_REPORT.researchedRecords !== 25 || stage3a.length !== 25) errors.push("Stage 3A must cover sternum and 24 individual ribs; found " + stage3a.length + ".");
+  const stage3b = records.filter((bone) => /^ap-(?:clavicle|scapula|humerus|radius|ulna)(?:-|$)/.test(bone.id) || /^ap-carpal-/.test(bone.id) || /^ap-metacarpal-/.test(bone.id) || /^ap-hand-digit-/.test(bone.id));
+  if (STAGE_3B_REPORT.researchedRecords !== 64 || stage3b.length !== 64) errors.push("Stage 3B must cover 64 pectoral girdle, upper limb and hand records; found " + stage3b.length + ".");
+  const allFields = records.flatMap((bone) => [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance]);
+  const statusCount = (status: string) => allFields.filter(field => field.status === status).length;
+
+  const pendingDetailCount = records.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
     bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||
     bone.details.clinical.physiotherapyRelevance.status === "not-yet-researched"
@@ -102,7 +119,17 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
     stageTwoNotApplicableFields: STAGE_2_REPORT.notApplicableFields,
     stageTwoVariableFields: STAGE_2_REPORT.variableFields,
     stageTwoPendingFields: STAGE_2_REPORT.pendingFields,
-    stageTwoSourceConflictFields: STAGE_2_REPORT.sourceConflictFields,\n    stageThreeAResearchedRecords: STAGE_3A_REPORT.researchedRecords,\n    stageThreeAFieldsAudited: STAGE_3A_REPORT.fieldCount,\n    stageThreeBResearchedRecords: STAGE_3B_REPORT.researchedRecords,\n    stageThreeBFieldsAudited: STAGE_3B_REPORT.fieldCount,\n    allBonesFieldsAudited: allFields.length,\n    allBonesVerifiedFields: statusCount("verified"),\n    allBonesVariableFields: statusCount("variable"),\n    allBonesNotApplicableFields: statusCount("not-applicable"),\n    allBonesPendingFields: statusCount("not-yet-researched"),\n    allBonesSourceConflictFields: statusCount("source-conflict"),
+    stageTwoSourceConflictFields: STAGE_2_REPORT.sourceConflictFields,
+    stageThreeAResearchedRecords: STAGE_3A_REPORT.researchedRecords,
+    stageThreeAFieldsAudited: STAGE_3A_REPORT.fieldCount,
+    stageThreeBResearchedRecords: STAGE_3B_REPORT.researchedRecords,
+    stageThreeBFieldsAudited: STAGE_3B_REPORT.fieldCount,
+    allBonesFieldsAudited: allFields.length,
+    allBonesVerifiedFields: statusCount("verified"),
+    allBonesVariableFields: statusCount("variable"),
+    allBonesNotApplicableFields: statusCount("not-applicable"),
+    allBonesPendingFields: statusCount("not-yet-researched"),
+    allBonesSourceConflictFields: statusCount("source-conflict"),
     errors,
     warnings,
   };
@@ -110,7 +137,9 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
 
 export function assertValidBoneDatabase(): BoneValidationReport {
   const report = validateBoneRecords();
-  if (!report.valid) throw new Error("Bone database validation failed:\n" + report.errors.join("\n"));
+  if (!report.valid) throw new Error("Bone database validation failed:
+" + report.errors.join("
+"));
   return report;
 }
 
