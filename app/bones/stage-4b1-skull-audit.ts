@@ -33,6 +33,14 @@ export const STAGE_4B1_SKULL_AUDIT = {
   // The 22 profiles were inspected. This count deliberately records only fields
   // with a specific evidence-backed finding, not all 330 possible field slots.
   fieldsWithSpecificFindings: 4,
+  sourceMetadataFindings: [
+    {
+      sourceId: "herring-ochareon-2016-zygomatic-vascularization",
+      originalScope: "Vascular study distinguishing osseous from periosteal vessels in juvenile pigs; discussion identifies maxillary artery and infraorbital branch as primary human zygomatic-arch bone supply.",
+      correctedScope: "Cadaveric vascular study of the juvenile pig zygomatic arch, demonstrating separation of osseous and periosteal vascular territories; it is not a direct human intraosseous supply study.",
+      rationale: "The indexed article describes young pigs (Sus scrofa) as the study subjects. Its findings must not be represented as direct human vascular mapping.",
+    },
+  ],
   findings: [
     {
       boneId: "ax-face-lacrimal",
@@ -77,6 +85,7 @@ export const STAGE_4B1_SKULL_AUDIT = {
     statementsCorrected: 2,
     claimsDowngradedToPending: 2,
     unsupportedStatementsRemoved: 0,
+    sourceMetadataCorrections: 1,
     fullFieldByFieldSignoff: false,
     note: "This is an initial targeted audit, not a declaration that all 330 field slots across the 22 records have received independent field-by-field signoff.",
   },
