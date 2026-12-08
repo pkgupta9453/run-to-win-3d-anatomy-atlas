@@ -95,7 +95,11 @@ const report = {
   skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
   stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
   stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
+  stageTwoVerifiedFields: STAGE_2_REPORT.verifiedFields,
+  stageTwoNotApplicableFields: STAGE_2_REPORT.notApplicableFields,
+  stageTwoVariableFields: STAGE_2_REPORT.variableFields,
   stageTwoPendingFields: STAGE_2_REPORT.pendingFields,
+  stageTwoSourceConflictFields: STAGE_2_REPORT.sourceConflictFields,
   detailedAnatomyPending: bones.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
     bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||
