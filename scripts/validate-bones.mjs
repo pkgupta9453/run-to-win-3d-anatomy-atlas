@@ -6,6 +6,14 @@ import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, S
 const bones = BONE_DATABASE.records;
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.expectedBoneRecords, 22, "Stage 5.3 must define all 22 individual skull and facial records");
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.inspectedBoneRecords, 22, "Stage 5.3 inventory must resolve all 22 skull and facial records");
+
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.bonesWithNoLandmarkEntries, 0, "Every skull and facial bone record must have a landmark inventory");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithoutStableId, 0, "Every curated skull landmark must have a stable ID");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithoutDescription, 0, "Every curated skull landmark must have an anatomical description");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.structuredLandmarkEntries, STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "Every skull landmark entry must carry structured metadata");
+assert.equal(Object.values(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkVerificationStatusCounts).reduce((sum, count) => sum + count, 0), STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "Every skull landmark must have exactly one verification status");
+assert.equal(Object.values(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkMappingStatusCounts).reduce((sum, count) => sum + count, 0), STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "Every skull landmark must have exactly one 3D mapping status");
+
 assert.deepEqual(STAGE_5_3_LANDMARK_RESEARCH_REPORT.missingBoneIds, [], "Stage 5.3 must not silently omit an expected skull record");
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithValidRegisteredSources, STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "Every inventoried skull landmark must reference registered source IDs");
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.mappedBoneRecords, 0, "Stage 5.3 must not claim unverified skull mesh mappings");
