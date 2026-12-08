@@ -214,7 +214,7 @@ const profiles: Record<string, Profile> = {
     importantLandmarks: v([{name:"Infraorbital foramen",description:"Exit of infraorbital nerve and vessels.",sourceIds:[src.maxilla]},{name:"Maxillary tuberosity",description:"Posterior prominence behind the last molar; medial pterygoid attachment region.",sourceIds:[src.maxilla]},{name:"Palatine process",description:"Forms the anterior portion of the hard palate.",sourceIds:[src.maxilla]}],[src.openstax,src.maxilla]),
     attachments: {
       muscleAttachments: v(["Nasalis, levator labii superioris alaeque nasi, levator labii superioris and levator anguli oris have origins on maxillary regions described in the source."],[src.maxilla], "Specific origin footprints are summarized; facial muscle attachment anatomy has individual variation."),
-      ligamentAttachments: pending("Detailed ligament attachment mapping for the maxilla requires a dedicated craniofacial ligament reference."),
+      ligamentAttachments: v(["The zygomatic cutaneous ligament originates from periosteum of the maxilla and zygoma and extends toward the dermis along the inferior midface."], [src.zygomaticCutaneousLigament], "Cadaveric dissection evidence describes a shared maxillary and zygomatic origin; this is a facial retaining ligament, not a maxillary joint ligament."),
       articulations: v(["Frontal","Ethmoid","Nasal","Lacrimal","Zygomatic","Palatine","Inferior nasal concha","Vomer"],[src.openstax,src.maxilla]),
       jointNames: v(["Sutures with adjacent facial and cranial bones; median intermaxillary suture between the maxillae (fusion in adult midline)."],[src.openstax,src.maxilla]),
     },
@@ -235,7 +235,10 @@ const profiles: Record<string, Profile> = {
     importantLandmarks: v([{name:"Zygomatic arch",description:"Formed by the temporal process of zygomatic bone and zygomatic process of temporal bone.",sourceIds:[src.openstax,src.zygomatic]},{name:"Malar prominence",description:"Palpable cheek prominence.",sourceIds:[src.openstax,src.zygomatic]}],[src.openstax,src.zygomatic]),
     attachments: {
       muscleAttachments: v(["Masseter originates from the zygomatic arch.","Zygomaticus major and minor arise from the zygomatic bone."],[src.openstax,src.zygomatic], "The masseter origin spans the arch and is not exclusively attached to the zygomatic bone."),
-      ligamentAttachments: pending("Specific orbital and zygomatic ligament attachments require a dedicated facial soft-tissue anatomy source."),
+      ligamentAttachments: v([
+        "The zygomatic cutaneous ligament originates from the periosteum of the zygoma and maxilla and continues laterally as the zygomatic retaining ligament along the zygomatic arch.",
+        "The zygomatic ligament has a bony attachment on the zygoma and extends to the overlying dermis."
+      ], [src.zygomaticCutaneousLigament,src.zygomaticLigament], "The named retaining-ligament terminology and extent vary across facial anatomy literature; these are periosteal-to-dermal retaining structures, not joint ligaments."),
       articulations: v(["Frontal","Maxilla","Temporal","Sphenoid"],[src.openstax,src.skull,src.zygomatic]),
       jointNames: v(["Frontozygomatic, zygomaticomaxillary, zygomaticotemporal and sphenozygomatic sutures"],[src.openstax,src.zygomatic]),
     },
@@ -254,11 +257,15 @@ const profiles: Record<string, Profile> = {
     processesFossaeForaminaAndCondyles: v(["Nasal crest/groove along the internal surface; small vascular foramina may occur variably."],[src.nose]),
     importantLandmarks: v([{name:"Nasion",description:"Midline craniometric landmark at the frontonasal suture; not a separate bone feature." ,sourceIds:[src.nose]},{name:"Bony nasal bridge",description:"Framework formed by paired nasal bones and frontal processes of maxillae.",sourceIds:[src.nose]}],[src.openstax,src.nose]),
     attachments: {
-      muscleAttachments: pending("Direct skeletal muscle attachments are limited and need a dedicated facial expression anatomy reference; do not infer from nearby nasal soft tissues."),
-      ligamentAttachments: pending("Nasal cartilage and fibrous attachment details require a dedicated external nose anatomy source."),
+      muscleAttachments: v(["Procerus originates from the fascia overlying the nasal bone and upper lateral nasal cartilage, then inserts into skin over the glabella."], [src.nose,src.procerus,src.nasalCavity], "The attachment is a soft-tissue muscle origin at the periosteal/fascial surface; it should not be interpreted as a broad muscular insertion into the nasal bone."),
+      ligamentAttachments: na("No distinct named ligament attachment to the nasal bone is established by the reviewed external-nose and nasal-septum references. Fibrous/cartilaginous continuity at the nasal framework is not relabeled as a named ligament."),
       articulations: v(["Opposite nasal bone","Frontal","Ethmoid","Frontal process of maxilla"],[src.openstax,src.nose]),
       jointNames: v(["Internasal, frontonasal, frontomaxillary and nasomaxillary sutures"],[src.nose]),
     },
+    nerveRelationships: v([
+      "The external nose receives cutaneous sensory branches from the ophthalmic and maxillary divisions of the trigeminal nerve, including supratrochlear, infratrochlear, external nasal and infraorbital branches.",
+      "The anterior ethmoidal nerve supplies the anterosuperior nasal cavity; these are regional soft-tissue and mucosal relationships, not direct innervation of the bone."
+    ], [src.nasalCavity], "Nerve relationships are recorded for adjacent skin and mucosa; no direct sensory nerve supply to the nasal bone itself is asserted."),
     biomechanicalFunctions: v(["Provides the bony upper framework of the external nose; most external nasal contour also depends on cartilage and soft tissue."],[src.nose]),
     clinical: {
       clinicalAnatomy: v(["Nasal bones are exposed and commonly affected in direct facial trauma; external deformity and nasal airway symptoms require clinical assessment."],[src.nose]),
