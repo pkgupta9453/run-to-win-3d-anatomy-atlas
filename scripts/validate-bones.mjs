@@ -73,6 +73,12 @@ for (const finding of STAGE_4B1_SKULL_AUDIT.findings) {
   }
 }
 assert.equal(STAGE_4B1_SKULL_AUDIT.summary.fullFieldByFieldSignoff, false, "Partial skull audit must not claim complete field-by-field signoff");
+assert.equal(bones.find((bone) => bone.id === "ax-face-lacrimal-L")?.details.nerveRelationships.status, "not-applicable", "Lacrimal duct must not be recorded as a nerve relationship");
+assert.equal(bones.find((bone) => bone.id === "ax-face-zygomatic-L")?.details.bloodSupply.status, "not-yet-researched", "Animal zygomatic vascular findings must not be marked as verified human bone supply");
+assert.ok(bones.find((bone) => bone.id === "ax-cran-ethmoid")?.details.attachments.jointNames.value?.some((name) => name.startsWith("Frontoethmoidal")), "Ethmoid suture terminology must use frontoethmoidal");
+for (const sourceFinding of STAGE_4B1_SKULL_AUDIT.sourceMetadataFindings) {
+  assert.ok(sourceIds.has(sourceFinding.sourceId), "Stage 4B.1 source metadata correction references missing source " + sourceFinding.sourceId);
+}
 
 const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
 for (const source of BONE_DATABASE.sources) {
@@ -159,6 +165,7 @@ const report = {
   stage4B1FieldsWithSpecificFindings: STAGE_4B1_SKULL_AUDIT.summary.fieldsWithSpecificFindings,
   stage4B1StatementsCorrected: STAGE_4B1_SKULL_AUDIT.summary.statementsCorrected,
   stage4B1ClaimsDowngradedToPending: STAGE_4B1_SKULL_AUDIT.summary.claimsDowngradedToPending,
+  stage4B1SourceMetadataCorrections: STAGE_4B1_SKULL_AUDIT.summary.sourceMetadataCorrections,
   stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
   stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
   stageTwoVerifiedFields: STAGE_2_REPORT.verifiedFields,
