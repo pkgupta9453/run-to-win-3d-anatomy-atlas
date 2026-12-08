@@ -1,7 +1,18 @@
 import assert from "node:assert/strict";
+import { STAGE_5_COMPLETION_REPORT } from "../app/bones/stage-5-completion-report.ts";
 import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT, STAGE_4B2_AXIAL_AUDIT, STAGE_4B3_UPPER_LIMB_AUDIT, STAGE_4B4_LOWER_LIMB_AUDIT, STAGE_4B_AUDIT_REPORT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
+assert.equal(STAGE_5_COMPLETION_REPORT.totalBones, 206, "Stage 5 report must include all 206 bones");
+assert.equal(STAGE_5_COMPLETION_REPORT.axialBones, 80, "Stage 5 report must include 80 axial bones");
+assert.equal(STAGE_5_COMPLETION_REPORT.appendicularBones, 126, "Stage 5 report must include 126 appendicular bones");
+assert.equal(STAGE_5_COMPLETION_REPORT.expectedResearchFields, 3090, "Stage 5 report must account for 15 fields per bone");
+assert.equal(STAGE_5_COMPLETION_REPORT.boneRows.length, 206, "Stage 5 must provide a bone-by-bone completion row");
+assert.equal(Object.values(STAGE_5_COMPLETION_REPORT.fieldStatusTotals).reduce((sum, count) => sum + count, 0), 3090, "Stage 5 field statuses must account for every research field");
+assert.equal(STAGE_5_COMPLETION_REPORT.mappedBones, 0, "No bone may be claimed as mesh-mapped while mapping is unimplemented");
+assert.equal(STAGE_5_COMPLETION_REPORT.mappedLandmarkCoordinates, 0, "No landmark coordinates may be claimed without verified mapping");
+assert.equal(STAGE_5_COMPLETION_REPORT.independentFieldSignoffCount, 0, "Independent sign-off count must remain zero until recorded");
+
 const axial = bones.filter((bone) => bone.division === "axial");
 const appendicular = bones.filter((bone) => bone.division === "appendicular");
 const unpaired = bones.filter((bone) => bone.side === "unpaired");
