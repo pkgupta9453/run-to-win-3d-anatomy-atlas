@@ -1,4 +1,4 @@
-import { BONE_DATABASE } from "./bone-database";
+import { BONE_DATABASE } from "./bone-database";\nimport { SKULL_STAGE_1_REPORT } from "./bone-database";
 import type { BoneRecord } from "./types";
 
 export interface BoneValidationReport {
@@ -10,7 +10,7 @@ export interface BoneValidationReport {
   bilateralPairGroups: number;
   unpairedRecords: number;
   errors: string[];
-  warnings: string[];
+  warnings: string[];\n  skullStageOneResearchedRecords: number;\n  skullStageOnePendingFields: number;
 }
 
 const EXPECTED = { total: 206, axial: 80, appendicular: 126, pairedRecords: 172, pairGroups: 86, unpaired: 34 };
@@ -61,7 +61,7 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
   if (appendicular !== EXPECTED.appendicular) errors.push("Appendicular records: " + appendicular + "; expected " + EXPECTED.appendicular + ".");
   if (pairedRecords !== EXPECTED.pairedRecords) errors.push("Paired records: " + pairedRecords + "; expected " + EXPECTED.pairedRecords + ".");
   if (pairGroups.size !== EXPECTED.pairGroups) errors.push("Bilateral pair groups: " + pairGroups.size + "; expected " + EXPECTED.pairGroups + ".");
-  if (unpairedRecords !== EXPECTED.unpaired) errors.push("Unpaired records: " + unpairedRecords + "; expected " + EXPECTED.unpaired + ".");
+  if (unpairedRecords !== EXPECTED.unpaired) errors.push("Unpaired records: " + unpairedRecords + "; expected " + EXPECTED.unpaired + ".");\n  if (SKULL_STAGE_1_REPORT.researchedRecords !== 22) errors.push("Stage 1 must cover 22 cranial and facial records; found " + SKULL_STAGE_1_REPORT.researchedRecords + ".");
 
   const pendingDetailCount = records.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
