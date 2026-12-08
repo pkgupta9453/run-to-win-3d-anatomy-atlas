@@ -11,9 +11,20 @@ export interface ResearchField<T> {
 }
 
 export interface BoneLandmark {
+  /** Stable, bone-local identifier; add only when curated and validated. */
+  id?: string;
   name: string;
   latinName?: string;
   description?: string;
+  /** Precise named region/surface; do not substitute guessed coordinates. */
+  exactLocation?: string;
+  anatomicalOrientation?: string;
+  relatedStructures?: string[];
+  muscleAttachments?: string[];
+  ligamentAttachments?: string[];
+  articulations?: string[];
+  clinicalSignificance?: string;
+  /** 3D coordinates are intentionally absent until mesh identity and coordinate frame are verified. */
   sourceIds: string[];
 }
 
