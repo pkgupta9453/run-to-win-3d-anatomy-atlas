@@ -1,4 +1,4 @@
-import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";
+import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";\nimport { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-research-stage-1";
 
 const SOURCES = {
   seer: "seer-skeleton-divisions",
