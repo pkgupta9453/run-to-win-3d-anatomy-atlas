@@ -44,7 +44,28 @@ const boneRows = skullBones.map(bone => {
   };
 });
 
+const skullLandmarks = skullBones.flatMap(bone => bone.details.importantLandmarks.value ?? []);
 const totalLandmarks = boneRows.reduce((sum, row) => sum + row.landmarkEntries, 0);
+const landmarkVerificationStatusCounts = Object.fromEntries(
+  ["verified", "variable", "not-applicable", "not-yet-researched", "source-conflict"].map(status =>
+    [status, skullLandmarks.filter(landmark => (landmark.verificationStatus ?? "not-yet-researched") === status).length]
+  )
+);
+const landmarkMappingStatusCounts = Object.fromEntries(
+  ["mapped-and-verified", "candidate-unverified", "unmapped"].map(status =>
+    [status, skullLandmarks.filter(landmark => (landmark.mappingStatus ?? "unmapped") === status).length]
+  )
+);
+const duplicateLandmarkIds = skullBones.flatMap(bone => {
+  const ids = (bone.details.importantLandmarks.value ?? []).map(landmark => landmark.id).filter(Boolean);
+  return ids.filter((id, index) => ids.indexOf(id) !== index).map(id => bone.id + ":" + id);
+});
+const missingStructuredMetadata = skullLandmarks.filter(landmark =>
+  !landmark.id || !landmark.name.trim() || !landmark.description?.trim() ||
+  !landmark.category || !landmark.boneSurfaceOrRegion?.trim() ||
+  !landmark.exactLocation?.trim() || !landmark.anatomicalOrientation?.trim() ||
+  !landmark.verificationStatus || !landmark.mappingStatus
+).length;
 const structuredLandmarks = boneRows.reduce((sum, row) => sum + row.structuredLandmarkEntries, 0);
 const sourceValidLandmarks = boneRows.reduce((sum, row) => sum + row.sourceValidLandmarkEntries, 0);
 
@@ -57,6 +78,15 @@ export const STAGE_5_3_LANDMARK_RESEARCH_REPORT = {
   missingBoneIds: EXPECTED_SKULL_BONE_IDS.filter(id => !BONE_DATABASE.records.some(bone => bone.id === id)),
   landmarkEntries: totalLandmarks,
   structuredLandmarkEntries: structuredLandmarks,
+  landmarkVerificationStatusCounts,
+  landmarkMappingStatusCounts,
+  duplicateLandmarkIds,
+  landmarksMissingRequiredMetadata: missingStructuredMetadata,
+  landmarksWithLatinNames: skullLandmarks.filter(landmark => Boolean(landmark.latinName)).length,
+  landmarksWithDirectMuscleAttachments: skullLandmarks.filter(landmark => Boolean(landmark.muscleAttachments?.length)).length,
+  landmarksWithDirectLigamentAttachments: skullLandmarks.filter(landmark => Boolean(landmark.ligamentAttachments?.length)).length,
+  landmarksWithArticulations: skullLandmarks.filter(landmark => Boolean(landmark.articulations?.length)).length,
+  landmarksWithClinicalSignificance: skullLandmarks.filter(landmark => Boolean(landmark.clinicalSignificance)).length,
   landmarksWithValidRegisteredSources: sourceValidLandmarks,
   landmarksWithoutStableId: boneRows.reduce((sum, row) => sum + row.landmarksWithoutStableId, 0),
   landmarksWithoutDescription: boneRows.reduce((sum, row) => sum + row.landmarksWithoutDescription, 0),
@@ -65,6 +95,9 @@ export const STAGE_5_3_LANDMARK_RESEARCH_REPORT = {
   bonesWithNoLandmarkEntries: boneRows.filter(row => row.landmarkEntries === 0).length,
   bonesWithPendingLandmarkField: boneRows.filter(row => row.landmarkFieldStatus === "not-yet-researched").length,
   mappedBoneRecords: boneRows.filter(row => String(row.mappingStatus) === "mapped-and-verified").length,
+  mappedLandmarkRecords: landmarkMappingStatusCounts["mapped-and-verified"],
+  candidateLandmarkMappings: landmarkMappingStatusCounts["candidate-unverified"],
+  unmappedLandmarkRecords: landmarkMappingStatusCounts.unmapped,
   boneRows,
   limitations: [
     "This is an inventory of currently stored landmark entries, not proof that all named landmarks on each bone have been enumerated.",
