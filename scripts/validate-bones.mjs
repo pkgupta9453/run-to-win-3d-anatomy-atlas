@@ -25,6 +25,41 @@ assert.equal(groups.size, 86, "There must be 86 bilateral pair groups");
 assert.equal(unpaired.length, 34, "There must be 34 unpaired records");
 assert.equal(SKULL_STAGE_1_REPORT.researchedRecords, 22, "Stage 1 must research all 22 cranial and facial bone records");
 
+const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
+for (const source of BONE_DATABASE.sources) {
+  assert.ok(source.title.trim(), source.id + " must have a title");
+  assert.ok(source.publisher.trim(), source.id + " must have a publisher");
+  assert.ok(/^https:\\/\\//.test(source.url), source.id + " must have an HTTPS URL");
+}
+for (const bone of bones) {
+  for (const sourceId of bone.sourceIds) {
+    assert.ok(sourceIds.has(sourceId), bone.id + " references missing source ID " + sourceId);
+  }
+  const fields = [
+    bone.details.positionAndOrientation, bone.details.surfacesAndBorders,
+    bone.details.processesFossaeForaminaAndCondyles, bone.details.importantLandmarks,
+    bone.details.attachments.muscleAttachments, bone.details.attachments.ligamentAttachments,
+    bone.details.attachments.articulations, bone.details.attachments.jointNames,
+    bone.details.bloodSupply, bone.details.nerveRelationships, bone.details.biomechanicalFunctions,
+    bone.details.clinical.clinicalAnatomy, bone.details.clinical.commonFracturesAndInjuries,
+    bone.details.clinical.surgicalAnatomy, bone.details.clinical.physiotherapyRelevance,
+  ];
+  for (const field of fields) {
+    assert.ok(["verified", "not-yet-researched", "not-applicable", "variable", "source-conflict"].includes(field.status), bone.id + " has invalid research status");
+    if (field.status === "verified") {
+      assert.ok(field.sourceIds?.length, bone.id + " has a verified field without source IDs");
+      for (const sourceId of field.sourceIds) {
+        assert.ok(sourceIds.has(sourceId), bone.id + " field references missing source ID " + sourceId);
+      }
+    }
+  }
+  for (const landmark of bone.details.importantLandmarks.value ?? []) {
+    for (const sourceId of landmark.sourceIds) {
+      assert.ok(sourceIds.has(sourceId), bone.id + " landmark references missing source ID " + sourceId);
+    }
+  }
+}
+
 for (const [id, pair] of groups) {
   assert.equal(pair.length, 2, id + " must have exactly two records");
   assert.deepEqual(new Set(pair.map((bone) => bone.side)), new Set(["left", "right"]), id + " must have one left and one right record");
