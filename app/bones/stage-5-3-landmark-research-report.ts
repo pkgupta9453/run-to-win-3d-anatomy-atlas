@@ -26,8 +26,8 @@ const boneRows = skullBones.map(bone => {
   ).length;
   const structured = landmarks.filter(landmark =>
     Boolean(landmark.exactLocation || landmark.anatomicalOrientation ||
-      landmark.relatedStructures?.length || landmark.muscleAttachments?.length ||
-      landmark.ligamentAttachments?.length || landmark.articulations?.length ||
+      landmark.relatedStructures?.length || landmark.muscleAttachments?.length || landmark.tendonAttachments?.length ||
+      landmark.fascialAttachments?.length || landmark.retininacularAttachments?.length || landmark.duralAttachments?.length || landmark.ligamentAttachments?.length || landmark.articulations?.length ||
       landmark.clinicalSignificance)
   ).length;
   return {
@@ -84,6 +84,9 @@ export const STAGE_5_3_LANDMARK_RESEARCH_REPORT = {
   landmarksMissingRequiredMetadata: missingStructuredMetadata,
   landmarksWithLatinNames: skullLandmarks.filter(landmark => Boolean(landmark.latinName)).length,
   landmarksWithDirectMuscleAttachments: skullLandmarks.filter(landmark => Boolean(landmark.muscleAttachments?.length)).length,
+  landmarksWithTendonAttachments: skullLandmarks.filter(landmark => Boolean(landmark.tendonAttachments?.length)).length,
+  landmarksWithFascialAttachments: skullLandmarks.filter(landmark => Boolean(landmark.fascialAttachments?.length)).length,
+  landmarksWithDuralAttachments: skullLandmarks.filter(landmark => Boolean(landmark.duralAttachments?.length)).length,
   landmarksWithDirectLigamentAttachments: skullLandmarks.filter(landmark => Boolean(landmark.ligamentAttachments?.length)).length,
   landmarksWithArticulations: skullLandmarks.filter(landmark => Boolean(landmark.articulations?.length)).length,
   landmarksWithClinicalSignificance: skullLandmarks.filter(landmark => Boolean(landmark.clinicalSignificance)).length,
