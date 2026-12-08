@@ -37,6 +37,7 @@ const src = {
   maxillaRehab: "statpearls-maxillary-fracture-rehabilitation",
   zygomaticRehab: "statpearls-zygomatic-arch-fracture-rehabilitation",
   temporalRehab: "entuk-temporal-bone-fracture-guideline",
+  bodyParts3d: "bodyparts3d-4-0-atlas",
 };
 
 
@@ -959,9 +960,41 @@ const profiles: Record<string, Profile> = {
   }),
 };
 
+
+/**
+ * Exact named part matches read directly from public/models/atlas.json (BodyParts3D 4.0).
+ * These are candidates only: the mesh geometry, orientation, segmentation and coordinate frame
+ * have not yet been independently inspected against a bone reference specimen.
+ */
+export const SKULL_BONE_MESH_CANDIDATES: Record<string, { meshId: string; fmaConceptId: string; partName: string; system: string }> = {
+  "ax-cran-frontal": { meshId: "FJ3200", fmaConceptId: "FMA52734", partName: "Frontal bone", system: "skeletal" },
+  "ax-cran-parietal-L": { meshId: "FJ3274", fmaConceptId: "FMA52789", partName: "Left parietal bone", system: "skeletal" },
+  "ax-cran-parietal-R": { meshId: "FJ3380", fmaConceptId: "FMA52788", partName: "Right parietal bone", system: "skeletal" },
+  "ax-cran-temporal-L": { meshId: "FJ3281", fmaConceptId: "FMA52739", partName: "Left temporal bone", system: "skeletal" },
+  "ax-cran-temporal-R": { meshId: "FJ3386", fmaConceptId: "FMA52738", partName: "Right temporal bone", system: "skeletal" },
+  "ax-cran-occipital": { meshId: "FJ3309", fmaConceptId: "FMA52735", partName: "Occipital bone", system: "skeletal" },
+  "ax-cran-sphenoid": { meshId: "FJ3394", fmaConceptId: "FMA52736", partName: "Sphenoid bone", system: "skeletal" },
+  "ax-cran-ethmoid": { meshId: "FJ3199", fmaConceptId: "FMA52740", partName: "Ethmoid", system: "skeletal" },
+  "ax-face-mandible": { meshId: "FJ3289", fmaConceptId: "FMA52748", partName: "Mandible", system: "skeletal" },
+  "ax-face-vomer": { meshId: "FJ3395", fmaConceptId: "FMA9710", partName: "Vomer", system: "skeletal" },
+  "ax-face-maxilla-L": { meshId: "FJ3269", fmaConceptId: "FMA53650", partName: "Left maxilla", system: "skeletal" },
+  "ax-face-maxilla-R": { meshId: "FJ3375", fmaConceptId: "FMA53649", partName: "Right maxilla", system: "skeletal" },
+  "ax-face-zygomatic-L": { meshId: "FJ3287", fmaConceptId: "FMA52893", partName: "Left zygomatic bone", system: "skeletal" },
+  "ax-face-zygomatic-R": { meshId: "FJ3392", fmaConceptId: "FMA52892", partName: "Right zygomatic bone", system: "skeletal" },
+  "ax-face-nasal-L": { meshId: "FJ3272", fmaConceptId: "FMA53648", partName: "Left nasal bone", system: "skeletal" },
+  "ax-face-nasal-R": { meshId: "FJ3378", fmaConceptId: "FMA53647", partName: "Right nasal bone", system: "skeletal" },
+  "ax-face-lacrimal-L": { meshId: "FJ3265", fmaConceptId: "FMA53646", partName: "Left lacrimal bone", system: "sensory" },
+  "ax-face-lacrimal-R": { meshId: "FJ3371", fmaConceptId: "FMA53645", partName: "Right lacrimal bone", system: "sensory" },
+  "ax-face-palatine-L": { meshId: "FJ3273", fmaConceptId: "FMA53656", partName: "Left palatine bone", system: "skeletal" },
+  "ax-face-palatine-R": { meshId: "FJ3379", fmaConceptId: "FMA53655", partName: "Right palatine bone", system: "skeletal" },
+  "ax-face-inferior-concha-L": { meshId: "FJ3263", fmaConceptId: "FMA54738", partName: "Left inferior nasal concha", system: "respiratory" },
+  "ax-face-inferior-concha-R": { meshId: "FJ3369", fmaConceptId: "FMA54737", partName: "Right inferior nasal concha", system: "respiratory" },
+};
+
 export const SKULL_STAGE_1_SOURCE_IDS = Object.values(src);
 
 export const SKULL_STAGE_1_SOURCES: BoneSource[] = [
+  { id: src.bodyParts3d, title: "BodyParts3D 4.0 anatomical mesh dataset", publisher: "Database Center for Life Science (DBCLS)", url: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html", scope: "Source dataset for exact mesh names, mesh IDs and associated FMA concept IDs in public/models/atlas.json; name matching is candidate-level only and does not validate mesh geometry, orientation or coordinate frame." },
   { id: src.temporalRegion, title: "Anatomy, Head and Neck: Temporal Region", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK482497/", scope: "Temporal fossa and temporal bone regional anatomy; used only for broad regional muscle-attachment context." },
   { id: src.styloid, title: "Anatomy, Head and Neck: Styloid Process", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK540975/", scope: "Temporal styloid process muscle origins, stylohyoid and stylomandibular ligament attachments, adjacent neurovascular structures." },
   { id: src.scm, title: "Anatomy, Head and Neck: Sternocleidomastoid Muscle", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK532881/", scope: "Sternocleidomastoid insertion on the mastoid process and superior nuchal line." },
@@ -1010,6 +1043,26 @@ export function applySkullStageOneResearch(records: BoneRecord[]): { researchedR
     const baseId = bone.id.replace(/-(L|R)$/, "");
     const details = profiles[baseId];
     if (!details) continue;
+    const meshCandidate = SKULL_BONE_MESH_CANDIDATES[bone.id];
+    if (meshCandidate) {
+      bone.modelMapping = {
+        status: "candidate-unverified",
+        fmaConceptIds: [meshCandidate.fmaConceptId],
+        meshIds: [meshCandidate.meshId],
+        sourceVersion: "BodyParts3D 4.0",
+        sourcePartNames: [meshCandidate.partName],
+        sourceSystems: [meshCandidate.system],
+        note: "Exact named part and FMA concept are present in public/models/atlas.json (BodyParts3D 4.0). Candidate only: mesh geometry, bone boundaries, orientation, laterality in 3D space and coordinate frame have not yet been independently validated.",
+      };
+      if (!bone.sourceIds.includes(src.bodyParts3d)) bone.sourceIds.push(src.bodyParts3d);
+    } else {
+      bone.modelMapping = {
+        status: "unmapped",
+        fmaConceptIds: [],
+        meshIds: [],
+        note: "No exact named candidate is registered for this individual skull bone.",
+      };
+    }
     bone.details = structuredClone(details);
     const curatedLandmarks = (bone.details.importantLandmarks.value ?? []).map(landmark => enrichLandmark(landmark, bone));
     const supplementalLandmarks = SUPPLEMENTAL_LANDMARKS[baseId] ?? [];
