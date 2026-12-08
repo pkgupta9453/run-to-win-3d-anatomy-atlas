@@ -40,7 +40,7 @@ export const STAGE_4B4_LOWER_LIMB_AUDIT = {
       "ap-metatarsal-5-R"
   ],
   fieldsWithSpecificFindings: 6,
-  affectedFieldInstances: 38,
+  affectedFieldInstances: 40,
   findings: [
     {
       boneId: "ap-tarsal-talus-L",
@@ -108,7 +108,7 @@ export const STAGE_4B4_LOWER_LIMB_AUDIT = {
     affectedTarsalRecords: 14,
     affectedMetatarsalRecords: 10,
     fieldsWithSpecificFindings: 6,
-    affectedFieldInstances: 38,
+    affectedFieldInstances: 40,
     statementsCorrected: 3,
     claimsReclassifiedVariable: 2,
     claimsDowngradedPending: 12,
