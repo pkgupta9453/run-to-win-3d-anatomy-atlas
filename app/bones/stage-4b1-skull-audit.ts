@@ -33,7 +33,7 @@ export const STAGE_4B1_SKULL_AUDIT = {
   ] as const,
   // The 22 profiles were inspected. This count deliberately records only fields
   // with a specific evidence-backed finding, not all 330 possible field slots.
-  fieldsWithSpecificFindings: 4,
+  fieldsWithSpecificFindings: 6,
   sourceMetadataFindings: [
     {
       sourceId: "herring-ochareon-2016-zygomatic-vascularization",
@@ -63,6 +63,25 @@ export const STAGE_4B1_SKULL_AUDIT = {
       supportingSourceIds: ["openstax-skull-7-2", "statpearls-ethmoid-bone"],
     },
     {
+      boneId: "ax-cran-temporal-L",
+      affectedBoneIds: ["ax-cran-temporal-L", "ax-cran-temporal-R"],
+      field: "jointNames",
+      disposition: "corrected",
+      originalStatement: "Squamous, parietomastoid and occipitomastoid sutures; temporomandibular joint.",
+      correctedStatement: "Squamous, parietomastoid, occipitomastoid and temporozygomatic sutures; sphenosquamous suture; petro-occipital and sphenopetrosal synchondroses (developmental joints, typically fused in adults); temporomandibular joint.",
+      rationale: "The prior list omitted several named temporal articulations. The Complete Anatomy temporal-bone reference distinguishes the temporozygomatic and sphenosquamous sutures from petro-occipital and sphenopetrosal synchondroses.",
+      supportingSourceIds: ["statpearls-skull", "elsevier-complete-anatomy-temporal-bone"],
+    },
+    {
+      boneId: "ax-cran-sphenoid",
+      field: "jointNames",
+      disposition: "terminology-corrected",
+      originalStatement: "Sphenopetrosal suture; incomplete listing of sphenoid sutures and synchondroses.",
+      correctedStatement: "Sphenofrontal, sphenoparietal, sphenosquamous, sphenozygomatic, sphenoethmoidal, sphenopalatine and sphenovomerine sutures; spheno-occipital and sphenopetrosal synchondroses (developmental joints, typically fused in adults).",
+      rationale: "The sphenopetrosal and spheno-occipital relationships are synchondroses rather than ordinary sutures; the list was expanded to match the documented articulations.",
+      supportingSourceIds: ["statpearls-sphenoid-bone", "elsevier-complete-anatomy-sphenoid-bone"],
+    },
+    {
       boneId: "ax-cran-occipital",
       field: "bloodSupply",
       disposition: "downgraded",
@@ -85,7 +104,7 @@ export const STAGE_4B1_SKULL_AUDIT = {
   summary: {
     recordsInspected: 22,
     fieldsWithSpecificFindings: 4,
-    statementsCorrected: 2,
+    statementsCorrected: 4,
     claimsDowngradedToPending: 2,
     unsupportedStatementsRemoved: 0,
     sourceMetadataCorrections: 1,
