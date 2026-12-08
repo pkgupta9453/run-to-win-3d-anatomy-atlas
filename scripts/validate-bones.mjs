@@ -20,9 +20,9 @@ assert.equal(new Set(bones.map((bone) => bone.id)).size, bones.length, "Bone IDs
 assert.equal(bones.length, 206, "Adult bone inventory must contain 206 records");
 assert.equal(axial.length, 80, "Axial skeleton must contain 80 bones");
 assert.equal(appendicular.length, 126, "Appendicular skeleton must contain 126 bones");
-assert.equal(paired.length, 196, "Paired bones must contribute 196 individual records");
-assert.equal(groups.size, 98, "There must be 98 bilateral pair groups");
-assert.equal(unpaired.length, 10, "There must be 10 unpaired records");
+assert.equal(paired.length, 172, "Paired bones must contribute 172 individual records");
+assert.equal(groups.size, 86, "There must be 86 bilateral pair groups");
+assert.equal(unpaired.length, 34, "There must be 34 unpaired records");
 
 for (const [id, pair] of groups) {
   assert.equal(pair.length, 2, id + " must have exactly two records");
