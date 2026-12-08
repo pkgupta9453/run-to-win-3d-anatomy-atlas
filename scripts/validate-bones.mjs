@@ -81,6 +81,9 @@ assert.equal(bones.find((bone) => bone.id === "ax-face-lacrimal-R")?.details.ner
 assert.equal(bones.find((bone) => bone.id === "ax-face-zygomatic-L")?.details.bloodSupply.status, "not-yet-researched", "Animal zygomatic vascular findings must not be marked as verified human bone supply");
 assert.equal(bones.find((bone) => bone.id === "ax-face-zygomatic-R")?.details.bloodSupply.status, "not-yet-researched", "Animal zygomatic vascular findings must not be marked as verified human bone supply on the right side");
 assert.ok(bones.find((bone) => bone.id === "ax-cran-ethmoid")?.details.attachments.jointNames.value?.some((name) => name.startsWith("Frontoethmoidal")), "Ethmoid suture terminology must use frontoethmoidal");
+assert.ok(bones.find((bone) => bone.id === "ax-cran-temporal-L")?.details.attachments.jointNames.value?.some((name) => name.includes("temporozygomatic")), "Temporal bone joint list must include temporozygomatic suture");
+assert.ok(bones.find((bone) => bone.id === "ax-cran-temporal-L")?.details.attachments.jointNames.value?.some((name) => name.includes("sphenopetrosal synchondroses")), "Temporal bone joint list must classify sphenopetrosal relationship as a synchondrosis");
+assert.ok(bones.find((bone) => bone.id === "ax-cran-sphenoid")?.details.attachments.jointNames.value?.some((name) => name.includes("sphenopetrosal synchondroses")), "Sphenoid joint list must classify sphenopetrosal relationship as a synchondrosis");
 for (const sourceFinding of STAGE_4B1_SKULL_AUDIT.sourceMetadataFindings) {
   assert.ok(sourceIds.has(sourceFinding.sourceId), "Stage 4B.1 source metadata correction references missing source " + sourceFinding.sourceId);
 }
