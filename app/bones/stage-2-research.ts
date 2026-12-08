@@ -5,7 +5,7 @@ const S = {
   hyoid: "s2-hyoid", swallow: "s2-swallowing", asha: "s2-asha-dysphagia",
   cervical: "s2-cervical", thoracic: "s2-thoracic", lumbar: "s2-lumbar",
   sacral: "s2-sacral", coccyx: "s2-coccyx", vascular: "s2-vertebral-vascular",
-  column: "s2-vertebral-column",
+  column: "s2-vertebral-column", iliolumbar: "s2-iliolumbar-variation",
 } as const;
 
 export const STAGE_2_SOURCES: BoneSource[] = [
@@ -24,7 +24,8 @@ export const STAGE_2_SOURCES: BoneSource[] = [
  {id:S.sacral,title:"Anatomy, Back: Sacral Vertebrae",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK551653/",scope:"Sacral morphology, foramina and sacroiliac relationships."},
  {id:S.coccyx,title:"Anatomy, Back: Coccygeal Vertebrae",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK549870/",scope:"Coccygeal segment variation, fusion and coccydynia."},
  {id:S.vascular,title:"Anatomy, Back: Vertebral Canal Blood Supply",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK541083/",scope:"Spinal cord arterial supply and vertebral canal vascular relationships."},
- {id:S.column,title:"Anatomy, Back: Vertebral Column",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK525969/",scope:"Vertebral column organization and spinal functions."}
+ {id:S.column,title:"Anatomy, Back: Vertebral Column",publisher:"StatPearls / NCBI Bookshelf",url:"https://www.ncbi.nlm.nih.gov/books/NBK525969/",scope:"Vertebral column organization and spinal functions."},
+ {id:S.iliolumbar,title:"Deferent Anatomical Presentations of Iliolumbar Ligament: A Cadaveric Study",publisher:"BioMed Research International, 2022; PMCID PMC9705086; PMID 36452060",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9705086/",scope:"Human cadaveric evidence of variable iliolumbar ligament origins, including an anterior-band attachment involving the L4 vertebral body in a subset of specimens; L5 remains the most frequent origin."}
 ];
 
 const v=<T,>(value:T,sourceIds:string[],note?:string):ResearchField<T>=>({status:"verified",value,sourceIds,...(note?{note}:{})});
@@ -197,7 +198,8 @@ function vertebra(b:BoneRecord) {
   inj=["Compression/burst fracture","Pars stress defect/spondylolysis","Traumatic or degenerative spondylolisthesis"];
   surg=["Decompression, discectomy and fusion depend on level, neural anatomy, approach-related vessels/viscera and stability."];
   phys=["Rehabilitation may address graded trunk loading, movement control and function in diagnosed lumbar disorders; no universal protocol is inferred."];
-  if(n===5){proc.push("L5 has large transverse processes and a wedge-shaped body at the lumbosacral junction.");lig.push("Iliolumbar ligament attaches to the L5 transverse process.");}
+  if(n===4){lig.push("Variable attachment: the anterior band of the iliolumbar ligament may arise partly from the L4 vertebral body in some individuals; the most frequent origin remains the L5 transverse process.");}
+  if(n===5){proc.push("L5 has large transverse processes and a wedge-shaped body at the lumbosacral junction.");lig.push("The iliolumbar ligament most commonly attaches to the L5 transverse process; its bands and insertions vary.");}
  } else if(id==="ax-sacrum"){
   pos="Single adult midline wedge-shaped bone formed by fusion of five sacral vertebrae, between L5 and coccyx, forming posterior pelvic wall.";
   sur=["Concave pelvic surface with transverse ridges and four pairs of anterior sacral foramina","Convex dorsal surface with median/intermediate/lateral crests","Lateral auricular surfaces","Base superiorly and apex inferiorly"];
@@ -227,7 +229,7 @@ function vertebra(b:BoneRecord) {
   surg=["Coccygectomy is reserved for selected refractory cases after evaluation; variation affects operative planning."];
   phys=["Pelvic-floor/functional rehabilitation may be considered after assessment in selected coccydynia; no universal protocol is implied."];
  }
- const direct=vf(mus,s),ligf=vf(lig,s),artf=vf(art,s),jointf=id==="ax-coccyx"?variable(joint,s,"Coccygeal segment number and sacrococcygeal/intercoccygeal fusion patterns vary with age and individual anatomy."):vf(joint,s);
+ const direct=vf(mus,s),ligf=l&&n===4?variable(lig,[...s,S.iliolumbar],"Human cadaveric studies document an occasional anterior iliolumbar ligament band arising partly from the L4 vertebral body; the dominant attachment pattern involves L5."):vf(lig,l&&n===5?[...s,S.iliolumbar]:s),artf=vf(art,s),jointf=id==="ax-coccyx"?variable(joint,s,"Coccygeal segment number and sacrococcygeal/intercoccygeal fusion patterns vary with age and individual anatomy."):vf(joint,s);
  return pack({position:pos,surfaces:sur,processes:proc,landmarks:marks,muscles:direct,ligaments:ligf,articulations:artf,joints:jointf,biomechanics:bio,clinical:clin,injuries:inj,surgery:vf(surg,s),physio:vf(phys,s),sources:s,
   blood:p("The reviewed sources establish regional spinal-cord and segmental vascular pathways but do not adequately map nutrient arteries to this individual vertebral bone; retained as pending rather than conflating neural or canal supply with osseous supply."),
   nerves:vf(["Vertebral canal contains spinal cord or cauda equina according to level; intervertebral foramina transmit exiting spinal nerves. Neural passage must not be described as direct bone innervation."],s)
