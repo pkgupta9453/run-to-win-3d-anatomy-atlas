@@ -74,6 +74,7 @@ export const STAGE_4B2_AXIAL_AUDIT = {
       "ax-rib-12-R"
   ],
   fieldsWithSpecificFindings: 8,
+  affectedFieldInstances: 10,
   findings: [
     {
       boneId: "ax-vertebra-c1",
