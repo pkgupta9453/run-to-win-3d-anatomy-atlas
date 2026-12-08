@@ -2,6 +2,7 @@ export type Stage4BAuditDisposition = "corrected" | "downgraded" | "terminology-
 
 export interface Stage4BAuditFinding {
   boneId: string;
+  affectedBoneIds?: string[];
   field: string;
   disposition: Stage4BAuditDisposition;
   originalStatement: string;
@@ -43,7 +44,8 @@ export const STAGE_4B1_SKULL_AUDIT = {
   ],
   findings: [
     {
-      boneId: "ax-face-lacrimal",
+      boneId: "ax-face-lacrimal-L",
+      affectedBoneIds: ["ax-face-lacrimal-L", "ax-face-lacrimal-R"],
       field: "nerveRelationships",
       disposition: "corrected",
       originalStatement: "Nasolacrimal duct passes in the bony canal formed by the lacrimal groove and maxilla; this is a duct pathway, not a nerve relationship.",
@@ -70,7 +72,8 @@ export const STAGE_4B1_SKULL_AUDIT = {
       supportingSourceIds: ["statpearls-occipital-bone"],
     },
     {
-      boneId: "ax-face-zygomatic",
+      boneId: "ax-face-zygomatic-L",
+      affectedBoneIds: ["ax-face-zygomatic-L", "ax-face-zygomatic-R"],
       field: "bloodSupply",
       disposition: "downgraded",
       originalStatement: "The zygomatic arch bones receive primary arterial supply from the maxillary artery and its infraorbital branch, with anastomoses to facial-artery branches supplying the periosteum.",
