@@ -130,11 +130,11 @@ const report = {
   allBonesNotApplicableFields: allFields.filter(f=>f.status==="not-applicable").length,
   allBonesPendingFields: allFields.filter(f=>f.status==="not-yet-researched").length,
   allBonesSourceConflictFields: allFields.filter(f=>f.status==="source-conflict").length,
-  detailedAnatomyPending: bones.filter((bone) =>
-    bone.details.positionAndOrientation.status === "not-yet-researched" ||
-    bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||
-    bone.details.clinical.physiotherapyRelevance.status === "not-yet-researched"
-  ).length,
+  detailedAnatomyPendingRecords: bones.filter((bone) => {
+    const fields = [bone.details.positionAndOrientation,bone.details.surfacesAndBorders,bone.details.processesFossaeForaminaAndCondyles,bone.details.importantLandmarks,bone.details.attachments.muscleAttachments,bone.details.attachments.ligamentAttachments,bone.details.attachments.articulations,bone.details.attachments.jointNames,bone.details.bloodSupply,bone.details.nerveRelationships,bone.details.biomechanicalFunctions,bone.details.clinical.clinicalAnatomy,bone.details.clinical.commonFracturesAndInjuries,bone.details.clinical.surgicalAnatomy,bone.details.clinical.physiotherapyRelevance];
+    return fields.some(f => f.status === "not-yet-researched");
+  }).length,
+  detailedAnatomyPendingFields: allFields.filter(f => f.status === "not-yet-researched").length,
 };
 console.log("Bone inventory validation passed:");
 console.log(JSON.stringify(report, null, 2));
