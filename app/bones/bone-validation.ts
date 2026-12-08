@@ -1,4 +1,4 @@
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT } from "./bone-database";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT } from "./bone-database";
 import type { BoneRecord } from "./types";
 
 export interface BoneValidationReport {
@@ -13,6 +13,9 @@ export interface BoneValidationReport {
   warnings: string[];
   skullStageOneResearchedRecords: number;
   skullStageOnePendingFields: number;
+  stageTwoResearchedRecords: number;
+  stageTwoFieldsAudited: number;
+  stageTwoPendingFields: number;
 }
 
 const EXPECTED = { total: 206, axial: 80, appendicular: 126, pairedRecords: 172, pairGroups: 86, unpaired: 34 };
@@ -65,6 +68,12 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
   if (pairGroups.size !== EXPECTED.pairGroups) errors.push("Bilateral pair groups: " + pairGroups.size + "; expected " + EXPECTED.pairGroups + ".");
   if (unpairedRecords !== EXPECTED.unpaired) errors.push("Unpaired records: " + unpairedRecords + "; expected " + EXPECTED.unpaired + ".");
   if (SKULL_STAGE_1_REPORT.researchedRecords !== 22) errors.push("Stage 1 must cover 22 cranial and facial records; found " + SKULL_STAGE_1_REPORT.researchedRecords + ".");
+  const stage2 = records.filter((bone) => bone.id.startsWith("ax-ossicle-") || bone.id === "ax-hyoid" || /^ax-vertebra-[ctl][0-9]+$/.test(bone.id) || bone.id === "ax-sacrum" || bone.id === "ax-coccyx");
+  if (STAGE_2_REPORT.researchedRecords !== 33 || stage2.length !== 33) errors.push("Stage 2 must cover exactly 33 records; found " + stage2.length + ".");
+  if (stage2.filter((bone) => bone.id.startsWith("ax-ossicle-")).length !== 6) errors.push("Stage 2 must contain six auditory ossicles.");
+  if (stage2.filter((bone) => /^ax-vertebra-[ctl][0-9]+$/.test(bone.id)).length !== 24) errors.push("Stage 2 must contain 24 presacral vertebrae.");
+  if (stage2.filter((bone) => bone.id === "ax-sacrum" || bone.id === "ax-coccyx").length !== 2) errors.push("Sacrum and coccyx must be two adult counted bones.");
+  if (stage2.filter((bone) => bone.id === "ax-hyoid").length !== 1) errors.push("Stage 2 must contain one hyoid.");
 
   const pendingDetailCount = records.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
@@ -83,6 +92,9 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
     unpairedRecords,
     skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
     skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
+    stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
+    stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
+    stageTwoPendingFields: STAGE_2_REPORT.pendingFields,
     errors,
     warnings,
   };

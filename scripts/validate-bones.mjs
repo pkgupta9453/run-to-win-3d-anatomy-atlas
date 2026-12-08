@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT } from "../app/bones/bone-database.ts";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
 const axial = bones.filter((bone) => bone.division === "axial");
@@ -24,6 +24,15 @@ assert.equal(paired.length, 172, "Paired bones must contribute 172 individual re
 assert.equal(groups.size, 86, "There must be 86 bilateral pair groups");
 assert.equal(unpaired.length, 34, "There must be 34 unpaired records");
 assert.equal(SKULL_STAGE_1_REPORT.researchedRecords, 22, "Stage 1 must research all 22 cranial and facial bone records");
+const stage2 = bones.filter((bone) => bone.id.startsWith("ax-ossicle-") || bone.id === "ax-hyoid" || /^ax-vertebra-[ctl][0-9]+$/.test(bone.id) || bone.id === "ax-sacrum" || bone.id === "ax-coccyx");
+assert.equal(STAGE_2_REPORT.researchedRecords, 33, "Stage 2 must research exactly 33 individual records");
+assert.equal(stage2.length, 33, "Stage 2 inventory must contain exactly 33 records");
+assert.equal(stage2.filter((bone) => bone.id.startsWith("ax-ossicle-")).length, 6, "Six auditory ossicle records required");
+assert.equal(stage2.filter((bone) => /^ax-vertebra-[ctl][0-9]+$/.test(bone.id)).length, 24, "Twenty-four presacral vertebrae required");
+assert.equal(stage2.filter((bone) => bone.id === "ax-sacrum" || bone.id === "ax-coccyx").length, 2, "Sacrum and coccyx count as two adult bones");
+assert.equal(stage2.filter((bone) => bone.id === "ax-hyoid").length, 1, "One hyoid record required");
+assert.equal(stage2.filter((bone) => bone.id.startsWith("ax-ossicle-") && bone.side === "left").length, 3, "Three left ossicles required");
+assert.equal(stage2.filter((bone) => bone.id.startsWith("ax-ossicle-") && bone.side === "right").length, 3, "Three right ossicles required");
 
 const cranialStageRecords = bones.filter((bone) => /^ax-cran-/.test(bone.id));
 const facialStageRecords = bones.filter((bone) => /^ax-face-/.test(bone.id));
@@ -82,6 +91,9 @@ const report = {
   unpairedRecords: unpaired.length,
   skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
   skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
+  stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
+  stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
+  stageTwoPendingFields: STAGE_2_REPORT.pendingFields,
   detailedAnatomyPending: bones.filter((bone) =>
     bone.details.positionAndOrientation.status === "not-yet-researched" ||
     bone.details.attachments.muscleAttachments.status === "not-yet-researched" ||

@@ -1,6 +1,7 @@
 import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, ResearchField } from "./types";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 import { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-research-stage-1.ts";
+import { applyStageTwoResearch, STAGE_2_SOURCES } from "./stage-2-research.ts";
 
 const SOURCES = {
   seer: "seer-skeleton-divisions",
@@ -170,6 +171,9 @@ for (let digit = 1; digit <= 5; digit++) {
   for (const [segment, label, hindi] of phalanges) pair("ap-foot-digit-" + digit + "-" + segment, label + " of toe " + digit, hindi + " (पैर की अंगुली " + digit + ")", "appendicular", "Foot phalanges", "Foot", "long", "Phalanx proximalis/media/distalis digiti pedis");
 }
 
+// Stage 2 research applies only to the existing 33 ossicle, hyoid and vertebral records.
+export const STAGE_2_REPORT = applyStageTwoResearch(records);
+
 // Stage 1 research is applied only to the eight cranial and fourteen facial bone records.
 export const SKULL_STAGE_1_REPORT = applySkullStageOneResearch(records);
 
@@ -209,6 +213,7 @@ export const BONE_DATABASE: BoneDatabase = {
       scope: "International anatomical nomenclature reference; detailed term-level curation remains pending.",
     },
     ...SKULL_STAGE_1_SOURCES,
+    ...STAGE_2_SOURCES,
   ],
 };
 
