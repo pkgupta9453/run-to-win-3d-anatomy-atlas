@@ -1,5 +1,6 @@
 // Stage 5.3 inventory and evidence-readiness audit.
 // This report measures the existing skull landmark records; it does not imply exhaustive landmark enumeration.
+// @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 import { BONE_DATABASE } from "./bone-database.ts";
 
 const EXPECTED_SKULL_BONE_IDS = [
@@ -63,7 +64,7 @@ export const STAGE_5_3_LANDMARK_RESEARCH_REPORT = {
   sourceReferenceCoveragePercent: totalLandmarks === 0 ? 0 : Math.round(sourceValidLandmarks / totalLandmarks * 100),
   bonesWithNoLandmarkEntries: boneRows.filter(row => row.landmarkEntries === 0).length,
   bonesWithPendingLandmarkField: boneRows.filter(row => row.landmarkFieldStatus === "not-yet-researched").length,
-  mappedBoneRecords: boneRows.filter(row => row.mappingStatus === "mapped-and-verified").length,
+  mappedBoneRecords: boneRows.filter(row => String(row.mappingStatus) === "mapped-and-verified").length,
   boneRows,
   limitations: [
     "This is an inventory of currently stored landmark entries, not proof that all named landmarks on each bone have been enumerated.",
