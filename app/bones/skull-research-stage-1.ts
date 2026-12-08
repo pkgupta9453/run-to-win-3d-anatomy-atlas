@@ -1,0 +1,379 @@
+import type { BoneDetails, BoneRecord, BoneSource, ResearchField } from "./types";
+
+const src = {
+  openstax: "openstax-skull-7-2",
+  skull: "statpearls-skull",
+  frontal: "statpearls-frontal-bone",
+  mandible: "statpearls-mandible",
+  maxilla: "statpearls-maxilla",
+  nose: "statpearls-nose-bones",
+};
+
+const v = <T,>(value: T, sourceIds: string[], note?: string): ResearchField<T> => ({ status: "verified", value, sourceIds, ...(note ? { note } : {}) });
+const pending = <T,>(note: string): ResearchField<T> => ({ status: "not-yet-researched", note });
+const variable = <T,>(value: T, sourceIds: string[], note: string): ResearchField<T> => ({ status: "variable", value, sourceIds, note });
+const na = <T,>(note: string): ResearchField<T> => ({ status: "not-applicable", note });
+
+type Profile = Omit<BoneDetails, never>;
+const profile = (x: Partial<BoneDetails>): Profile => ({
+  positionAndOrientation: x.positionAndOrientation ?? pending("Bone-specific orientation requires additional source review."),
+  surfacesAndBorders: x.surfacesAndBorders ?? pending("Bone-specific surface description requires additional source review."),
+  processesFossaeForaminaAndCondyles: x.processesFossaeForaminaAndCondyles ?? pending("Detailed feature inventory requires additional source review."),
+  importantLandmarks: x.importantLandmarks ?? pending("Landmark inventory requires additional source review."),
+  attachments: {
+    muscleAttachments: x.attachments?.muscleAttachments ?? pending("Direct muscular attachments require bone-specific verification."),
+    ligamentAttachments: x.attachments?.ligamentAttachments ?? pending("Direct ligament attachments require bone-specific verification."),
+    articulations: x.attachments?.articulations ?? pending("Articulating surfaces require bone-specific verification."),
+    jointNames: x.attachments?.jointNames ?? pending("Joint relationships require bone-specific verification."),
+  },
+  bloodSupply: x.bloodSupply ?? pending("Direct intraosseous supply is not established in the sources reviewed for this record."),
+  nerveRelationships: x.nerveRelationships ?? pending("Bone-specific nerve relationships require additional source review."),
+  biomechanicalFunctions: x.biomechanicalFunctions ?? pending("Bone-specific biomechanical detail requires additional source review."),
+  clinical: {
+    clinicalAnatomy: x.clinical?.clinicalAnatomy ?? pending("Bone-specific clinical anatomy requires additional source review."),
+    commonFracturesAndInjuries: x.clinical?.commonFracturesAndInjuries ?? pending("Bone-specific injury patterns require additional source review."),
+    surgicalAnatomy: x.clinical?.surgicalAnatomy ?? pending("Bone-specific surgical anatomy requires additional source review."),
+    physiotherapyRelevance: x.clinical?.physiotherapyRelevance ?? pending("Bone-specific rehabilitation relevance requires additional source review."),
+  },
+});
+
+const profiles: Record<string, Profile> = {
+  "ax-cran-frontal": profile({
+    positionAndOrientation: v("Unpaired bone forming the forehead and the anterior part of the cranial vault; its orbital plates project posteriorly to form most of the roofs of the orbits and part of the anterior cranial floor.", [src.openstax, src.frontal]),
+    surfacesAndBorders: v(["External squamous surface with frontal eminences, superciliary arches and glabella","Internal cerebral surface with impressions and grooves","Orbital parts and nasal part"], [src.openstax, src.frontal]),
+    processesFossaeForaminaAndCondyles: v(["Supraorbital notch or foramen","Frontal sinus","Zygomatic process","Nasal part and nasal spine","Orbital plates"], [src.openstax, src.frontal]),
+    importantLandmarks: v([
+      {name:"Glabella",description:"Midline smooth prominence between the superciliary arches.",sourceIds:[src.openstax,src.frontal]},
+      {name:"Supraorbital margin and notch/foramen",description:"Superior orbital rim; transmits the supraorbital neurovascular bundle.",sourceIds:[src.openstax,src.frontal]},
+      {name:"Frontal sinus",description:"Variable air space within the frontal bone.",sourceIds:[src.openstax,src.frontal]},
+    ], [src.openstax,src.frontal]),
+    attachments: {
+      muscleAttachments: v(["Corrugator supercilii has an origin near the medial superciliary region; exact attachment descriptions vary by anatomical source.","Orbicularis oculi has attachment relationships at the medial orbital margin; detailed fiber-level attachment mapping is deferred."], [src.frontal], "Only the broad attachment relationships are recorded here; detailed fascial and periosteal descriptions need further verification."),
+      ligamentAttachments: pending("Specific periosteal and medial orbital ligament attachment details require a dedicated orbital anatomy source."),
+      articulations: v(["Parietal bones","Sphenoid","Ethmoid","Nasal bones","Maxillae","Lacrimal bones","Zygomatic bones"], [src.openstax,src.frontal]),
+      jointNames: v(["Coronal suture","Frontonasal sutures","Frontozygomatic sutures","Frontomaxillary sutures","Frontolacrimal sutures","Sphenofrontal and frontoethmoidal sutures"], [src.openstax,src.frontal]),
+    },
+    nerveRelationships: v(["Supraorbital nerve and vessels pass through the supraorbital notch/foramen; this is a relationship to an opening, not a nerve supply to the bone."], [src.openstax,src.frontal]),
+    biomechanicalFunctions: v(["Contributes to protection of the frontal lobes.","Forms the forehead and superior orbital margins/roofs."], [src.openstax,src.frontal]),
+    clinical: {
+      clinicalAnatomy: v(["Frontal sinus anatomy and its relation to the orbit and anterior cranial fossa are important in trauma and sinus surgery.","Frontal bone fractures may coexist with orbital, sinus or intracranial injury."], [src.frontal]),
+      commonFracturesAndInjuries: v(["Frontal bone fractures occur in craniofacial trauma; evaluate for frontal sinus, orbital and intracranial extension."], [src.frontal]),
+      surgicalAnatomy: v(["Frontal sinus and orbital roof boundaries must be considered during frontal sinus and craniofacial procedures."], [src.frontal]),
+      physiotherapyRelevance: v(["After craniofacial trauma or surgery, rehabilitation decisions depend on neurosurgical/ENT clearance and associated orbital or intracranial injury; direct bone-specific exercise prescription is not established."], [src.frontal]),
+    },
+  }),
+  "ax-cran-parietal": profile({
+    positionAndOrientation: v("Paired bones forming much of the superior and superolateral cranial vault; the two parietals meet at the sagittal suture.", [src.openstax,src.skull]),
+    surfacesAndBorders: v(["External convex surface with temporal lines and parietal eminence","Internal concave surface with meningeal vascular grooves and cerebral impressions","Four borders: sagittal, frontal, occipital and squamous"], [src.openstax,src.skull]),
+    processesFossaeForaminaAndCondyles: v(["Superior and inferior temporal lines","Parietal foramen may be present near the sagittal border; its presence and patency vary"], [src.openstax,src.skull]),
+    importantLandmarks: v([{name:"Parietal eminence",description:"Prominent area on the external surface.",sourceIds:[src.openstax]},{name:"Temporal lines",description:"Curved lines related to temporal fascia and temporalis origin.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: v(["Temporalis arises from the floor of the temporal fossa, including the parietal bone inferior to the inferior temporal line.","Temporal fascia attaches along the superior temporal line."],[src.openstax], "Attachment descriptions refer to the temporal fossa/line region; exact extent varies with the adjacent frontal and temporal bones."),
+      ligamentAttachments: pending("No major named ligament attachment specific to the parietal bone established in the sources reviewed."),
+      articulations: v(["Opposite parietal","Frontal","Occipital","Temporal","Sphenoid"],[src.openstax,src.skull]),
+      jointNames: v(["Sagittal suture","Coronal suture","Lambdoid suture","Squamous suture","Sphenoparietal suture"],[src.openstax,src.skull]),
+    },
+    biomechanicalFunctions: v(["Forms the cranial vault and contributes to protection of the cerebral hemispheres."],[src.openstax,src.skull]),
+    clinical: {
+      clinicalAnatomy: v(["Pterion is a clinically important junction involving frontal, parietal, temporal and sphenoid bones; the middle meningeal artery lies deep to this region."],[src.skull,src.openstax]),
+      commonFracturesAndInjuries: v(["Calvarial fracture patterns may involve the parietal bone; assess for associated intracranial injury rather than treating the bone in isolation."],[src.skull]),
+      surgicalAnatomy: v(["Parietal bone is a common region for cranial access and bone-flap procedures; local vascular grooves and thickness must be considered."],[src.skull]),
+      physiotherapyRelevance: v(["Rehabilitation is guided by the associated traumatic brain injury, neurosurgical precautions and neurologic deficits; there is no isolated parietal-bone exercise protocol."],[src.skull]),
+    },
+  }),
+  "ax-cran-temporal": profile({
+    positionAndOrientation: v("Paired bones forming the inferolateral skull and part of the cranial base; each surrounds the middle and inner ear and contributes to the temporomandibular joint and zygomatic arch.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Squamous part with temporal surface","Petrous part enclosing the middle and inner ear structures","Mastoid part","Tympanic part surrounding the external acoustic meatus"],[src.openstax,src.skull]),
+    processesFossaeForaminaAndCondyles: v(["Zygomatic process","Mastoid process","Styloid process","Mandibular fossa and articular tubercle","External and internal acoustic meatuses","Carotid canal","Jugular foramen contribution","Stylomastoid foramen"],[src.openstax,src.skull]),
+    importantLandmarks: v([{name:"Mastoid process",description:"Palpable projection posterior to the auricle; attachment region for several neck muscles.",sourceIds:[src.openstax]},{name:"Zygomatic process",description:"Forms the posterior part of the zygomatic arch.",sourceIds:[src.openstax]},{name:"Mandibular fossa",description:"Articulates with the mandibular condyle at the temporomandibular joint.",sourceIds:[src.openstax]}],[src.openstax,src.skull]),
+    attachments: {
+      muscleAttachments: v(["Sternocleidomastoid, splenius capitis and longissimus capitis attach to the mastoid process region.","Posterior belly of digastric attaches at the mastoid notch.","Stylohyoid and styloglossus attach to the styloid process.","Temporalis fascia attaches along the superior temporal line of the adjacent temporal region."],[src.openstax], "The exact attachment footprint and named muscle list should be refined against a dedicated temporal-bone attachment atlas."),
+      ligamentAttachments: v(["Temporomandibular ligament attaches from the articular tubercle/root of the zygomatic process region to the neck of the mandible.","Stylomandibular ligament attaches to the styloid process."],[src.openstax,src.skull]),
+      articulations: v(["Parietal","Occipital","Sphenoid","Zygomatic","Mandible"],[src.openstax,src.skull]),
+      jointNames: v(["Squamous, parietomastoid and occipitomastoid sutures","Temporomandibular joint"],[src.openstax,src.skull]),
+    },
+    nerveRelationships: v(["Facial nerve exits through the stylomastoid foramen; the vestibulocochlear nerve enters the internal acoustic meatus with the facial nerve.","Carotid canal transmits the internal carotid artery and sympathetic plexus; these are passage relationships, not innervation of the bone."],[src.openstax,src.skull]),
+    biomechanicalFunctions: v(["Contributes to the cranial base and lateral wall.","Provides the mandibular articular surface for jaw movement.","Encloses structures of hearing and balance."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Temporal bone trauma may affect the middle/inner ear, facial nerve, carotid canal or adjacent intracranial structures.","The mastoid process is an important surgical and palpation landmark."],[src.openstax,src.skull]),
+      commonFracturesAndInjuries: v(["Temporal bone fractures may be associated with hearing loss, vestibular symptoms, facial nerve injury and cerebrospinal fluid leak; fracture pattern and otic-capsule involvement matter."],[src.skull]),
+      surgicalAnatomy: v(["Mastoidectomy and skull-base approaches require precise localization of the facial nerve, sigmoid sinus, tegmen and otic capsule."],[src.skull]),
+      physiotherapyRelevance: v(["Vestibular and balance rehabilitation may be indicated only after appropriate assessment and medical clearance when temporal-bone trauma has affected vestibular function."],[src.skull]),
+    },
+  }),
+  "ax-cran-occipital": profile({
+    positionAndOrientation: v("Unpaired bone forming the posterior and inferior cranial vault and much of the posterior cranial base; the foramen magnum surrounds the cervicomedullary junction.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["External squamous surface with nuchal lines and external occipital protuberance","Internal surface with cerebral/cerebellar fossae and venous sinus grooves","Basilar part and paired lateral parts around the foramen magnum"],[src.openstax,src.skull]),
+    processesFossaeForaminaAndCondyles: v(["Foramen magnum","Occipital condyles","Hypoglossal canals","External occipital protuberance","Superior and inferior nuchal lines","Clivus"],[src.openstax,src.skull]),
+    importantLandmarks: v([{name:"External occipital protuberance",description:"Midline posterior palpable prominence and attachment landmark.",sourceIds:[src.openstax]},{name:"Occipital condyles",description:"Articulate with the superior articular facets of the atlas.",sourceIds:[src.openstax]},{name:"Foramen magnum",description:"Passage for the medulla/spinal cord and associated neurovascular structures.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: v(["Trapezius, sternocleidomastoid, splenius capitis and semispinalis capitis attach along the nuchal region.","Rectus capitis posterior major/minor and obliquus capitis superior attach near the nuchal lines and occipital region."],[src.openstax], "Individual attachment sites overlap and vary by muscle; this is a regional summary, not a complete enthesis atlas."),
+      ligamentAttachments: v(["Nuchal ligament attaches to the external occipital protuberance and medial superior nuchal region.","Alar and apical ligaments attach to the occipital region near the foramen magnum."],[src.openstax,src.skull]),
+      articulations: v(["Right and left atlas (C1) at the occipital condyles","Sphenoid at the clivus","Parietal and temporal bones at the cranial sutures"],[src.openstax,src.skull]),
+      jointNames: v(["Atlanto-occipital joints","Lambdoid and occipitomastoid sutures","Spheno-occipital synchondrosis in development, typically fused in adults"],[src.openstax,src.skull]),
+    },
+    nerveRelationships: v(["Hypoglossal nerve (CN XII) passes through the hypoglossal canal.","Foramen magnum transmits the medulla/spinal cord and spinal roots of accessory nerve; vertebral arteries and associated structures also pass through."],[src.openstax,src.skull]),
+    biomechanicalFunctions: v(["Transfers head load to the atlas through the occipital condyles.","Forms the posterior cranial base and protects posterior cranial contents."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Occipital condyle morphology and the foramen magnum are important in craniovertebral junction assessment.","Basilar skull injury can threaten neural and vascular structures."],[src.openstax,src.skull]),
+      commonFracturesAndInjuries: v(["Occipital fractures and occipital condyle fractures may accompany high-energy craniovertebral trauma; evaluate for associated ligamentous and neural injury."],[src.skull]),
+      surgicalAnatomy: v(["Foramen magnum and occipital condyles are key landmarks in posterior fossa and craniovertebral junction approaches."],[src.skull]),
+      physiotherapyRelevance: v(["Cervical rehabilitation after occipital or craniovertebral injury requires specialist clearance and assessment for instability, neurologic signs and vascular risk."],[src.skull]),
+    },
+  }),
+  "ax-cran-sphenoid": profile({
+    positionAndOrientation: v("Unpaired central skull-base bone, wedged between frontal, temporal and occipital bones; its body lies on the midline and its wings extend laterally.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Body containing the sphenoid sinus","Paired greater and lesser wings","Paired pterygoid processes with medial and lateral plates"],[src.openstax,src.skull]),
+    processesFossaeForaminaAndCondyles: v(["Sella turcica and hypophyseal fossa","Optic canals","Superior orbital fissures","Foramina rotundum, ovale and spinosum","Pterygoid plates and pterygoid hamuli","Sphenoid sinus"],[src.openstax,src.skull]),
+    importantLandmarks: v([{name:"Sella turcica",description:"Saddle-shaped depression housing the hypophyseal fossa.",sourceIds:[src.openstax]},{name:"Pterygoid plates",description:"Vertical plates projecting inferiorly; the lateral plate provides attachment for pterygoid muscles.",sourceIds:[src.openstax]},{name:"Optic canal and superior orbital fissure",description:"Major neurovascular passageways at the orbit and middle cranial fossa.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: v(["Medial and lateral pterygoid muscles attach to the pterygoid process/plates and adjacent fossae.","Tensor veli palatini tendon hooks around the pterygoid hamulus."],[src.openstax], "The pterygoid region is complex; exact muscle origin subdivisions should be checked against a detailed skull-base atlas."),
+      ligamentAttachments: pending("Specific sphenoid ligament attachment inventory requires a dedicated skull-base ligament source."),
+      articulations: v(["Frontal","Ethmoid","Occipital","Right and left temporal","Right and left parietal","Right and left zygomatic","Right and left palatine","Right and left vomer"],[src.openstax,src.skull]),
+      jointNames: v(["Sphenofrontal, sphenoparietal, sphenosquamous and sphenopetrosal sutures","Spheno-occipital synchondrosis (developmental; normally fused in adults)","Sphenoethmoidal and sphenopalatine sutures"],[src.openstax,src.skull]),
+    },
+    nerveRelationships: v(["Optic nerve (CN II) passes through optic canal.","CN III, IV, V1, VI and ophthalmic veins pass through the superior orbital fissure.","Maxillary nerve (V2) passes through foramen rotundum; mandibular nerve (V3) through foramen ovale; middle meningeal artery enters via foramen spinosum."],[src.openstax,src.skull]),
+    biomechanicalFunctions: v(["Acts as a central keystone of the cranial base and contributes to the orbit, nasal cavity and middle cranial fossa.","Pterygoid processes provide attachment sites for muscles involved in mastication and soft-palate function."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["The sphenoid sinus, sella turcica and optic apparatus are closely related; these relationships are important in transsphenoidal approaches."],[src.skull]),
+      commonFracturesAndInjuries: v(["Sphenoid/skull-base fractures may involve the optic canal, cavernous sinus region or cranial nerve passageways; evaluate associated neurovascular injury."],[src.skull]),
+      surgicalAnatomy: v(["Transsphenoidal pituitary surgery uses the sphenoid sinus as a corridor; carotid arteries and optic structures require careful localization."],[src.skull]),
+      physiotherapyRelevance: v(["No isolated sphenoid-bone rehabilitation protocol; management is determined by associated cranial nerve, visual, vestibular or intracranial complications."],[src.skull]),
+    },
+  }),
+  "ax-cran-ethmoid": profile({
+    positionAndOrientation: v("Unpaired midline bone at the anterior cranial base, between the orbits; contributes to the roof and lateral walls of the nasal cavity, nasal septum, medial orbital walls and anterior cranial floor.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Cribriform plate forms part of anterior cranial floor","Perpendicular plate descends in the midline to form the superior nasal septum","Paired ethmoidal labyrinths contain ethmoidal air cells and contribute to medial orbital walls"],[src.openstax,src.skull]),
+    processesFossaeForaminaAndCondyles: v(["Crista galli","Cribriform plate and olfactory foramina","Perpendicular plate","Superior and middle nasal conchae","Ethmoidal air cells","Uncinate process"],[src.openstax,src.skull]),
+    importantLandmarks: v([{name:"Crista galli",description:"Midline projection for attachment of the falx cerebri.",sourceIds:[src.openstax]},{name:"Cribriform plate",description:"Perforated plate transmitting olfactory nerve filaments.",sourceIds:[src.openstax]},{name:"Perpendicular plate",description:"Superior bony component of the nasal septum.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: na("No major skeletal-muscle attachment is conventionally described for the ethmoid bone."),
+      ligamentAttachments: v(["Falx cerebri attaches anteriorly to the crista galli."],[src.openstax]),
+      articulations: v(["Frontal","Sphenoid","Vomer","Nasal bones","Maxillae","Lacrimal bones","Palatine bones","Inferior nasal conchae"],[src.openstax,src.skull]),
+      jointNames: v(["Front ethmoidal, sphenoethmoidal, ethmoidomaxillary, ethmoidolacrimal, ethmoidopalatine and ethmovomerine sutures"],[src.openstax,src.skull]),
+    },
+    nerveRelationships: v(["Olfactory nerve filaments (CN I) pass through the cribriform foramina; these are neural passageways, not sensory innervation of the bone."],[src.openstax,src.skull]),
+    biomechanicalFunctions: v(["Supports the olfactory region and contributes to nasal airflow passages, septum, orbit and anterior cranial base."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Cribriform plate injury may cause anosmia and cerebrospinal fluid rhinorrhea.","Ethmoid air cells and the orbit are separated by a thin lamina papyracea."],[src.skull]),
+      commonFracturesAndInjuries: v(["Ethmoid and cribriform plate fractures can occur in anterior skull-base trauma; assess for CSF leak, anosmia and orbital injury."],[src.skull]),
+      surgicalAnatomy: v(["Endoscopic ethmoid surgery requires awareness of the lamina papyracea, skull-base/cribriform plate and anterior ethmoidal artery course."],[src.skull]),
+      physiotherapyRelevance: v(["No direct bone-specific exercise intervention; after skull-base or orbital trauma, rehabilitation is governed by CSF-leak precautions, visual/olfactory deficits and specialist clearance."],[src.skull]),
+    },
+  }),
+  "ax-face-mandible": profile({
+    positionAndOrientation: v("Single U-shaped adult lower-jaw bone with a horizontal body and two vertical rami; the mandibular condyles articulate with the temporal bones at the temporomandibular joints.",[src.openstax,src.mandible]),
+    surfacesAndBorders: v(["External body with mental protuberance and mental foramina","Internal body with genial spines and mylohyoid lines","Each ramus has medial and lateral surfaces and anterior/posterior borders"],[src.openstax,src.mandible]),
+    processesFossaeForaminaAndCondyles: v(["Alveolar part and dental alveoli","Mandibular foramen and mandibular canal","Mental foramen","Coronoid process","Condylar process and head","Mandibular notch","Mylohyoid groove","Digastric fossae","Sublingual and submandibular fossae"],[src.openstax,src.mandible]),
+    importantLandmarks: v([{name:"Mental protuberance",description:"Anterior midline chin prominence.",sourceIds:[src.openstax,src.mandible]},{name:"Mandibular angle",description:"Junction of body and ramus.",sourceIds:[src.openstax,src.mandible]},{name:"Mandibular foramen",description:"Entry to mandibular canal for inferior alveolar neurovascular bundle.",sourceIds:[src.mandible]},{name:"Condylar head",description:"Articulates with the mandibular fossa/articular eminence of temporal bone.",sourceIds:[src.openstax,src.mandible]}],[src.openstax,src.mandible]),
+    attachments: {
+      muscleAttachments: v(["Masseter inserts on lateral ramus and angle.","Temporalis inserts on coronoid process and anterior ramus.","Medial pterygoid inserts on medial ramus/angle.","Lateral pterygoid inserts on the pterygoid fovea of the condylar neck and has an attachment to the TMJ disc/capsule.","Mylohyoid originates from the mylohyoid line; geniohyoid and genioglossus attach at genial spines; digastric anterior belly attaches at digastric fossa.","Buccinator attaches to the alveolar processes in the molar region."],[src.mandible], "This is a principal attachment list, not an exhaustive catalogue of every small facial or suprahyoid attachment."),
+      ligamentAttachments: v(["Sphenomandibular ligament attaches to the lingula/region of the mandibular foramen.","Stylomandibular ligament attaches near the angle of the mandible.","TMJ capsule and lateral temporomandibular ligament attach to the condylar neck."],[src.mandible]),
+      articulations: v(["Right and left mandibular condyles articulate with the mandibular fossae and articular eminences of the temporal bones."],[src.openstax,src.mandible]),
+      jointNames: v(["Right and left temporomandibular joints (synovial modified hinge/gliding joints)."],[src.openstax,src.mandible]),
+    },
+    bloodSupply: v(["Inferior alveolar artery (branch of maxillary artery) enters the mandibular foramen and runs in the mandibular canal; mental and incisive branches supply anterior regions. Additional periosteal supply is contributed by surrounding facial and lingual arterial branches."],[src.mandible], "Arterial patterns and collateral contributions vary; do not interpret this as a complete intraosseous vascular map."),
+    nerveRelationships: v(["Inferior alveolar nerve (V3) enters the mandibular foramen and traverses the mandibular canal; mental nerve exits the mental foramen.","Lingual nerve lies medial to the mandibular ramus and is at risk in some posterior mandibular procedures."],[src.mandible]),
+    biomechanicalFunctions: v(["Provides the lower dental arch and transmits masticatory forces.","Serves as the mobile lever for elevation, depression, protrusion, retrusion and lateral excursion at the TMJs."],[src.openstax,src.mandible]),
+    clinical: {
+      clinicalAnatomy: v(["Mandibular canal and mental foramen are important landmarks for regional anesthesia, implant planning and fracture assessment.","TMJ dysfunction can affect jaw movement, chewing and associated cervical/orofacial function."],[src.mandible]),
+      commonFracturesAndInjuries: v(["Common fracture regions include condylar process, angle, body, symphysis/parasymphysis and ramus; pattern depends on force direction and dentition."],[src.mandible]),
+      surgicalAnatomy: v(["Inferior alveolar and lingual nerves, mandibular canal, tooth roots and facial vessels are important in mandibular osteotomy, fixation and dental surgery."],[src.mandible]),
+      physiotherapyRelevance: v(["After medical clearance, rehabilitation may address graded jaw range of motion, mastication-related function, scar mobility and associated cervical impairment; loading must follow fracture fixation and surgeon protocols."],[src.mandible]),
+    },
+  }),
+  "ax-face-maxilla": profile({
+    positionAndOrientation: v("Paired pyramidal midface bones; each has a body and frontal, zygomatic, alveolar and palatine processes. The paired maxillae meet at the midline and fuse during development.",[src.openstax,src.maxilla]),
+    surfacesAndBorders: v(["Anterior/facial surface with infraorbital foramen and canine fossa","Orbital surface forming much of the floor of the orbit","Infratemporal/posterior surface with maxillary tuberosity","Medial/nasal surface forming part of lateral nasal wall","Alveolar and palatine processes"],[src.openstax,src.maxilla]),
+    processesFossaeForaminaAndCondyles: v(["Infraorbital groove, canal and foramen","Maxillary sinus","Alveolar process and dental alveoli","Palatine process","Frontal process","Zygomatic process","Canine fossa","Incisive canal/foramen","Posterior superior alveolar foramina"],[src.openstax,src.maxilla]),
+    importantLandmarks: v([{name:"Infraorbital foramen",description:"Exit of infraorbital nerve and vessels.",sourceIds:[src.maxilla]},{name:"Maxillary tuberosity",description:"Posterior prominence behind the last molar; medial pterygoid attachment region.",sourceIds:[src.maxilla]},{name:"Palatine process",description:"Forms the anterior portion of the hard palate.",sourceIds:[src.maxilla]}],[src.openstax,src.maxilla]),
+    attachments: {
+      muscleAttachments: v(["Nasalis, levator labii superioris alaeque nasi, levator labii superioris and levator anguli oris have origins on maxillary regions described in the source."],[src.maxilla], "Specific origin footprints are summarized; facial muscle attachment anatomy has individual variation."),
+      ligamentAttachments: pending("Detailed ligament attachment mapping for the maxilla requires a dedicated craniofacial ligament reference."),
+      articulations: v(["Frontal","Ethmoid","Nasal","Lacrimal","Zygomatic","Palatine","Inferior nasal concha","Vomer"],[src.openstax,src.maxilla]),
+      jointNames: v(["Sutures with adjacent facial and cranial bones; median intermaxillary suture between the maxillae (fusion in adult midline)."],[src.openstax,src.maxilla]),
+    },
+    bloodSupply: v(["Branches of the maxillary artery supply the maxilla and adjacent tissues, including posterior superior alveolar, infraorbital, descending palatine and sphenopalatine branches."],[src.maxilla], "These branches supply associated bone, teeth, sinus and mucosa in regional territories; individual intraosseous dominance varies."),
+    nerveRelationships: v(["Maxillary nerve (V2) branches: infraorbital, anterior/middle/posterior superior alveolar, greater palatine and nasopalatine pathways are related to the maxilla and its canals/foramina."],[src.maxilla]),
+    biomechanicalFunctions: v(["Forms the upper jaw and supports upper teeth.","Contributes to hard palate, nasal cavity, orbit and midface buttress system; transmits masticatory forces to the cranial skeleton."],[src.openstax,src.maxilla]),
+    clinical: {
+      clinicalAnatomy: v(["Maxillary sinus floor is close to posterior tooth roots; sinus anatomy and infraorbital neurovascular bundle are important in dental and sinus procedures.","Midface trauma may disrupt mastication, speech and respiration."],[src.maxilla]),
+      commonFracturesAndInjuries: v(["Le Fort I, II and III fracture patterns involve the maxilla and adjacent midface structures."],[src.maxilla]),
+      surgicalAnatomy: v(["Orthognathic and sinus procedures must protect the infraorbital neurovascular bundle and account for maxillary artery branches and sinus anatomy."],[src.maxilla]),
+      physiotherapyRelevance: v(["After maxillary fracture or orthognathic surgery, rehabilitation is coordinated with the surgeon and may address graded jaw function, facial edema, scar mobility and return to oral function; avoid loading until cleared."],[src.maxilla]),
+    },
+  }),
+  "ax-face-zygomatic": profile({
+    positionAndOrientation: v("Paired cheek bones forming the prominence of the cheeks, lateral orbital walls and part of the orbital floor; each zygomatic bone joins the temporal process to form the zygomatic arch.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Lateral/malar surface","Temporal surface","Orbital surface","Frontal, maxillary and temporal processes"],[src.openstax]),
+    processesFossaeForaminaAndCondyles: v(["Frontal process","Temporal process","Maxillary process","Zygomaticofacial foramen","Zygomaticotemporal foramen"],[src.openstax]),
+    importantLandmarks: v([{name:"Zygomatic arch",description:"Formed by the temporal process of zygomatic bone and zygomatic process of temporal bone.",sourceIds:[src.openstax]},{name:"Malar prominence",description:"Palpable cheek prominence.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: v(["Masseter originates from the zygomatic arch.","Zygomaticus major and minor arise from the zygomatic bone."],[src.openstax], "The masseter origin spans the arch and is not exclusively attached to the zygomatic bone."),
+      ligamentAttachments: pending("Specific orbital and zygomatic ligament attachments require a dedicated facial soft-tissue anatomy source."),
+      articulations: v(["Frontal","Maxilla","Temporal","Sphenoid"],[src.openstax,src.skull]),
+      jointNames: v(["Frontozygomatic, zygomaticomaxillary, zygomaticotemporal and sphenozygomatic sutures"],[src.openstax]),
+    },
+    nerveRelationships: v(["Zygomaticofacial and zygomaticotemporal nerves (branches of V2 via the zygomatic nerve) pass through corresponding foramina; they supply overlying skin, not the bone."],[src.openstax]),
+    biomechanicalFunctions: v(["Contributes to lateral orbital protection, cheek contour and zygomatic arch; provides part of the origin for the masseter."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Zygomaticomaxillary complex injuries may alter orbital volume, facial width and cheek projection."],[src.skull]),
+      commonFracturesAndInjuries: v(["Zygomatic arch and zygomaticomaxillary complex fractures are clinically important midface injuries."],[src.skull]),
+      surgicalAnatomy: v(["Reduction and fixation require attention to orbital walls, infraorbital region and arch alignment."],[src.skull]),
+      physiotherapyRelevance: v(["After facial fracture fixation, rehabilitation is individualized around surgeon clearance, jaw function, edema and associated orbital injury."],[src.skull]),
+    },
+  }),
+  "ax-face-nasal": profile({
+    positionAndOrientation: v("Paired small, elongated bones forming the bony bridge (upper third) of the nose; they articulate with each other at the midline.",[src.openstax,src.nose]),
+    surfacesAndBorders: v(["External convex surface","Internal concave surface","Superior border with frontal bone","Lateral border with frontal process of maxilla","Inferior border with nasal cartilages"],[src.openstax,src.nose]),
+    processesFossaeForaminaAndCondyles: v(["Nasal crest/groove along the internal surface; small vascular foramina may occur variably."],[src.nose]),
+    importantLandmarks: v([{name:"Nasion",description:"Midline craniometric landmark at the frontonasal suture; not a separate bone feature." ,sourceIds:[src.nose]},{name:"Bony nasal bridge",description:"Framework formed by paired nasal bones and frontal processes of maxillae.",sourceIds:[src.nose]}],[src.openstax,src.nose]),
+    attachments: {
+      muscleAttachments: pending("Direct skeletal muscle attachments are limited and need a dedicated facial expression anatomy reference; do not infer from nearby nasal soft tissues."),
+      ligamentAttachments: pending("Nasal cartilage and fibrous attachment details require a dedicated external nose anatomy source."),
+      articulations: v(["Opposite nasal bone","Frontal","Ethmoid","Frontal process of maxilla"],[src.openstax,src.nose]),
+      jointNames: v(["Internasal, frontonasal, frontomaxillary and nasomaxillary sutures"],[src.nose]),
+    },
+    biomechanicalFunctions: v(["Provides the bony upper framework of the external nose; most external nasal contour also depends on cartilage and soft tissue."],[src.nose]),
+    clinical: {
+      clinicalAnatomy: v(["Nasal bones are exposed and commonly affected in direct facial trauma; external deformity and nasal airway symptoms require clinical assessment."],[src.nose]),
+      commonFracturesAndInjuries: v(["Nasal bone fracture is a common facial fracture; displacement and associated septal injury affect management."],[src.nose]),
+      surgicalAnatomy: v(["Closed reduction and rhinoplasty planning require assessment of the bony vault, septum and upper lateral cartilages."],[src.nose]),
+      physiotherapyRelevance: v(["No bone-specific exercise protocol; after nasal fracture, avoid contact/loading until medically cleared and address associated breathing or facial injury only within the treating team's plan."],[src.nose]),
+    },
+  }),
+  "ax-face-lacrimal": profile({
+    positionAndOrientation: v("Paired thin bones on the anterior part of the medial orbital wall; each lies between the ethmoid and maxilla and contributes to the lacrimal sac fossa.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Lateral orbital surface with posterior lacrimal crest and lacrimal groove","Medial surface contributes to the lateral wall of the nasal cavity"],[src.openstax]),
+    processesFossaeForaminaAndCondyles: v(["Posterior lacrimal crest","Lacrimal groove/fossa for lacrimal sac"],[src.openstax]),
+    importantLandmarks: v([{name:"Lacrimal sac fossa",description:"Fossa formed jointly by lacrimal bone and frontal process of maxilla.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: v(["Lacrimal part of orbicularis oculi (Horner/deep part) is associated with the posterior lacrimal crest."],[src.openstax], "The attachment complex includes adjacent medial canthal structures; confirm exact fibers against an orbital anatomy source."),
+      ligamentAttachments: v(["Medial palpebral ligament attachment is related to the anterior lacrimal crest of the maxilla; posterior lacrimal crest is related to the lacrimal part of orbicularis oculi."],[src.openstax], "The anterior crest is on the maxilla, not the lacrimal bone."),
+      articulations: v(["Frontal process of maxilla","Ethmoid","Frontal","Inferior nasal concha"],[src.openstax]),
+      jointNames: v(["Lacrimoethmoidal, lacrimomaxillary, frontolacrimal and lacrimoconchal sutures"],[src.openstax]),
+    },
+    nerveRelationships: v(["Nasolacrimal duct passes in the bony canal formed by the lacrimal groove and maxilla; this is a duct pathway, not a nerve relationship."],[src.openstax]),
+    biomechanicalFunctions: v(["Contributes to the medial orbital wall and bony lacrimal drainage pathway."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Lacrimal sac and nasolacrimal duct anatomy is relevant to tear drainage and dacryocystorhinostomy."],[src.openstax]),
+      commonFracturesAndInjuries: pending("Isolated lacrimal-bone fracture patterns are not sufficiently characterized in the sources reviewed."),
+      surgicalAnatomy: v(["Lacrimal fossa and nasolacrimal drainage pathway are key landmarks in lacrimal surgery."],[src.openstax]),
+      physiotherapyRelevance: na("No direct physiotherapy intervention is specific to the lacrimal bone."),
+    },
+  }),
+  "ax-face-palatine": profile({
+    positionAndOrientation: v("Paired L-shaped bones posterior to the maxillae; horizontal plates form the posterior quarter of the hard palate, while perpendicular plates contribute to the lateral nasal walls and medial orbital walls.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Horizontal plate with nasal and oral surfaces","Perpendicular plate with nasal and maxillary surfaces","Pyramidal process between the pterygoid plates"],[src.openstax]),
+    processesFossaeForaminaAndCondyles: v(["Horizontal plate","Perpendicular plate","Pyramidal process","Orbital process","Sphenoidal process","Greater and lesser palatine foramina/canals","Sphenopalatine notch"],[src.openstax]),
+    importantLandmarks: v([{name:"Horizontal plate",description:"Forms posterior quarter of hard palate.",sourceIds:[src.openstax]},{name:"Greater palatine foramen",description:"Exit for greater palatine neurovascular bundle.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: pending("Detailed soft-palate and pharyngeal muscle attachment mapping requires a dedicated palatine bone source; avoid assigning nearby muscle origins without verification."),
+      ligamentAttachments: pending("Specific palatine ligament attachment inventory requires additional source review."),
+      articulations: v(["Maxilla","Sphenoid","Ethmoid","Vomer","Inferior nasal concha","Opposite palatine bone"],[src.openstax,src.skull]),
+      jointNames: v(["Interpalatine and palatomaxillary sutures; sphenopalatine, ethmoidopalatine, vomeropalatine and conchopalatine sutures"],[src.openstax]),
+    },
+    nerveRelationships: v(["Greater and lesser palatine nerves and vessels pass through the palatine canals/foramina; nasopalatine nerve relates to the incisive canal anteriorly."],[src.openstax]),
+    biomechanicalFunctions: v(["Forms the posterior hard palate, separates oral and nasal cavities, and contributes to the lateral nasal wall and orbit."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Palatine foramina are important landmarks for palatal anesthesia and neurovascular protection."],[src.openstax]),
+      commonFracturesAndInjuries: pending("Bone-specific palatine fracture patterns require additional maxillofacial trauma sources."),
+      surgicalAnatomy: v(["Palatal procedures must protect greater palatine neurovascular bundle and account for the hard-palate bony framework."],[src.openstax]),
+      physiotherapyRelevance: v(["No isolated palatine-bone rehabilitation protocol; after palatal or maxillofacial surgery, oral function rehabilitation follows specialist instructions."],[src.openstax]),
+    },
+  }),
+  "ax-face-vomer": profile({
+    positionAndOrientation: v("Unpaired thin midline bone forming the posteroinferior portion of the bony nasal septum; it articulates superiorly with the sphenoid and ethmoid and inferiorly with the maxillary/palatine crests.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Two lateral surfaces forming part of the nasal septum","Superior alae embrace the rostrum of the sphenoid","Inferior border rests on the nasal crests of maxilla and palatine"],[src.openstax]),
+    processesFossaeForaminaAndCondyles: v(["Alae of vomer","Superior sphenoidal border","Inferior border","Posterior free border of nasal septum"],[src.openstax]),
+    importantLandmarks: v([{name:"Vomer",description:"Posteroinferior bony nasal septum, distinguishable from the superior perpendicular plate of ethmoid.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: na("No major skeletal-muscle attachment is conventionally described for the vomer."),
+      ligamentAttachments: pending("Specific fibrous/cartilaginous septal attachment details require additional nasal septum references."),
+      articulations: v(["Sphenoid","Ethmoid","Right and left maxillae","Right and left palatine bones"],[src.openstax,src.skull]),
+      jointNames: v(["Sphenoidovomerine, ethmoidovomerine, vomeromaxillary and vomeropalatine sutures"],[src.openstax]),
+    },
+    biomechanicalFunctions: v(["Provides the posteroinferior bony support of the nasal septum and helps separate the nasal cavities."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Septal deviation may involve the vomer, perpendicular plate of ethmoid and septal cartilage; the deviation is not necessarily isolated to one component."],[src.openstax]),
+      commonFracturesAndInjuries: pending("Isolated vomer fracture patterns are not sufficiently documented in the sources reviewed."),
+      surgicalAnatomy: v(["Septoplasty and related nasal procedures require identification of the vomer, perpendicular plate and septal cartilage."],[src.openstax]),
+      physiotherapyRelevance: na("No direct physiotherapy intervention is specific to the vomer."),
+    },
+  }),
+  "ax-face-inferior-concha": profile({
+    positionAndOrientation: v("Paired independent curved bones projecting from the lateral walls of the nasal cavity; each lies inferior to the middle nasal concha, which is part of the ethmoid bone.",[src.openstax,src.skull]),
+    surfacesAndBorders: v(["Medial surface faces the nasal septum and airway","Lateral surface faces the inferior nasal meatus","Superior border articulates with maxilla, lacrimal, ethmoid and palatine regions"],[src.openstax]),
+    processesFossaeForaminaAndCondyles: v(["Lacrimal process","Ethmoidal process","Maxillary process","Inferior nasal meatus beneath the concha"],[src.openstax]),
+    importantLandmarks: v([{name:"Inferior nasal meatus",description:"Air passage beneath the inferior nasal concha; nasolacrimal duct opens into this region.",sourceIds:[src.openstax]}],[src.openstax]),
+    attachments: {
+      muscleAttachments: na("No major skeletal-muscle attachment is conventionally described for the inferior nasal concha."),
+      ligamentAttachments: pending("Specific mucosal and periosteal attachments require additional nasal cavity anatomy sources."),
+      articulations: v(["Maxilla","Lacrimal","Ethmoid","Palatine"],[src.openstax]),
+      jointNames: v(["Conchomaxillary, concholacrimal, conchoethmoidal and conchopalatine sutures"],[src.openstax]),
+    },
+    nerveRelationships: v(["Nasal mucosa over the concha receives sensory and autonomic innervation from branches of V1/V2 and pterygopalatine pathways; this is mucosal innervation, not direct innervation of the bone."],[src.openstax]),
+    biomechanicalFunctions: v(["Increases nasal cavity surface area and contributes to conditioning of inspired air through the mucosal turbinate system."],[src.openstax]),
+    clinical: {
+      clinicalAnatomy: v(["Inferior turbinate hypertrophy can contribute to nasal airway obstruction; mucosal and bony components should be distinguished."],[src.openstax]),
+      commonFracturesAndInjuries: pending("Isolated inferior nasal concha fractures are uncommon and require additional specialist literature review."),
+      surgicalAnatomy: v(["Turbinate reduction procedures must preserve adequate mucosa and avoid excessive tissue removal."],[src.openstax]),
+      physiotherapyRelevance: na("No direct physiotherapy intervention is specific to the inferior nasal concha."),
+    },
+  }),
+};
+
+export const SKULL_STAGE_1_SOURCE_IDS = Object.values(src);
+
+export const SKULL_STAGE_1_SOURCES: BoneSource[] = [
+  { id: src.openstax, title: "7.2 The Skull", publisher: "OpenStax, Anatomy and Physiology 2e", url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull", scope: "Skull divisions, 22-bone inventory, gross anatomy, sutures, cranial fossae, major foramina, facial bones, nasal septum and conchae." },
+  { id: src.skull, title: "Anatomy, Head and Neck: Skull", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK499834/", scope: "Cranial vault and base, sutures, pterion, cranial fossae, skull-base foramina and broad skull vascular relationships." },
+  { id: src.frontal, title: "Anatomy, Head and Neck: Frontal Bone", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK535424/", scope: "Frontal bone structure, landmarks, frontal sinus and clinical/surgical relationships." },
+  { id: src.mandible, title: "Anatomy, Head and Neck, Mandible", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK532292/", scope: "Mandibular structure, muscle and ligament attachments, neurovascular relationships, fractures and clinical anatomy." },
+  { id: src.maxilla, title: "Anatomy, Head and Neck, Maxilla", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK538527/", scope: "Maxillary surfaces, processes, sinus, blood supply, nerve relationships, muscle origins, fractures and surgical anatomy." },
+  { id: src.nose, title: "Anatomy, Head and Neck: Nose Bones", publisher: "StatPearls / NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK541117/", scope: "External nasal bony framework, nasal bone anatomy and clinical/surgical relevance." },
+];
+
+export function applySkullStageOneResearch(records: BoneRecord[]): { researchedRecords: number; pendingFields: number } {
+  const stageIds = new Set(Object.keys(profiles));
+  const stageRecords = records.filter((bone) => {
+    const baseId = bone.id.replace(/-(L|R)$/, "");
+    return stageIds.has(baseId);
+  });
+  for (const bone of stageRecords) {
+    const baseId = bone.id.replace(/-(L|R)$/, "");
+    const details = profiles[baseId];
+    if (!details) continue;
+    bone.details = structuredClone(details);
+    bone.sourceIds = [...new Set([...bone.sourceIds, ...SKULL_STAGE_1_SOURCE_IDS.filter((id) => {
+      const fieldSources = Object.values(details).flatMap((entry) => {
+        if (!entry || typeof entry !== "object" || !("status" in entry)) return [];
+        return (entry as ResearchField<unknown>).sourceIds ?? [];
+      });
+      const nested = [
+        ...details.attachments.muscleAttachments.sourceIds ?? [],
+        ...details.attachments.ligamentAttachments.sourceIds ?? [],
+        ...details.attachments.articulations.sourceIds ?? [],
+        ...details.attachments.jointNames.sourceIds ?? [],
+        ...details.clinical.clinicalAnatomy.sourceIds ?? [],
+        ...details.clinical.commonFracturesAndInjuries.sourceIds ?? [],
+        ...details.clinical.surgicalAnatomy.sourceIds ?? [],
+        ...details.clinical.physiotherapyRelevance.sourceIds ?? [],
+      ];
+      return fieldSources.includes(id) || nested.includes(id);
+    })])];
+  }
+  const pendingFields = stageRecords.reduce((count, bone) => {
+    const fields = [
+      bone.details.positionAndOrientation, bone.details.surfacesAndBorders,
+      bone.details.processesFossaeForaminaAndCondyles, bone.details.importantLandmarks,
+      bone.details.attachments.muscleAttachments, bone.details.attachments.ligamentAttachments,
+      bone.details.attachments.articulations, bone.details.attachments.jointNames,
+      bone.details.bloodSupply, bone.details.nerveRelationships, bone.details.biomechanicalFunctions,
+      bone.details.clinical.clinicalAnatomy, bone.details.clinical.commonFracturesAndInjuries,
+      bone.details.clinical.surgicalAnatomy, bone.details.clinical.physiotherapyRelevance,
+    ];
+    return count + fields.filter((field) => field.status === "not-yet-researched").length;
+  }, 0);
+  return { researchedRecords: stageRecords.length, pendingFields };
+}
