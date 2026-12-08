@@ -7,6 +7,7 @@ const appendicular = bones.filter((bone) => bone.division === "appendicular");
 const unpaired = bones.filter((bone) => bone.side === "unpaired");
 const paired = bones.filter((bone) => bone.side !== "unpaired");
 const groups = new Map();
+const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
 
 for (const bone of bones) {
   assert.ok(bone.id.trim(), "Every bone must have a stable ID");
@@ -88,7 +89,6 @@ for (const sourceFinding of STAGE_4B1_SKULL_AUDIT.sourceMetadataFindings) {
   assert.ok(sourceIds.has(sourceFinding.sourceId), "Stage 4B.1 source metadata correction references missing source " + sourceFinding.sourceId);
 }
 
-const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
 for (const source of BONE_DATABASE.sources) {
   assert.ok(source.title.trim(), source.id + " must have a title");
   assert.ok(source.publisher.trim(), source.id + " must have a publisher");
