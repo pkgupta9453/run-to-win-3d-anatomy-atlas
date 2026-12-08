@@ -3,6 +3,8 @@ import type { BoneDatabase, BoneLandmark, BoneRecord, BoneSide, BoneType, Resear
 import { applySkullStageOneResearch, SKULL_STAGE_1_SOURCES } from "./skull-research-stage-1.ts";
 // @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
 import { applyStageTwoResearch, STAGE_2_SOURCES } from "./stage-2-research.ts";
+// @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
+import { applyStageThreeAResearch, STAGE_3A_SOURCES } from "./stage-3a-thoracic-cage.ts";
 
 const SOURCES = {
   seer: "seer-skeleton-divisions",
