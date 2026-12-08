@@ -153,6 +153,7 @@ export const STAGE_4B2_AXIAL_AUDIT = {
   summary: {
     recordsInspected: 58,
     fieldsWithSpecificFindings: 8,
+    affectedFieldInstances: 10,
     statementsCorrected: 5,
     claimsReclassifiedVariable: 1,
     misassignedAttachmentsRemoved: 2,
