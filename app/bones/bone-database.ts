@@ -184,6 +184,13 @@ export const STAGE_2_REPORT = applyStageTwoResearch(records);
 // Stage 1 research is applied only to the eight cranial and fourteen facial bone records.
 export const SKULL_STAGE_1_REPORT = applySkullStageOneResearch(records);
 
+// Stage 3A: sternum and all individual ribs.
+export const STAGE_3A_REPORT = applyStageThreeAResearch(records);
+// Stage 3B: pectoral girdle, upper limb and hand.
+export const STAGE_3B_REPORT = applyStageThreeBResearch(records);
+// Stages 3C/3D: fused hip bones and lower limb.
+export const STAGE_3CD_REPORT = applyStageThreeCDResearch(records);
+
 export const BONE_DATABASE: BoneDatabase = {
   title: "Run To Win — Adult Human Bone Master Database",
   convention: "Conventional adult human skeleton: 206 counted bones. Fused adult units (sacrum, coccyx and each hip bone) are counted as one bone each. Anatomical variants and accessory bones are outside the 206 baseline.",
@@ -221,6 +228,9 @@ export const BONE_DATABASE: BoneDatabase = {
     },
     ...SKULL_STAGE_1_SOURCES,
     ...STAGE_2_SOURCES,
+    ...STAGE_3A_SOURCES,
+    ...STAGE_3B_SOURCES,
+    ...STAGE_3CD_SOURCES,
   ],
 };
 
