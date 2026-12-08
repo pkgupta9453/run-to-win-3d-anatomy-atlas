@@ -10,12 +10,18 @@ export interface ResearchField<T> {
   sourceIds?: string[];
 }
 
+export type LandmarkCategory = "head" | "neck" | "body" | "shaft" | "base" | "apex" | "surface" | "border" | "angle" | "process" | "tuberosity" | "tubercle" | "crest" | "line" | "ridge" | "fossa" | "groove" | "notch" | "foramen" | "canal" | "condyle" | "epicondyle" | "facet" | "spine" | "sinus" | "articular-surface" | "plate" | "composite-regional-reference" | "anatomical-space";
+export type LandmarkMappingStatus = "mapped-and-verified" | "candidate-unverified" | "unmapped";
+
 export interface BoneLandmark {
   /** Stable, bone-local identifier; add only when curated and validated. */
   id?: string;
   name: string;
   latinName?: string;
   description?: string;
+  category?: LandmarkCategory;
+  /** Named bone surface/part carrying the landmark; not a guessed coordinate. */
+  boneSurfaceOrRegion?: string;
   /** Precise named region/surface; do not substitute guessed coordinates. */
   exactLocation?: string;
   anatomicalOrientation?: string;
@@ -24,6 +30,9 @@ export interface BoneLandmark {
   ligamentAttachments?: string[];
   articulations?: string[];
   clinicalSignificance?: string;
+  verificationStatus?: ResearchStatus;
+  mappingStatus?: LandmarkMappingStatus;
+  verificationNote?: string;
   /** 3D coordinates are intentionally absent until mesh identity and coordinate frame are verified. */
   sourceIds: string[];
 }
