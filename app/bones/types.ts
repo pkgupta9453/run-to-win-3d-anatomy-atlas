@@ -89,9 +89,12 @@ export interface BoneRecord {
   details: BoneDetails;
   sourceIds: string[];
   modelMapping: {
-    status: "not-mapped-in-this-phase";
+    status: "mapped-and-verified" | "candidate-unverified" | "unmapped";
     fmaConceptIds: string[];
     meshIds: string[];
+    sourceVersion?: string;
+    sourcePartNames?: string[];
+    sourceSystems?: string[];
     note: string;
   };
 }
