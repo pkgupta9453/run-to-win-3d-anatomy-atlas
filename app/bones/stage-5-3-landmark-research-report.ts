@@ -17,7 +17,7 @@ const EXPECTED_SKULL_BONE_IDS = [
 ] as const;
 
 const SOURCE_IDS = new Set(BONE_DATABASE.sources.map(source => source.id));
-const skullBones = EXPECTED_SKULL_BONE_IDS.map(id => BONE_DATABASE.records.find(bone => bone.id === id)).filter(Boolean);
+const skullBones = EXPECTED_SKULL_BONE_IDS.map(id => BONE_DATABASE.records.find(bone => bone.id === id)!).filter(Boolean);
 const boneRows = skullBones.map(bone => {
   const landmarks = bone.details.importantLandmarks.value ?? [];
   const sourceValidLandmarks = landmarks.filter(landmark =>
