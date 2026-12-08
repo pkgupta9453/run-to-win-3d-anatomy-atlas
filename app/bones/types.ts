@@ -27,6 +27,10 @@ export interface BoneLandmark {
   anatomicalOrientation?: string;
   relatedStructures?: string[];
   muscleAttachments?: string[];
+  tendonAttachments?: string[];
+  fascialAttachments?: string[];
+  retinacularAttachments?: string[];
+  duralAttachments?: string[];
   ligamentAttachments?: string[];
   articulations?: string[];
   clinicalSignificance?: string;
