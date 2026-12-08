@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { STAGE_5_COMPLETION_REPORT } from "../app/bones/stage-5-completion-report.ts";
 import { STAGE_5_3_LANDMARK_RESEARCH_REPORT } from "../app/bones/stage-5-3-landmark-research-report.ts";
 import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT, STAGE_4B2_AXIAL_AUDIT, STAGE_4B3_UPPER_LIMB_AUDIT, STAGE_4B4_LOWER_LIMB_AUDIT, STAGE_4B_AUDIT_REPORT } from "../app/bones/bone-database.ts";
@@ -61,6 +62,28 @@ const unpaired = bones.filter((bone) => bone.side === "unpaired");
 const paired = bones.filter((bone) => bone.side !== "unpaired");
 const groups = new Map();
 const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
+
+const atlas = JSON.parse(fs.readFileSync(new URL("../public/models/atlas.json", import.meta.url), "utf8"));
+assert.equal(atlas.version, "BodyParts3D 4.0", "Bone mesh candidates must be checked against the declared BodyParts3D version");
+const atlasPartsById = new Map(atlas.parts.map(part => [part.id, part]));
+const candidateBones = bones.filter(bone => bone.modelMapping.status === "candidate-unverified");
+assert.equal(candidateBones.length, 22, "Exactly the 22 skull and facial bones should have name-matched candidate meshes in Stage 5.3");
+assert.equal(bones.filter(bone => bone.modelMapping.status === "mapped-and-verified").length, 0, "No mesh geometry has been independently verified yet");
+for (const bone of candidateBones) {
+  assert.equal(bone.modelMapping.sourceVersion, atlas.version, bone.id + " candidate must cite the exact model version");
+  assert.equal(bone.modelMapping.meshIds.length, 1, bone.id + " candidate must have one exact source mesh ID");
+  assert.equal(bone.modelMapping.fmaConceptIds.length, 1, bone.id + " candidate must have one source FMA concept ID");
+  const part = atlasPartsById.get(bone.modelMapping.meshIds[0]);
+  assert.ok(part, bone.id + " references a mesh ID absent from atlas.json");
+  assert.equal(part.conceptId, bone.modelMapping.fmaConceptIds[0], bone.id + " FMA ID must match the atlas mesh record");
+  assert.equal(part.name, bone.modelMapping.sourcePartNames?.[0], bone.id + " source part name must match atlas.json exactly");
+  assert.equal(part.system, bone.modelMapping.sourceSystems?.[0], bone.id + " source system must match atlas.json");
+  const normalizedBoneName = bone.englishName.toLowerCase().replace(/^left |^right /, "").replace(/ bone$/, "");
+  const normalizedPartName = part.name.toLowerCase().replace(/^left |^right /, "").replace(/ bone$/, "");
+  assert.equal(normalizedPartName, normalizedBoneName, bone.id + " mesh name must match bone name after only laterality and generic 'bone' normalization");
+  assert.ok(bone.sourceIds.includes("bodyparts3d-4-0-atlas"), bone.id + " must register the mesh dataset source");
+}
+
 
 for (const bone of bones) {
   assert.ok(bone.id.trim(), "Every bone must have a stable ID");
