@@ -204,9 +204,9 @@ for (const bone of bones) {
     assert.ok(["verified", "not-yet-researched", "not-applicable", "variable", "source-conflict"].includes(field.status), bone.id + " has invalid research status");
     if (field.status === "verified") {
       assert.ok(field.sourceIds?.length, bone.id + " has a verified field without source IDs");
-      for (const sourceId of field.sourceIds) {
-        assert.ok(sourceIds.has(sourceId), bone.id + " field references missing source ID " + sourceId);
-      }
+    }
+    for (const sourceId of field.sourceIds ?? []) {
+      assert.ok(sourceIds.has(sourceId), bone.id + " field references missing source ID " + sourceId);
     }
   }
   for (const landmark of bone.details.importantLandmarks.value ?? []) {
@@ -221,6 +221,15 @@ for (const [id, pair] of groups) {
   assert.deepEqual(new Set(pair.map((bone) => bone.side)), new Set(["left", "right"]), id + " must have one left and one right record");
 }
 
+const allFieldsForBone = (bone) => [
+  bone.details.positionAndOrientation, bone.details.surfacesAndBorders,
+  bone.details.processesFossaeForaminaAndCondyles, bone.details.importantLandmarks,
+  bone.details.attachments.muscleAttachments, bone.details.attachments.ligamentAttachments,
+  bone.details.attachments.articulations, bone.details.attachments.jointNames,
+  bone.details.bloodSupply, bone.details.nerveRelationships, bone.details.biomechanicalFunctions,
+  bone.details.clinical.clinicalAnatomy, bone.details.clinical.commonFracturesAndInjuries,
+  bone.details.clinical.surgicalAnatomy, bone.details.clinical.physiotherapyRelevance,
+];
 const allFields = bones.flatMap((bone) => [
   bone.details.positionAndOrientation, bone.details.surfacesAndBorders,
   bone.details.processesFossaeForaminaAndCondyles, bone.details.importantLandmarks,
@@ -245,8 +254,18 @@ const bonesRequiringManualReview = bones.filter((bone) => fieldsFor(bone).some((
 const fieldStatusTotals = Object.fromEntries(["verified", "variable", "not-applicable", "not-yet-researched", "source-conflict"].map((status) => [status, allFields.filter((field) => field.status === status).length]));
 assert.equal(Object.values(fieldStatusTotals).reduce((sum, count) => sum + count, 0), bones.length * 15, "All 15 fields on every bone must have exactly one status");
 assert.equal(new Set(BONE_DATABASE.sources.map((source) => source.id)).size, BONE_DATABASE.sources.length, "Source IDs must be unique");
-const invalidSourceReferences = bones.reduce((count, bone) => count + bone.sourceIds.filter((id) => !sourceIds.has(id)).length, 0);
-assert.equal(invalidSourceReferences, 0, "All bone-level source references must resolve");
+const invalidSourceReferences = bones.reduce((count, bone) => {
+  const fieldSources = allFieldsForBone(bone).flatMap((field) => field.sourceIds ?? []);
+  const landmarkSources = (bone.details.importantLandmarks.value ?? []).flatMap((landmark) => landmark.sourceIds);
+  const allReferences = [...bone.sourceIds, ...fieldSources, ...landmarkSources];
+  return count + allReferences.filter((id) => !sourceIds.has(id)).length;
+}, 0);
+assert.equal(invalidSourceReferences, 0, "All bone-, field- and landmark-level source references must resolve");
+for (const source of BONE_DATABASE.sources) {
+  assert.ok(source.url.startsWith("https://"), source.id + " must use HTTPS");
+  assert.ok(source.title.trim().length > 0, source.id + " must have a source title");
+  assert.ok(source.publisher.trim().length > 0, source.id + " must have a publisher");
+}
 const report = {
   valid: true,
   total: bones.length,
