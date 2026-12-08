@@ -1,4 +1,5 @@
-import { BONE_DATABASE } from "./bone-database";
+// @ts-ignore Node.js native TypeScript stripping requires the explicit .ts extension at runtime.
+import { BONE_DATABASE } from "./bone-database.ts";
 import type { BoneRecord, ResearchField, ResearchStatus } from "./types";
 
 export const STAGE_5_FIELD_LABELS = [
