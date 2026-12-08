@@ -15,7 +15,11 @@ export interface BoneValidationReport {
   skullStageOnePendingFields: number;
   stageTwoResearchedRecords: number;
   stageTwoFieldsAudited: number;
+  stageTwoVerifiedFields: number;
+  stageTwoNotApplicableFields: number;
+  stageTwoVariableFields: number;
   stageTwoPendingFields: number;
+  stageTwoSourceConflictFields: number;
 }
 
 const EXPECTED = { total: 206, axial: 80, appendicular: 126, pairedRecords: 172, pairGroups: 86, unpaired: 34 };
@@ -94,7 +98,11 @@ export function validateBoneRecords(records: readonly BoneRecord[] = BONE_DATABA
     skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
     stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
     stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
+    stageTwoVerifiedFields: STAGE_2_REPORT.verifiedFields,
+    stageTwoNotApplicableFields: STAGE_2_REPORT.notApplicableFields,
+    stageTwoVariableFields: STAGE_2_REPORT.variableFields,
     stageTwoPendingFields: STAGE_2_REPORT.pendingFields,
+    stageTwoSourceConflictFields: STAGE_2_REPORT.sourceConflictFields,
     errors,
     warnings,
   };

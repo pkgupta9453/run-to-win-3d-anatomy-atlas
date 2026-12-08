@@ -233,7 +233,7 @@ function vertebra(b:BoneRecord) {
   nerves:vf(["Vertebral canal contains spinal cord or cauda equina according to level; intervertebral foramina transmit exiting spinal nerves. Neural passage must not be described as direct bone innervation."],s)
  });
 }
-export function applyStageTwoResearch(records:BoneRecord[]):{researchedRecords:number;fieldCount:number;pendingFields:number}{
+export function applyStageTwoResearch(records:BoneRecord[]):{researchedRecords:number;fieldCount:number;verifiedFields:number;notApplicableFields:number;variableFields:number;pendingFields:number;sourceConflictFields:number}{
  const selected=records.filter(b=>b.id.startsWith("ax-ossicle-")||b.id==="ax-hyoid"||/^ax-vertebra-[ctl]\d+$/.test(b.id)||b.id==="ax-sacrum"||b.id==="ax-coccyx");
  for(const b of selected){
   b.details=b.id.startsWith("ax-ossicle-")?ossicle(b.id.includes("malleus")?"malleus":b.id.includes("incus")?"incus":"stapes"):b.id==="ax-hyoid"?hyoid():vertebra(b);
@@ -242,5 +242,6 @@ export function applyStageTwoResearch(records:BoneRecord[]):{researchedRecords:n
   visit(b.details);b.sourceIds=[...ids];
  }
  const fields=(b:BoneRecord)=>[b.details.positionAndOrientation,b.details.surfacesAndBorders,b.details.processesFossaeForaminaAndCondyles,b.details.importantLandmarks,b.details.attachments.muscleAttachments,b.details.attachments.ligamentAttachments,b.details.attachments.articulations,b.details.attachments.jointNames,b.details.bloodSupply,b.details.nerveRelationships,b.details.biomechanicalFunctions,b.details.clinical.clinicalAnatomy,b.details.clinical.commonFracturesAndInjuries,b.details.clinical.surgicalAnatomy,b.details.clinical.physiotherapyRelevance];
- return {researchedRecords:selected.length,fieldCount:selected.length*15,pendingFields:selected.reduce((n,b)=>n+fields(b).filter(f=>f.status==="not-yet-researched").length,0)};
+ const all=selected.flatMap(fields);
+ return {researchedRecords:selected.length,fieldCount:all.length,verifiedFields:all.filter(f=>f.status==="verified").length,notApplicableFields:all.filter(f=>f.status==="not-applicable").length,variableFields:all.filter(f=>f.status==="variable").length,pendingFields:all.filter(f=>f.status==="not-yet-researched").length,sourceConflictFields:all.filter(f=>f.status==="source-conflict").length};
 }

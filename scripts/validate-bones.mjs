@@ -26,6 +26,8 @@ assert.equal(unpaired.length, 34, "There must be 34 unpaired records");
 assert.equal(SKULL_STAGE_1_REPORT.researchedRecords, 22, "Stage 1 must research all 22 cranial and facial bone records");
 const stage2 = bones.filter((bone) => bone.id.startsWith("ax-ossicle-") || bone.id === "ax-hyoid" || /^ax-vertebra-[ctl][0-9]+$/.test(bone.id) || bone.id === "ax-sacrum" || bone.id === "ax-coccyx");
 assert.equal(STAGE_2_REPORT.researchedRecords, 33, "Stage 2 must research exactly 33 individual records");
+assert.equal(STAGE_2_REPORT.fieldCount, 495, "Stage 2 must audit 15 research fields for each of 33 records");
+assert.equal(STAGE_2_REPORT.verifiedFields + STAGE_2_REPORT.notApplicableFields + STAGE_2_REPORT.variableFields + STAGE_2_REPORT.pendingFields + STAGE_2_REPORT.sourceConflictFields, 495, "Every Stage 2 field must have exactly one research status");
 assert.equal(stage2.length, 33, "Stage 2 inventory must contain exactly 33 records");
 assert.equal(stage2.filter((bone) => bone.id.startsWith("ax-ossicle-")).length, 6, "Six auditory ossicle records required");
 assert.equal(stage2.filter((bone) => /^ax-vertebra-[ctl][0-9]+$/.test(bone.id)).length, 24, "Twenty-four presacral vertebrae required");
