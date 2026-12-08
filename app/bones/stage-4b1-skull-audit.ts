@@ -1,5 +1,3 @@
-import type { BoneSide } from "./types";
-
 export type Stage4BAuditDisposition = "corrected" | "downgraded" | "terminology-corrected";
 
 export interface Stage4BAuditFinding {
