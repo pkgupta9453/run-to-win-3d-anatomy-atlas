@@ -43,7 +43,7 @@ function Field({ label, field }: { label: string; field: ResearchField<unknown> 
           {landmark.muscleAttachments?.length ? <p><b>Direct muscle attachments:</b> {landmark.muscleAttachments.join('; ')}</p> : null}
           {landmark.tendonAttachments?.length ? <p><b>Tendon attachments:</b> {landmark.tendonAttachments.join('; ')}</p> : null}
           {landmark.fascialAttachments?.length ? <p><b>Fascial attachments:</b> {landmark.fascialAttachments.join('; ')}</p> : null}
-          {landmark.retininacularAttachments?.length ? <p><b>Retinacular attachments:</b> {landmark.retininacularAttachments.join('; ')}</p> : null}
+          {landmark.retinacularAttachments?.length ? <p><b>Retinacular attachments:</b> {landmark.retinacularAttachments.join('; ')}</p> : null}
           {landmark.duralAttachments?.length ? <p><b>Dural attachments:</b> {landmark.duralAttachments.join('; ')}</p> : null}
           {landmark.ligamentAttachments?.length ? <p><b>Ligament attachments:</b> {landmark.ligamentAttachments.join('; ')}</p> : null}
           {landmark.articulations?.length ? <p><b>Articulations:</b> {landmark.articulations.join('; ')}</p> : null}
