@@ -41,6 +41,9 @@ const boneRows = skullBones.map(bone => {
     landmarksWithoutDescription: landmarks.filter(landmark => !landmark.description?.trim()).length,
     landmarkFieldStatus: bone.details.importantLandmarks.status,
     mappingStatus: bone.modelMapping.status,
+    candidateMeshIds: bone.modelMapping.meshIds,
+    candidateFmaConceptIds: bone.modelMapping.fmaConceptIds,
+    candidateMeshNames: bone.modelMapping.sourcePartNames ?? [],
   };
 });
 
@@ -97,7 +100,9 @@ export const STAGE_5_3_LANDMARK_RESEARCH_REPORT = {
   sourceReferenceCoveragePercent: totalLandmarks === 0 ? 0 : Math.round(sourceValidLandmarks / totalLandmarks * 100),
   bonesWithNoLandmarkEntries: boneRows.filter(row => row.landmarkEntries === 0).length,
   bonesWithPendingLandmarkField: boneRows.filter(row => row.landmarkFieldStatus === "not-yet-researched").length,
-  mappedBoneRecords: boneRows.filter(row => String(row.mappingStatus) === "mapped-and-verified").length,
+  mappedBoneRecords: boneRows.filter(row => row.mappingStatus === "mapped-and-verified").length,
+  candidateBoneMeshMappings: boneRows.filter(row => row.mappingStatus === "candidate-unverified").length,
+  unmappedBoneRecords: boneRows.filter(row => row.mappingStatus === "unmapped").length,
   mappedLandmarkRecords: landmarkMappingStatusCounts["mapped-and-verified"],
   candidateLandmarkMappings: landmarkMappingStatusCounts["candidate-unverified"],
   unmappedLandmarkRecords: landmarkMappingStatusCounts.unmapped,
