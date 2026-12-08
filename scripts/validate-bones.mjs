@@ -259,6 +259,22 @@ const fieldsFor = (bone) => [
   bone.details.clinical.clinicalAnatomy, bone.details.clinical.commonFracturesAndInjuries,
   bone.details.clinical.surgicalAnatomy, bone.details.clinical.physiotherapyRelevance,
 ];
+
+let landmarkEntryCount = 0;
+let structuredLandmarkCount = 0;
+for (const bone of bones) {
+  const landmarks = bone.details.importantLandmarks.value ?? [];
+  const landmarkIds = landmarks.flatMap((landmark) => landmark.id ? [landmark.id] : []);
+  assert.equal(new Set(landmarkIds).size, landmarkIds.length, bone.id + " must not contain duplicate stable landmark IDs");
+  for (const landmark of landmarks) {
+    landmarkEntryCount += 1;
+    assert.ok(landmark.name?.trim(), bone.id + " contains a landmark without a name");
+    assert.ok(Array.isArray(landmark.sourceIds), bone.id + " landmark " + landmark.name + " must declare sourceIds");
+    if (landmark.exactLocation || landmark.anatomicalOrientation || landmark.relatedStructures?.length ||
+        landmark.muscleAttachments?.length || landmark.ligamentAttachments?.length ||
+        landmark.articulations?.length || landmark.clinicalSignificance) structuredLandmarkCount += 1;
+  }
+}
 const fullyVerifiedBones = bones.filter((bone) => fieldsFor(bone).every((field) => field.status === "verified"));
 const bonesWithPendingFields = bones.filter((bone) => fieldsFor(bone).some((field) => field.status === "not-yet-researched"));
 const bonesRequiringManualReview = bones.filter((bone) => fieldsFor(bone).some((field) => field.status !== "verified"));
@@ -289,7 +305,7 @@ const report = {
   bonesWithAtLeastOnePendingField: bonesWithPendingFields.length,
   bonesRequiringManualReview: bonesRequiringManualReview.length,
   fieldStatusTotals,
-  invalidSourceReferences,
+  invalidSourceReferences,\n  landmarkEntryCount,\n  structuredLandmarkCount,
   skullStageOneResearchedRecords: SKULL_STAGE_1_REPORT.researchedRecords,
   skullStageOnePendingFields: SKULL_STAGE_1_REPORT.pendingFields,
   stage4B1SkullRecordsInspected: STAGE_4B1_SKULL_AUDIT.summary.recordsInspected,
