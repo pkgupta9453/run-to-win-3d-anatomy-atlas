@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT, STAGE_4B2_AXIAL_AUDIT } from "../app/bones/bone-database.ts";
+import { BONE_DATABASE, SKULL_STAGE_1_REPORT, STAGE_2_REPORT, STAGE_3A_REPORT, STAGE_3B_REPORT, STAGE_3CD_REPORT, STAGE_4B1_SKULL_AUDIT, STAGE_4B2_AXIAL_AUDIT, STAGE_4B3_UPPER_LIMB_AUDIT } from "../app/bones/bone-database.ts";
 
 const bones = BONE_DATABASE.records;
 const axial = bones.filter((bone) => bone.division === "axial");
@@ -93,6 +93,34 @@ for (const finding of STAGE_4B2_AXIAL_AUDIT.findings) {
   }
 }
 assert.equal(STAGE_4B2_AXIAL_AUDIT.summary.fullFieldByFieldSignoff, false, "Partial axial audit must not claim complete field-by-field signoff");
+
+assert.equal(STAGE_4B3_UPPER_LIMB_AUDIT.recordsInspected, 64, "Stage 4B.3 must inspect all 64 upper-limb and hand records at profile level");
+assert.equal(STAGE_4B3_UPPER_LIMB_AUDIT.affectedBoneIds.length, 16, "Stage 4B.3 must enumerate both sides of all eight carpal bone types");
+for (const boneId of STAGE_4B3_UPPER_LIMB_AUDIT.affectedBoneIds) {
+  assert.ok(bones.some((bone) => bone.id === boneId), "Stage 4B.3 references missing carpal bone " + boneId);
+}
+for (const finding of STAGE_4B3_UPPER_LIMB_AUDIT.findings) {
+  for (const affectedBoneId of finding.affectedBoneIds) {
+    assert.ok(bones.some((bone) => bone.id === affectedBoneId), "Stage 4B.3 finding references missing affected bone " + affectedBoneId);
+  }
+  for (const sourceId of finding.supportingSourceIds) {
+    assert.ok(sourceIds.has(sourceId), "Stage 4B.3 finding references missing source " + sourceId);
+  }
+}
+assert.equal(STAGE_4B3_UPPER_LIMB_AUDIT.summary.fullFieldByFieldSignoff, false, "Targeted upper-limb audit must not claim complete field-by-field signoff");
+for (const key of ["scaphoid", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"]) {
+  for (const side of ["L", "R"]) {
+    const bone = bones.find((item) => item.id === "ap-carpal-" + key + "-" + side);
+    assert.ok(bone?.details.attachments.jointNames.value?.length, key + " must have bone-specific joint names");
+    assert.equal(bone?.details.bloodSupply.status, "verified", key + " must have a bone-specific vascular description");
+  }
+}
+for (const side of ["L", "R"]) {
+  const lunate = bones.find((item) => item.id === "ap-carpal-lunate-" + side);
+  assert.equal(lunate?.details.attachments.articulations.status, "variable", "Lunate hamate facet must remain variable");
+  assert.equal(lunate?.details.bloodSupply.status, "variable", "Lunate intraosseous vascular pattern must remain variable");
+}
+assert.ok(bones.find((item) => item.id === "ap-carpal-pisiform-L")?.details.attachments.jointNames.value?.some((name) => name.includes("Pisotriquetral")), "Pisiform joint name must be pisotriquetral, not a generic CMC joint");
 assert.equal(bones.find((bone) => bone.id === "ax-vertebra-c1")?.details.attachments.ligamentAttachments.status, "verified", "C1 ligament attachments must be retained only where they attach to atlas");
 assert.equal(bones.find((bone) => bone.id === "ax-vertebra-c2")?.details.attachments.ligamentAttachments.value?.some((item) => item.toLowerCase().includes("transverse ligament")), false, "Transverse ligament of atlas must not be assigned to C2");
 assert.equal(bones.find((bone) => bone.id === "ax-vertebra-t6")?.details.importantLandmarks.value?.some((item) => item.name === "Carotid tubercle"), false, "Carotid tubercle must not be assigned to T6");
@@ -204,6 +232,9 @@ const report = {
   stage4B2StatementsCorrected: STAGE_4B2_AXIAL_AUDIT.summary.statementsCorrected,
   stage4B2ClaimsReclassifiedVariable: STAGE_4B2_AXIAL_AUDIT.summary.claimsReclassifiedVariable,
   stage4B2MisassignedAttachmentsRemoved: STAGE_4B2_AXIAL_AUDIT.summary.misassignedAttachmentsRemoved,
+  stage4B3UpperLimbRecordsInspected: STAGE_4B3_UPPER_LIMB_AUDIT.summary.recordsInspected,
+  stage4B3CarpalRecordsCorrected: STAGE_4B3_UPPER_LIMB_AUDIT.summary.affectedCarpalRecords,
+  stage4B3FieldInstancesChanged: STAGE_4B3_UPPER_LIMB_AUDIT.summary.affectedFieldInstances,
   stageTwoResearchedRecords: STAGE_2_REPORT.researchedRecords,
   stageTwoFieldsAudited: STAGE_2_REPORT.fieldCount,
   stageTwoVerifiedFields: STAGE_2_REPORT.verifiedFields,
