@@ -110,7 +110,7 @@ export const STAGE_4B4_LOWER_LIMB_AUDIT = {
     fieldsWithSpecificFindings: 6,
     affectedFieldInstances: 40,
     statementsCorrected: 3,
-    claimsReclassifiedVariable: 2,
+    claimsReclassifiedVariable: 3,
     claimsDowngradedPending: 12,
     fullFieldByFieldSignoff: false,
     note: "The 62 pelvic/lower-limb profiles were inspected. This targeted ledger records specific tarsal and metatarsal findings; it does not claim independent field-by-field signoff for all 930 Stage 3C/3D fields.",
