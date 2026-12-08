@@ -78,10 +78,10 @@ function add(seed: Seed) {
     details: emptyDetails(),
     sourceIds: [SOURCES.seer, SOURCES.openstax, SOURCES.fipat],
     modelMapping: {
-      status: "not-mapped-in-this-phase",
+      status: "unmapped",
       fmaConceptIds: [],
       meshIds: [],
-      note: "Model mapping is deliberately deferred to the next phase; no FMA or BodyParts3D identifiers have been guessed.",
+      note: "No exact named model part has been confirmed for this bone in the current mapping pass; no identifiers or coordinates are inferred.",
     },
   });
 }
