@@ -25,6 +25,13 @@ assert.equal(groups.size, 86, "There must be 86 bilateral pair groups");
 assert.equal(unpaired.length, 34, "There must be 34 unpaired records");
 assert.equal(SKULL_STAGE_1_REPORT.researchedRecords, 22, "Stage 1 must research all 22 cranial and facial bone records");
 
+const cranialStageRecords = bones.filter((bone) => /^ax-cran-/.test(bone.id));
+const facialStageRecords = bones.filter((bone) => /^ax-face-/.test(bone.id));
+assert.equal(cranialStageRecords.length, 8, "Stage 1 must contain 8 individual cranial bone records");
+assert.equal(facialStageRecords.length, 14, "Stage 1 must contain 14 individual facial bone records");
+assert.equal(cranialStageRecords.filter((bone) => bone.side !== "unpaired").length, 4, "Cranial laterality must include two bilateral pairs");
+assert.equal(facialStageRecords.filter((bone) => bone.side !== "unpaired").length, 12, "Facial laterality must include six bilateral pairs");
+
 const sourceIds = new Set(BONE_DATABASE.sources.map((source) => source.id));
 for (const source of BONE_DATABASE.sources) {
   assert.ok(source.title.trim(), source.id + " must have a title");
