@@ -17,6 +17,8 @@ assert.equal(Object.values(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkMappingSta
 assert.deepEqual(STAGE_5_3_LANDMARK_RESEARCH_REPORT.missingBoneIds, [], "Stage 5.3 must not silently omit an expected skull record");
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksWithValidRegisteredSources, STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarkEntries, "Every inventoried skull landmark must reference registered source IDs");
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.mappedBoneRecords, 0, "Stage 5.3 must not claim unverified skull mesh mappings");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.candidateBoneMeshMappings, 22, "Every skull record has a named BodyParts3D candidate to validate");
+assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.unmappedBoneRecords, 0, "No skull record should be marked unmapped when an exact named atlas part exists");
 
 assert.equal(STAGE_5_3_LANDMARK_RESEARCH_REPORT.landmarksMissingRequiredMetadata, 0, "Every curated skull landmark must have stable ID, name, description, category, surface/region, exact location, orientation, verification and mapping status");
 assert.deepEqual(STAGE_5_3_LANDMARK_RESEARCH_REPORT.duplicateLandmarkIds, [], "Skull landmark IDs must be unique within each bone");
@@ -47,7 +49,9 @@ assert.equal(STAGE_5_COMPLETION_REPORT.appendicularBones, 126, "Stage 5 report m
 assert.equal(STAGE_5_COMPLETION_REPORT.expectedResearchFields, 3090, "Stage 5 report must account for 15 fields per bone");
 assert.equal(STAGE_5_COMPLETION_REPORT.boneRows.length, 206, "Stage 5 must provide a bone-by-bone completion row");
 assert.equal(Object.values(STAGE_5_COMPLETION_REPORT.fieldStatusTotals).reduce((sum, count) => sum + count, 0), 3090, "Stage 5 field statuses must account for every research field");
-assert.equal(STAGE_5_COMPLETION_REPORT.mappedBones, 0, "No bone may be claimed as mesh-mapped while mapping is unimplemented");
+assert.equal(STAGE_5_COMPLETION_REPORT.mappedBones, 0, "No bone may be claimed as geometrically verified mesh-mapped");
+assert.equal(STAGE_5_COMPLETION_REPORT.candidateMappedBones, 22, "Only the 22 skull bones have exact-name candidate mesh references at this phase");
+assert.equal(STAGE_5_COMPLETION_REPORT.unmappedBones, 184, "The remaining 184 bones must stay unmapped until candidates are researched");
 assert.equal(STAGE_5_COMPLETION_REPORT.mappedLandmarkCoordinates, 0, "No landmark coordinates may be claimed without verified mapping");
 assert.equal(STAGE_5_COMPLETION_REPORT.independentFieldSignoffCount, 0, "Independent sign-off count must remain zero until recorded");
 
@@ -63,7 +67,7 @@ for (const bone of bones) {
   assert.ok(bone.englishName && bone.hindiName && bone.latinName, bone.id + " must have English, Hindi and Latin names");
   assert.ok(bone.sourceIds.length, bone.id + " must cite at least one source");
   assert.ok(!/tooth|teeth|gingiva|cartilage|ligament/i.test(bone.englishName), bone.englishName + " is not a bone record");
-  assert.equal(bone.modelMapping.status, "not-mapped-in-this-phase");
+  assert.ok(["mapped-and-verified", "candidate-unverified", "unmapped"].includes(bone.modelMapping.status));
   if (bone.pairGroup) groups.set(bone.pairGroup, [...(groups.get(bone.pairGroup) ?? []), bone]);
 }
 assert.equal(new Set(bones.map((bone) => bone.id)).size, bones.length, "Bone IDs must be unique");
